@@ -61,12 +61,12 @@ put(73, 'NC', 'SD_VDD_OVERRIDE: input to CM4 for 1.8 V eMMC; not supported', '�
 # ---- CPU sideband
 put(80, 'CPU GPIO7 (I2C1 SCL)', 'SCL0: carrier RTC (PCF85063A 0x51), fan ctrl (EMC2301 0x2F), CSI/DSI I2C. 1.8 k pull-up on module (as CM4; carrier has none)', HIZ + ' + 1.8 k pull-up', 'OK')
 put(82, 'CPU GPIO6 (I2C1 SDA)', 'SDA0: as SCL0. 1.8 k pull-up on module', HIZ + ' + 1.8 k pull-up', 'OK')
-put(21, 'CPU GPIO46 → 2N7002 drain', 'Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA', 'Off (gate 4.7 k pull-down)', 'OK')
+put(21, 'GPU GPIO4 → 2N7002 drain', 'Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA', 'Off (gate 4.7 k pull-down)', 'OK')
 put(95, '1 k to GND (no GPIO)', 'PI_LED_nPWR: held low, so the carrier power LED is lit whenever the module is powered', 'Low = LED on', 'OK')
 put(100, '1 k to RUN_PG (no GPIO)', 'nEXTRST: follows RUN_PG, low in reset and high once the CPU runs, like a CM4. CM4 IO Board uses it as USB hub RESET_N', 'Low until CPU runs', 'OK')
 put(101, 'CPU GPIO44', 'USB_OTG_ID: CM4 IO Board drives ~2.5 V when micro-USB is plugged in (device mode), else 0 V (host via hub)', 'Input', 'OK')
 put(20, 'NC', 'EEPROM_nWP: write-protects the CM4 boot EEPROM; RP2350 Duo has none. Its CPU pin now serves Ethernet', '—', 'OK')
-put(104, 'CPU GPIO47 via 1 k', 'Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND', 'Input, 10 k pull-up', 'LOW',
+put(104, 'GPU GPIO5 via 1 k', 'Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND', 'Input, 10 k pull-up', 'LOW',
     'CM4 says "do not connect". Verify CM5-generation carriers leave pin 104 open')
 put(97, 'NC', 'Camera_GPIO: camera power enable; dropped because RP2350 Duo cannot use a CSI camera', '—', 'OK')
 put(102, 'NC', 'PCIe_CLK_nREQ: no PCIe on RP2350, so not needed. Its CPU pin now serves Ethernet', '—', 'OK')
@@ -78,7 +78,7 @@ put(17, 'CH390D LED1SPD (pin 17)', 'Ethernet_nLED2 (speed): low = 100 Mbit, floa
 put(19, 'NC', 'Ethernet_nLED1: not used on CM4 IO Board', '—', 'OK')
 put(16, 'NC', 'Ethernet_SYNC_IN: CM4 IO Board J2 header; labelled 1.8 V there', '—', 'OK', 'Spare candidate (GPU GPIO8/46)')
 put(18, 'NC', 'Ethernet_SYNC_OUT: as SYNC_IN', '—', 'OK', 'Spare candidate')
-put(89, 'ESP32-C3 EN', 'WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 µF on EN; GPU GPIO4 also drives EN (open-drain)', 'High = radio on', 'OK')
+put(89, 'ESP32-C3 EN', 'WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 µF on EN; CPU GPIO46 also drives EN (open-drain)', 'High = radio on', 'OK')
 put(91, 'GPU GPIO6', 'BT_nDisable: input; low tells firmware to keep Bluetooth off (as CM4). 10 k pull-up', 'Input, pulled high', 'OK')
 put(76, 'NC', 'Reserved (CM4 says do not connect)', '—', 'OK', 'Could be a second carrier-detect strap')
 put(106, 'NC', 'Reserved (CM4 says do not connect)', '—', 'OK', 'Could be a second carrier-detect strap')
@@ -160,9 +160,9 @@ ONMOD = {
          24: 'Link strobe → GPU GPIO9', 25: 'Link ready ← GPU GPIO10 (4.7 k pull-down)',
          32: 'UART0 TX → ESP32-C3 U0RXD (Wi-Fi/Bluetooth)', 33: 'UART0 RX ← ESP32-C3 U0TXD',
          34: 'Ethernet INT ← CH390D', 35: 'GPU SWDIO + test pad', 36: 'Ethernet SPI0 RX ← CH390D SDO', 37: 'Ethernet SPI CS → CH390D SCS',
-         38: 'Ethernet SPI0 SCK → CH390D', 39: 'Ethernet SPI0 TX → CH390D SDI', 45: 'GPU SWCLK + test pad'},
+         38: 'Ethernet SPI0 SCK → CH390D', 39: 'Ethernet SPI0 TX → CH390D SDI', 45: 'GPU SWCLK + test pad',
+         46: 'ESP32-C3 EN (open-drain; lets the CPU reset the radio)', 47: 'ESP32-C3 GPIO9 boot strap (low at reset = firmware-update mode)'},
  'GPU': {0: 'Link D0 ← CPU GPIO20', 1: 'Link D1 ← CPU GPIO21', 2: 'Link D2 ← CPU GPIO22', 3: 'Link D3 ← CPU GPIO23',
-         4: 'ESP32-C3 EN (open-drain; lets the CPU reset the radio)', 5: 'ESP32-C3 GPIO9 boot strap (low at reset = firmware-update mode)',
          7: 'Spare → test pad', 8: 'Spare → test pad', 9: 'Link strobe ← CPU GPIO24', 10: 'Link ready → CPU GPIO25',
          11: 'GPU status LED', 46: 'ADC6: +5V monitor (100 k / 100 k divider)', 47: 'PSRAM CS1 (QMI), 10 k pull-up'},
 }

@@ -19,7 +19,7 @@ pin,signal,assign,func,reset,risk,note
 18,Ethernet_SYNC_OUT,NC,Ethernet_SYNC_OUT: as SYNC_IN,—,OK,Spare candidate
 19,Ethernet_nLED1,NC,Ethernet_nLED1: not used on CM4 IO Board,—,OK,
 20,EEPROM_nWP,NC,EEPROM_nWP: write-protects the CM4 boot EEPROM; RP2350 Duo has none. Its CPU pin now serves Ethernet,—,OK,
-21,Pi_nLED_Activity,CPU GPIO46 → 2N7002 drain,"Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA",Off (gate 4.7 k pull-down),OK,
+21,Pi_nLED_Activity,GPU GPIO4 → 2N7002 drain,"Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA",Off (gate 4.7 k pull-down),OK,
 22,GND,GND,Ground,—,—,
 23,GND,GND,Ground,—,—,
 24,GPIO26,CPU GPIO4,CM4 GPIO26 → CPU. HW: UART1 TX / I2C0 SDA; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
@@ -87,7 +87,7 @@ pin,signal,assign,func,reset,risk,note
 86,CM4_3.3V (Output),+3V3,CM4_3.3V output (buck),Off while GLOBAL_EN low,—,
 87,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
 88,CM4_1.8V (Output),+1V8,CM4_1.8V output (LDO from +3V3),Off while GLOBAL_EN low,—,
-89,WL_nDisable,ESP32-C3 EN,WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 µF on EN; GPU GPIO4 also drives EN (open-drain),High = radio on,OK,
+89,WL_nDisable,ESP32-C3 EN,WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 µF on EN; CPU GPIO46 also drives EN (open-drain),High = radio on,OK,
 90,CM4_1.8V (Output),+1V8,CM4_1.8V output (LDO from +3V3),Off while GLOBAL_EN low,—,
 91,BT_nDisable,GPU GPIO6,BT_nDisable: input; low tells firmware to keep Bluetooth off (as CM4). 10 k pull-up,"Input, pulled high",OK,
 92,RUN_PG,CPU RUN,RUN_PG: 10 k pull-up to +3V3 + 100 nF (power-good delay; RP2350 has its own brown-out reset). Carrier can pull low to reset CPU,"Low until 3V3 is up, then high",OK,
@@ -102,7 +102,7 @@ pin,signal,assign,func,reset,risk,note
 101,USB_OTG_ID,CPU GPIO44,"USB_OTG_ID: CM4 IO Board drives ~2.5 V when micro-USB is plugged in (device mode), else 0 V (host via hub)",Input,OK,
 102,PCIe_CLK_nREQ,NC,"PCIe_CLK_nREQ: no PCIe on RP2350, so not needed. Its CPU pin now serves Ethernet",—,OK,
 103,USB_N,CPU USB_DM via 27 Ω,"USB D− (90 Ω pair), ESD array",—,OK,
-104,Reserved,CPU GPIO47 via 1 k,Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND,"Input, 10 k pull-up",LOW,"CM4 says ""do not connect"". Verify CM5-generation carriers leave pin 104 open"
+104,Reserved,GPU GPIO5 via 1 k,Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND,"Input, 10 k pull-up",LOW,"CM4 says ""do not connect"". Verify CM5-generation carriers leave pin 104 open"
 105,USB_P,CPU USB_DP via 27 Ω,"USB D+ (90 Ω pair), ESD array",—,OK,
 106,Reserved,NC,Reserved (CM4 says do not connect),—,OK,Could be a second carrier-detect strap
 107,GND,GND,Ground,—,—,

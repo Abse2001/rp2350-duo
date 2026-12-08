@@ -182,7 +182,7 @@
  {
   "pin": 21,
   "signal": "Pi_nLED_Activity",
-  "assign": "CPU GPIO46 \u2192 2N7002 drain",
+  "assign": "GPU GPIO4 \u2192 2N7002 drain",
   "func": "Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA",
   "reset": "Off (gate 4.7 k pull-down)",
   "risk": "OK",
@@ -795,7 +795,7 @@
   "pin": 89,
   "signal": "WL_nDisable",
   "assign": "ESP32-C3 EN",
-  "func": "WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 \u00b5F on EN; GPU GPIO4 also drives EN (open-drain)",
+  "func": "WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 \u00b5F on EN; CPU GPIO46 also drives EN (open-drain)",
   "reset": "High = radio on",
   "risk": "OK",
   "note": ""
@@ -929,7 +929,7 @@
  {
   "pin": 104,
   "signal": "Reserved",
-  "assign": "CPU GPIO47 via 1 k",
+  "assign": "GPU GPIO5 via 1 k",
   "func": "Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND",
   "reset": "Input, 10 k pull-up",
   "risk": "LOW",

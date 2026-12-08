@@ -11,5 +11,8 @@
     "@tscircuit/cli": "^0.1.2475",
     "tscircuit": "^0.0.3247"
   },
-  "main": "index.tsx"
+  "main": "index.tsx",
+  "dependencies": {
+    "@tsci/tscircuit.standard-jst-programmer": "^0.8.1"
+  }
 }

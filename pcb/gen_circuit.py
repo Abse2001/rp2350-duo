@@ -147,7 +147,7 @@ P = {
     'U_WIFI': (20.5, -1.5, 0),
     'U_ETH': (12.4, 17.2, 0), 'Y_ETH': (16.6, 17.2, 0),
     'BUCK_3V3': (-17.6, 18.0), 'BUCK_1V8': (12.2, 11.6), 'BUCK_GPU': (-17.6, -18.0),
-    'U_ESP_LDO': (12.4, -17.4, 0), 'Q_PWR': (16.4, -17.4, 0), 'Q_ACT': (12.6, 7.4, 0),
+    'U_ESP_LDO': (12.4, -17.4, 0), 'Q_PWR': (16.4, -17.4, 0), 'Q_ACT': (-8.6, 7.6, 0),
 }
 
 
@@ -210,9 +210,10 @@ cpu.update({rp_label(8): 'CPU_PSRAM_CS', rp_label(9): 'GPU_RUN', rp_label(10): '
             rp_label(24): 'LINK_STB', rp_label(25): 'LINK_RDY', rp_label(32): 'ESP_RXD', rp_label(33): 'ESP_TXD',
             rp_label(34): 'ETH_INT', rp_label(35): 'GPU_SWDIO', rp_label(36): 'ETH_MISO', rp_label(37): 'ETH_CS',
             rp_label(38): 'ETH_SCK', rp_label(39): 'ETH_MOSI', rp_label(45): 'GPU_SWCLK',
+            rp_label(46): 'ESP_EN', rp_label(47): 'ESP_BOOT',
             'RUN': cm4('RUN_PG'), 'SWCLK': 'CPU_SWCLK', 'SWDIO': 'CPU_SWDIO', 'USB_DP': 'CPU_USB_DP', 'USB_DM': 'CPU_USB_DM'})
 gpu.update({rp_label(0): 'LINK_D0', rp_label(1): 'LINK_D1', rp_label(2): 'LINK_D2', rp_label(3): 'LINK_D3',
-            rp_label(4): 'ESP_EN', rp_label(5): 'ESP_BOOT', rp_label(7): 'GPU_SPARE7', rp_label(8): 'GPU_SPARE8',
+            rp_label(7): 'GPU_SPARE7', rp_label(8): 'GPU_SPARE8',
             rp_label(9): 'LINK_STB', rp_label(10): 'LINK_RDY', rp_label(11): 'GPU_LED', rp_label(46): 'VIN5_SENSE',
             rp_label(47): 'GPU_PSRAM_CS', 'RUN': 'GPU_RUN', 'SWCLK': 'GPU_SWCLK', 'SWDIO': 'GPU_SWDIO'})
 assert len([k for k in cpu if k.startswith('GPIO')]) == 48
@@ -345,12 +346,16 @@ R('1k', cm4('PI_LED_nPWR'), 'GND', 1.8, 10.6, 90, 'bottom')
 R('10k', cm4('BT_nDisable'), 'V3V3', 2.7, 10.6, 90, 'bottom')
 R('4.7k', cm4('PCIe_nRST'), 'GND', 4.4, -10.4, 90, 'bottom')
 R('10k', cm4('GPIO_VREF'), 'CPU_GPIO_VREF_L', 7.0, 7.2, 90, 'bottom')
-R('1k', 'CM4_RESERVED_104', 'CPU_RESERVED_L', 8.0, 7.2, 90, 'bottom')
-R('10k', 'CPU_RESERVED_L', 'V3V3', 9.0, 7.2, 90, 'bottom')
+R('1k', 'CM4_RESERVED_104', 'GPU_RESERVED_L', -8.0, 7.2, 90, 'bottom')
+R('10k', 'GPU_RESERVED_L', 'GPU_3V3', -9.0, 7.2, 90, 'bottom')
 # LED_nACT: open-drain FET (sinks the carrier's 5 V-tolerant LED line)
 x, y, _ = P['Q_ACT']
-imp('A_2N7002', 'Q_ACT', x, y, {'G': 'CPU_PI_NLED_ACTIVITY_L', 'S': 'GND', 'D': cm4('Pi_nLED_Activity')})
-R('4.7k', 'CPU_PI_NLED_ACTIVITY_L', 'GND', x, y, 0, 'bottom')
+imp('A_2N7002', 'Q_ACT', x, y, {'G': 'GPU_PI_NLED_ACTIVITY_L', 'S': 'GND', 'D': cm4('Pi_nLED_Activity')}, soft=True)
+R('4.7k', 'GPU_PI_NLED_ACTIVITY_L', 'GND', x, y, 0, 'bottom')
+
+# 5-pin JST SH programming/test port (tscircuit/standard-jst-programmer, Raspberry Pi debug pinout + power + reset):
+# CPU SWD, NRST = CPU RUN, VOUT feeds the 5 V input so the whole module runs without a carrier (programmer set to 5 V)
+imp('StandardJstSwdResetUpward', 'J_PROG', 19.5, -12.6, {'VOUT': 'VIN5', 'SWDIO': 'CPU_SWDIO', 'GND': 'GND', 'SWCLK': 'CPU_SWCLK', 'NRST': cm4('RUN_PG')}, 0, 'top', soft=True)
 # +5 V monitor divider into GPU ADC6
 R('100k', 'VIN5', 'VIN5_SENSE', -20.0, -9.0, 90, 'bottom')
 R('100k', 'VIN5_SENSE', 'GND', -19.0, -9.0, 90, 'bottom')
@@ -416,7 +421,7 @@ import legalize
 legalize.run(parts, sizes_file=os.path.join(HERE, 'dist', 'index', 'circuit.json'))
 
 imports = sorted({re.match(r'<(\w+)', p['head']).group(1) for p in parts} - {'resistor', 'capacitor', 'testpoint', 'led'})
-import_lines = '\n'.join(f'import {{ {c} }} from "./imports/{c}"' for c in imports)
+import_lines = '\n'.join(f'import {{ {c} }} from "@tsci/tscircuit.standard-jst-programmer"' if c.startswith('StandardJst') else f'import {{ {c} }} from "./imports/{c}"' for c in imports)
 jsx = [f"{p['head']} {place(p['x'], p['y'], p['rot'], p['layer'])} {p['tail']} />" for p in parts]
 
 PATHS = os.path.join(HERE, 'route', 'paths.json')

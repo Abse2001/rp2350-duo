@@ -46,16 +46,16 @@
   "CM4 pin 78 GPIO_VREF",
   "CM4 pin 101 USB_OTG_ID",
   "GPU SWCLK + test pad",
-  "CM4 pin 21 Pi_nLED_Activity",
-  "CM4 pin 104 Reserved"
+  "ESP32-C3 EN (open-drain; lets the CPU reset the radio)",
+  "ESP32-C3 GPIO9 boot strap (low at reset = firmware-update mode)"
  ],
  "GPU": [
   "Link D0 \u2190 CPU GPIO20",
   "Link D1 \u2190 CPU GPIO21",
   "Link D2 \u2190 CPU GPIO22",
   "Link D3 \u2190 CPU GPIO23",
-  "ESP32-C3 EN (open-drain; lets the CPU reset the radio)",
-  "ESP32-C3 GPIO9 boot strap (low at reset = firmware-update mode)",
+  "CM4 pin 21 Pi_nLED_Activity",
+  "CM4 pin 104 Reserved",
   "CM4 pin 91 BT_nDisable",
   "Spare \u2192 test pad",
   "Spare \u2192 test pad",
