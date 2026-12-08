@@ -13,6 +13,12 @@
     "tools/**",
     "parts_*.json",
     "package-lock.json",
-    "index.circuit.json"
+    "index.circuit.json",
+    "imports/APS6404L_3SQR_ZR.tsx",
+    "imports/A_0402WGF2700TCE.tsx",
+    "imports/A_0402WGF270JTCE.tsx",
+    "imports/DF40C_100DP_0_4V_51_.tsx",
+    "imports/GD25Q128ESIG.tsx",
+    "imports/RCLAMP0524P_N.tsx"
   ]
 }
