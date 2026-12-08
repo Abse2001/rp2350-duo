@@ -1,0 +1,201 @@
+pin,signal,assign,func,reset,risk,note
+1,GND,GND,Ground,—,—,
+2,GND,GND,Ground,—,—,
+3,Ethernet_Pair3_P,NC,Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 Ω; TPD4EUSB30 ESD on carrier. Driving P≠N shorts two GPIOs,—,HIGH if used,Left unconnected in v1; policy is the user's call
+4,Ethernet_Pair1_P,CH390D MDIRP (pin 2),"10/100 Ethernet, 100 Ω pair to carrier magjack. CH390D has the 50 Ω terminations built in (no resistors); Auto-MDIX",PHY idle,OK,Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)
+5,Ethernet_Pair3_N,NC,Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 Ω; TPD4EUSB30 ESD on carrier. Driving P≠N shorts two GPIOs,—,HIGH if used,Left unconnected in v1; policy is the user's call
+6,Ethernet_Pair1_N,CH390D MDIRN (pin 3),"10/100 Ethernet, 100 Ω pair to carrier magjack. CH390D has the 50 Ω terminations built in (no resistors); Auto-MDIX",PHY idle,OK,Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)
+7,GND,GND,Ground,—,—,
+8,GND,GND,Ground,—,—,
+9,Ethernet_Pair2_N,NC,Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 Ω; TPD4EUSB30 ESD on carrier. Driving P≠N shorts two GPIOs,—,HIGH if used,Left unconnected in v1; policy is the user's call
+10,Ethernet_Pair0_N,CH390D MDITN (pin 5),"10/100 Ethernet, 100 Ω pair to carrier magjack. CH390D has the 50 Ω terminations built in (no resistors); Auto-MDIX",PHY idle,OK,Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)
+11,Ethernet_Pair2_P,NC,Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 Ω; TPD4EUSB30 ESD on carrier. Driving P≠N shorts two GPIOs,—,HIGH if used,Left unconnected in v1; policy is the user's call
+12,Ethernet_Pair0_P,CH390D MDITP (pin 4),"10/100 Ethernet, 100 Ω pair to carrier magjack. CH390D has the 50 Ω terminations built in (no resistors); Auto-MDIX",PHY idle,OK,Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)
+13,GND,GND,Ground,—,—,
+14,GND,GND,Ground,—,—,
+15,Ethernet_nLED3,CH390D LED2ACT (pin 16),Ethernet_nLED3 (activity): driven by the Ethernet chip; magjack LED via 470 Ω to 3.3 V on CM4 IO Board,Off (CH390D output high/floating),OK,
+16,Ethernet_SYNC_IN,NC,Ethernet_SYNC_IN: CM4 IO Board J2 header; labelled 1.8 V there,—,OK,Spare candidate (GPU GPIO8/46)
+17,Ethernet_nLED2,CH390D LED1SPD (pin 17),"Ethernet_nLED2 (speed): low = 100 Mbit, floating = 10 Mbit",Off,OK,
+18,Ethernet_SYNC_OUT,NC,Ethernet_SYNC_OUT: as SYNC_IN,—,OK,Spare candidate
+19,Ethernet_nLED1,NC,Ethernet_nLED1: not used on CM4 IO Board,—,OK,
+20,EEPROM_nWP,NC,EEPROM_nWP: write-protects the CM4 boot EEPROM; RP2350 Duo has none. Its CPU pin now serves Ethernet,—,OK,
+21,Pi_nLED_Activity,CPU GPIO46 → 2N7002 drain,"Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA",Off (gate 4.7 k pull-down),OK,
+22,GND,GND,Ground,—,—,
+23,GND,GND,Ground,—,—,
+24,GPIO26,CPU GPIO4,CM4 GPIO26 → CPU. HW: UART1 TX / I2C0 SDA; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+25,GPIO21,GPU GPIO41,CM4 GPIO21 → GPU. GPU ADC1; DPI D17,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+26,GPIO19,GPU GPIO39,CM4 GPIO19 → GPU. PWM / PIO; DPI D15,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+27,GPIO20,GPU GPIO40,CM4 GPIO20 → GPU. GPU ADC0; DPI D16,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+28,GPIO13,GPU GPIO33,CM4 GPIO13 → GPU. PWM / PIO; DPI D9,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+29,GPIO16,GPU GPIO36,CM4 GPIO16 → GPU. PWM / PIO; DPI D12,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+30,GPIO6,GPU GPIO26,CM4 GPIO6 → GPU. PWM / PIO; DPI D2,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+31,GPIO12,GPU GPIO32,CM4 GPIO12 → GPU. PWM / PIO; DPI D8,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+32,GND,GND,Ground,—,—,
+33,GND,GND,Ground,—,—,
+34,GPIO5,GPU GPIO25,CM4 GPIO5 → GPU. PWM / PIO; DPI D1,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+35,ID_SC,GPU GPIO21,CM4 GPIO1 → GPU. ID_SC: I2C0 SCL (HAT EEPROM); DPI DE,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+36,ID_SD,GPU GPIO20,CM4 GPIO0 → GPU. ID_SD: I2C0 SDA (HAT EEPROM); DPI PCLK,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+37,GPIO7,GPU GPIO27,CM4 GPIO7 → GPU. PWM / PIO; DPI D3,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+38,GPIO11,GPU GPIO31,CM4 GPIO11 → GPU. PWM / PIO; DPI D7,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+39,GPIO8,GPU GPIO28,CM4 GPIO8 → GPU. PWM / PIO; DPI D4,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+40,GPIO9,GPU GPIO29,CM4 GPIO9 → GPU. PWM / PIO; DPI D5,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+41,GPIO25,CPU GPIO3,CM4 GPIO25 → CPU. HW: I2C1 SCL / SPI0 TX; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+42,GND,GND,Ground,—,—,
+43,GND,GND,Ground,—,—,
+44,GPIO10,GPU GPIO30,CM4 GPIO10 → GPU. PWM / PIO; DPI D6,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+45,GPIO24,CPU GPIO2,CM4 GPIO24 → CPU. HW: I2C1 SDA / SPI0 SCK; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+46,GPIO22,CPU GPIO0,CM4 GPIO22 → CPU. HW: UART0 TX / I2C0 SDA / SPI0 RX; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+47,GPIO23,CPU GPIO1,CM4 GPIO23 → CPU. HW: UART0 RX / I2C0 SCL / SPI0 CSn; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+48,GPIO27,CPU GPIO5,CM4 GPIO27 → CPU. HW: UART1 RX / I2C0 SCL; PIO,"Hi-Z (RP2350 reset, pads isolated)",OK,
+49,GPIO18,GPU GPIO38,CM4 GPIO18 → GPU. PWM / PIO; DPI D14,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+50,GPIO17,GPU GPIO37,CM4 GPIO17 → GPU. PWM / PIO; DPI D13,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+51,GPIO15,GPU GPIO35,"CM4 GPIO15 → GPU. UART RX (F11 aux UART, verify) / PIO; DPI D11",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+52,GND,GND,Ground,—,—,
+53,GND,GND,Ground,—,—,
+54,GPIO4,GPU GPIO24,CM4 GPIO4 → GPU. PWM / PIO; DPI D0,Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+55,GPIO14,GPU GPIO34,"CM4 GPIO14 → GPU. UART TX (F11 aux UART on RP2350, verify) / PIO; DPI D10",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+56,GPIO3,GPU GPIO23,"CM4 GPIO3 → GPU. I2C1 SCL, 1.8 k pull-up on module (as CM4); DPI HSYNC",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+57,SD_CLK,CPU GPIO26,SD CLK (SPI1 SCK); 4-bit PIO SDIO: CLK = D0−2. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted),"Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+58,GPIO2,GPU GPIO22,"CM4 GPIO2 → GPU. I2C1 SDA, 1.8 k pull-up on module (as CM4); DPI VSYNC",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,3.3 V only (GPU IOVDD fixed)
+59,GND,GND,Ground,—,—,
+60,GND,GND,Ground,—,—,
+61,SD_DAT3,CPU GPIO31,"SD DAT3 / SPI CS (software), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)","Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+62,SD_CMD,CPU GPIO27,"SD CMD (SPI1 TX), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)","Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+63,SD_DAT0,CPU GPIO28,"SD DAT0 (SPI1 RX), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)","Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+64,SD_DAT5,NC,"8-bit eMMC data, not used (4-bit SD only)",—,OK,
+65,GND,GND,Ground,—,—,
+66,GND,GND,Ground,—,—,
+67,SD_DAT1,CPU GPIO29,"SD DAT1, 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)","Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+68,SD_DAT4,NC,"8-bit eMMC data, not used (4-bit SD only)",—,OK,
+69,SD_DAT2,CPU GPIO30,"SD DAT2, 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)","Hi-Z (RP2350 reset, pads isolated) + pull-up",OK,
+70,SD_DAT7,NC,"8-bit eMMC data, not used (4-bit SD only)",—,OK,
+71,GND,GND,Ground,—,—,
+72,SD_DAT6,NC,"8-bit eMMC data, not used (4-bit SD only)",—,OK,
+73,SD_VDD_OVERRIDE,NC,SD_VDD_OVERRIDE: input to CM4 for 1.8 V eMMC; not supported,—,OK,
+74,GND,GND,Ground,—,—,
+75,SD_PWR_ON,10 k to +3V3 (no GPIO),SD_PWR_ON: card power always on while the module runs (the IO Board default too),High,OK,
+76,Reserved,NC,Reserved (CM4 says do not connect),—,OK,Could be a second carrier-detect strap
+77,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+78,GPIO_VREF,"CPU GPIO43 (ADC3), sense only",GPIO_VREF: carrier ties it to pin 84 or 88. Module only measures it (10 k series). See IOVDD correction,Input,OK,Proposed: firmware keeps GPU-owned pins Hi-Z if it reads 1.8 V
+79,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+80,SCL0,CPU GPIO7 (I2C1 SCL),"SCL0: carrier RTC (PCF85063A 0x51), fan ctrl (EMC2301 0x2F), CSI/DSI I2C. 1.8 k pull-up on module (as CM4; carrier has none)","Hi-Z (RP2350 reset, pads isolated) + 1.8 k pull-up",OK,
+81,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+82,SDA0,CPU GPIO6 (I2C1 SDA),SDA0: as SCL0. 1.8 k pull-up on module,"Hi-Z (RP2350 reset, pads isolated) + 1.8 k pull-up",OK,
+83,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+84,CM4_3.3V (Output),+3V3,CM4_3.3V output (buck); 600 mA total budget for carrier,Off while GLOBAL_EN low,—,
+85,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+86,CM4_3.3V (Output),+3V3,CM4_3.3V output (buck),Off while GLOBAL_EN low,—,
+87,+5V (Input),+5V_IN,"5 V input → TPS563201 3.3 V buck, 5 V monitor divider",—,—,
+88,CM4_1.8V (Output),+1V8,CM4_1.8V output (LDO from +3V3),Off while GLOBAL_EN low,—,
+89,WL_nDisable,ESP32-C3 EN,WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 µF on EN; GPU GPIO4 also drives EN (open-drain),High = radio on,OK,
+90,CM4_1.8V (Output),+1V8,CM4_1.8V output (LDO from +3V3),Off while GLOBAL_EN low,—,
+91,BT_nDisable,GPU GPIO6,BT_nDisable: input; low tells firmware to keep Bluetooth off (as CM4). 10 k pull-up,"Input, pulled high",OK,
+92,RUN_PG,CPU RUN,RUN_PG: 10 k pull-up to +3V3 + 100 nF (power-good delay; RP2350 has its own brown-out reset). Carrier can pull low to reset CPU,"Low until 3V3 is up, then high",OK,
+93,nRPIBOOT,CPU QSPI_SS via 1 k,nRPIBOOT: low at reset = CPU BOOTSEL (USB mass-storage boot). Same circuit as Pico BOOTSEL,Floating on carrier (jumper open),OK,
+94,AnalogIP1,NC,AnalogIP1: as AnalogIP0,—,OK,
+95,PI_LED_nPWR,1 k to GND (no GPIO),"PI_LED_nPWR: held low, so the carrier power LED is lit whenever the module is powered",Low = LED on,OK,
+96,AnalogIP0,NC,"AnalogIP0: CM4 PMIC analog input, IO Board J2 header only; dropped to free a pin",—,OK,
+97,Camera_GPIO,NC,Camera_GPIO: camera power enable; dropped because RP2350 Duo cannot use a CSI camera,—,OK,
+98,GND,GND,Ground,—,—,
+99,GLOBAL_EN,Buck EN + LDO EN,GLOBAL_EN: 100 k pull-up to +5V on module (as CM4). Low = all module rails off,Pulled high,—,
+100,nEXTRST,1 k to RUN_PG (no GPIO),"nEXTRST: follows RUN_PG, low in reset and high once the CPU runs, like a CM4. CM4 IO Board uses it as USB hub RESET_N",Low until CPU runs,OK,
+101,USB_OTG_ID,CPU GPIO44,"USB_OTG_ID: CM4 IO Board drives ~2.5 V when micro-USB is plugged in (device mode), else 0 V (host via hub)",Input,OK,
+102,PCIe_CLK_nREQ,NC,"PCIe_CLK_nREQ: no PCIe on RP2350, so not needed. Its CPU pin now serves Ethernet",—,OK,
+103,USB_N,CPU USB_DM via 27 Ω,"USB D− (90 Ω pair), ESD array",—,OK,
+104,Reserved,CPU GPIO47 via 1 k,Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND,"Input, 10 k pull-up",LOW,"CM4 says ""do not connect"". Verify CM5-generation carriers leave pin 104 open"
+105,USB_P,CPU USB_DP via 27 Ω,"USB D+ (90 Ω pair), ESD array",—,OK,
+106,Reserved,NC,Reserved (CM4 says do not connect),—,OK,Could be a second carrier-detect strap
+107,GND,GND,Ground,—,—,
+108,GND,GND,Ground,—,—,
+109,PCIe_nRST,4.7 k to GND (no GPIO),PCIe_nRST: held low so a card in the slot stays in reset (RP2350 has no PCIe),Low,OK,
+110,PCIe_CLK_P,NC,"PCIe slot REFCLK, straight to slot",—,HIGH if used,Left unconnected in v1; policy is the user's call
+111,VDAC_COMP,NC,Composite video out (TV_OUT on carrier J2 header),—,HIGH if used,Left unconnected in v1; policy is the user's call
+112,PCIe_CLK_N,NC,"PCIe slot REFCLK, straight to slot",—,HIGH if used,Left unconnected in v1; policy is the user's call
+113,GND,GND,Ground,—,—,
+114,GND,GND,Ground,—,—,
+115,CAM1_D0_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+116,PCIe_RX_P,NC,PCIe slot RX (carrier AC-coupling caps); a card drives these,—,HIGH if used,Left unconnected in v1; policy is the user's call
+117,CAM1_D0_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+118,PCIe_RX_N,NC,PCIe slot RX (carrier AC-coupling caps); a card drives these,—,HIGH if used,Left unconnected in v1; policy is the user's call
+119,GND,GND,Ground,—,—,
+120,GND,GND,Ground,—,—,
+121,CAM1_D1_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+122,PCIe_TX_P,NC,"PCIe slot TX; CM4 has the AC caps on-module, carrier wires straight to slot",—,HIGH if used,Left unconnected in v1; policy is the user's call
+123,CAM1_D1_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+124,PCIe_TX_N,NC,"PCIe slot TX; CM4 has the AC caps on-module, carrier wires straight to slot",—,HIGH if used,Left unconnected in v1; policy is the user's call
+125,GND,GND,Ground,—,—,
+126,GND,GND,Ground,—,—,
+127,CAM1_C_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+128,CAM0_D0_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+129,CAM1_C_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+130,CAM0_D0_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+131,GND,GND,Ground,—,—,
+132,GND,GND,Ground,—,—,
+133,CAM1_D2_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+134,CAM0_D1_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+135,CAM1_D2_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+136,CAM0_D1_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+137,GND,GND,Ground,—,—,
+138,GND,GND,Ground,—,—,
+139,CAM1_D3_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+140,CAM0_C_N,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+141,CAM1_D3_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+142,CAM0_C_P,NC,"CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",—,HIGH if used,Left unconnected in v1; policy is the user's call
+143,HDMI1_HOTPLUG,CPU GPIO42 (ADC2),"HDMI1 hot-plug: 5 V from monitor → 10 k / 20 k divider + 100 k pull-down, ESD","Hi-Z (RP2350 reset, pads isolated)",OK,
+144,GND,GND,Ground,—,—,
+145,HDMI1_SDA,CPU GPIO40 (I2C0 SDA),"HDMI1 DDC SDA (EDID). 1.8 k pull-up to +3V3, ESD","Hi-Z (RP2350 reset, pads isolated)",OK,
+146,HDMI1_TX2_P,CPU GPIO18 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+147,HDMI1_SCL,CPU GPIO41 (I2C0 SCL),"HDMI1 DDC SCL. 1.8 k pull-up, ESD","Hi-Z (RP2350 reset, pads isolated)",OK,
+148,HDMI1_TX2_N,CPU GPIO19 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+149,HDMI1_CEC,NC,HDMI1 CEC: no pin left; HDMI0 has CEC,—,OK,
+150,GND,GND,Ground,—,—,
+151,HDMI0_CEC,GPU GPIO45,"HDMI0 CEC: open-drain, 27 k pull-up to +3V3 (as CM4), ESD",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+152,HDMI1_TX1_P,CPU GPIO16 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+153,HDMI0_HOTPLUG,GPU GPIO44 (ADC4),"HDMI0 hot-plug: 5 V from monitor → divider (10 k / 20 k) + 100 k pull-down, ESD",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+154,HDMI1_TX1_N,CPU GPIO17 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+155,GND,GND,Ground,—,—,
+156,GND,GND,Ground,—,—,
+157,DSI0_D0_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+158,HDMI1_TX0_P,CPU GPIO14 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+159,DSI0_D0_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+160,HDMI1_TX0_N,CPU GPIO15 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+161,GND,GND,Ground,—,—,
+162,GND,GND,Ground,—,—,
+163,DSI0_D1_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+164,HDMI1_CLK_P,CPU GPIO12 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+165,DSI0_D1_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+166,HDMI1_CLK_N,CPU GPIO13 (HSTX) via 270 Ω,"Second display: DVI TMDS from the CPU (100 Ω pair), RCLAMP0524P ESD. Lane order set in HSTX config","Hi-Z (RP2350 reset, pads isolated)",OK,
+167,GND,GND,Ground,—,—,
+168,GND,GND,Ground,—,—,
+169,DSI0_C_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+170,HDMI0_TX2_P,GPU GPIO18 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+171,DSI0_C_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+172,HDMI0_TX2_N,GPU GPIO19 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+173,GND,GND,Ground,—,—,
+174,GND,GND,Ground,—,—,
+175,DSI1_D0_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+176,HDMI0_TX1_P,GPU GPIO16 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+177,DSI1_D0_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+178,HDMI0_TX1_N,GPU GPIO17 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+179,GND,GND,Ground,—,—,
+180,GND,GND,Ground,—,—,
+181,DSI1_D1_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+182,HDMI0_TX0_P,GPU GPIO14 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+183,DSI1_D1_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+184,HDMI0_TX0_N,GPU GPIO15 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+185,GND,GND,Ground,—,—,
+186,GND,GND,Ground,—,—,
+187,DSI1_C_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+188,HDMI0_CLK_P,GPU GPIO12 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+189,DSI1_C_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+190,HDMI0_CLK_N,GPU GPIO13 (HSTX) via 270 Ω,"DVI TMDS (100 Ω pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+191,GND,GND,Ground,—,—,
+192,GND,GND,Ground,—,—,
+193,DSI1_D2_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+194,DSI1_D3_N,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+195,DSI1_D2_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+196,DSI1_D3_P,NC,"DSI FPC connector, direct. An attached display receives these",—,HIGH if used,Left unconnected in v1; policy is the user's call
+197,GND,GND,Ground,—,—,
+198,GND,GND,Ground,—,—,
+199,HDMI0_SDA,GPU GPIO42 (I2C1 SDA),"HDMI0 DDC SDA (EDID). 1.8 k pull-up to +3V3 on module (carrier has none), ESD",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,
+200,HDMI0_SCL,GPU GPIO43 (I2C1 SCL),"HDMI0 DDC SCL. 1.8 k pull-up, ESD",Hi-Z; GPU unpowered until CPU GPIO10 enables it,OK,

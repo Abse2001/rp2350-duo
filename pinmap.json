@@ -1,0 +1,1802 @@
+[
+ {
+  "pin": 1,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 2,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 3,
+  "signal": "Ethernet_Pair3_P",
+  "assign": "NC",
+  "func": "Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 \u03a9; TPD4EUSB30 ESD on carrier. Driving P\u2260N shorts two GPIOs",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 4,
+  "signal": "Ethernet_Pair1_P",
+  "assign": "CH390D MDIRP (pin 2)",
+  "func": "10/100 Ethernet, 100 \u03a9 pair to carrier magjack. CH390D has the 50 \u03a9 terminations built in (no resistors); Auto-MDIX",
+  "reset": "PHY idle",
+  "risk": "OK",
+  "note": "Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)"
+ },
+ {
+  "pin": 5,
+  "signal": "Ethernet_Pair3_N",
+  "assign": "NC",
+  "func": "Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 \u03a9; TPD4EUSB30 ESD on carrier. Driving P\u2260N shorts two GPIOs",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 6,
+  "signal": "Ethernet_Pair1_N",
+  "assign": "CH390D MDIRN (pin 3)",
+  "func": "10/100 Ethernet, 100 \u03a9 pair to carrier magjack. CH390D has the 50 \u03a9 terminations built in (no resistors); Auto-MDIX",
+  "reset": "PHY idle",
+  "risk": "OK",
+  "note": "Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)"
+ },
+ {
+  "pin": 7,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 8,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 9,
+  "signal": "Ethernet_Pair2_N",
+  "assign": "NC",
+  "func": "Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 \u03a9; TPD4EUSB30 ESD on carrier. Driving P\u2260N shorts two GPIOs",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 10,
+  "signal": "Ethernet_Pair0_N",
+  "assign": "CH390D MDITN (pin 5)",
+  "func": "10/100 Ethernet, 100 \u03a9 pair to carrier magjack. CH390D has the 50 \u03a9 terminations built in (no resistors); Auto-MDIX",
+  "reset": "PHY idle",
+  "risk": "OK",
+  "note": "Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)"
+ },
+ {
+  "pin": 11,
+  "signal": "Ethernet_Pair2_P",
+  "assign": "NC",
+  "func": "Unused gigabit pairs 2/3. Ethernet magjack transformer winding: P and N are DC-shorted through ~1 \u03a9; TPD4EUSB30 ESD on carrier. Driving P\u2260N shorts two GPIOs",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 12,
+  "signal": "Ethernet_Pair0_P",
+  "assign": "CH390D MDITP (pin 4)",
+  "func": "10/100 Ethernet, 100 \u03a9 pair to carrier magjack. CH390D has the 50 \u03a9 terminations built in (no resistors); Auto-MDIX",
+  "reset": "PHY idle",
+  "risk": "OK",
+  "note": "Carrier magjack centre taps must go to GND via caps only (CM4 IO Board: yes)"
+ },
+ {
+  "pin": 13,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 14,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 15,
+  "signal": "Ethernet_nLED3",
+  "assign": "CH390D LED2ACT (pin 16)",
+  "func": "Ethernet_nLED3 (activity): driven by the Ethernet chip; magjack LED via 470 \u03a9 to 3.3 V on CM4 IO Board",
+  "reset": "Off (CH390D output high/floating)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 16,
+  "signal": "Ethernet_SYNC_IN",
+  "assign": "NC",
+  "func": "Ethernet_SYNC_IN: CM4 IO Board J2 header; labelled 1.8 V there",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": "Spare candidate (GPU GPIO8/46)"
+ },
+ {
+  "pin": 17,
+  "signal": "Ethernet_nLED2",
+  "assign": "CH390D LED1SPD (pin 17)",
+  "func": "Ethernet_nLED2 (speed): low = 100 Mbit, floating = 10 Mbit",
+  "reset": "Off",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 18,
+  "signal": "Ethernet_SYNC_OUT",
+  "assign": "NC",
+  "func": "Ethernet_SYNC_OUT: as SYNC_IN",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": "Spare candidate"
+ },
+ {
+  "pin": 19,
+  "signal": "Ethernet_nLED1",
+  "assign": "NC",
+  "func": "Ethernet_nLED1: not used on CM4 IO Board",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 20,
+  "signal": "EEPROM_nWP",
+  "assign": "NC",
+  "func": "EEPROM_nWP: write-protects the CM4 boot EEPROM; RP2350 Duo has none. Its CPU pin now serves Ethernet",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 21,
+  "signal": "Pi_nLED_Activity",
+  "assign": "CPU GPIO46 \u2192 2N7002 drain",
+  "func": "Pi_nLED_Activity (LED_nACT): open-drain, 5 V tolerant, sinks 20 mA",
+  "reset": "Off (gate 4.7 k pull-down)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 22,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 23,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 24,
+  "signal": "GPIO26",
+  "assign": "CPU GPIO4",
+  "func": "CM4 GPIO26 \u2192 CPU. HW: UART1 TX / I2C0 SDA; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 25,
+  "signal": "GPIO21",
+  "assign": "GPU GPIO41",
+  "func": "CM4 GPIO21 \u2192 GPU. GPU ADC1; DPI D17",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 26,
+  "signal": "GPIO19",
+  "assign": "GPU GPIO39",
+  "func": "CM4 GPIO19 \u2192 GPU. PWM / PIO; DPI D15",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 27,
+  "signal": "GPIO20",
+  "assign": "GPU GPIO40",
+  "func": "CM4 GPIO20 \u2192 GPU. GPU ADC0; DPI D16",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 28,
+  "signal": "GPIO13",
+  "assign": "GPU GPIO33",
+  "func": "CM4 GPIO13 \u2192 GPU. PWM / PIO; DPI D9",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 29,
+  "signal": "GPIO16",
+  "assign": "GPU GPIO36",
+  "func": "CM4 GPIO16 \u2192 GPU. PWM / PIO; DPI D12",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 30,
+  "signal": "GPIO6",
+  "assign": "GPU GPIO26",
+  "func": "CM4 GPIO6 \u2192 GPU. PWM / PIO; DPI D2",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 31,
+  "signal": "GPIO12",
+  "assign": "GPU GPIO32",
+  "func": "CM4 GPIO12 \u2192 GPU. PWM / PIO; DPI D8",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 32,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 33,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 34,
+  "signal": "GPIO5",
+  "assign": "GPU GPIO25",
+  "func": "CM4 GPIO5 \u2192 GPU. PWM / PIO; DPI D1",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 35,
+  "signal": "ID_SC",
+  "assign": "GPU GPIO21",
+  "func": "CM4 GPIO1 \u2192 GPU. ID_SC: I2C0 SCL (HAT EEPROM); DPI DE",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 36,
+  "signal": "ID_SD",
+  "assign": "GPU GPIO20",
+  "func": "CM4 GPIO0 \u2192 GPU. ID_SD: I2C0 SDA (HAT EEPROM); DPI PCLK",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 37,
+  "signal": "GPIO7",
+  "assign": "GPU GPIO27",
+  "func": "CM4 GPIO7 \u2192 GPU. PWM / PIO; DPI D3",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 38,
+  "signal": "GPIO11",
+  "assign": "GPU GPIO31",
+  "func": "CM4 GPIO11 \u2192 GPU. PWM / PIO; DPI D7",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 39,
+  "signal": "GPIO8",
+  "assign": "GPU GPIO28",
+  "func": "CM4 GPIO8 \u2192 GPU. PWM / PIO; DPI D4",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 40,
+  "signal": "GPIO9",
+  "assign": "GPU GPIO29",
+  "func": "CM4 GPIO9 \u2192 GPU. PWM / PIO; DPI D5",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 41,
+  "signal": "GPIO25",
+  "assign": "CPU GPIO3",
+  "func": "CM4 GPIO25 \u2192 CPU. HW: I2C1 SCL / SPI0 TX; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 42,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 43,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 44,
+  "signal": "GPIO10",
+  "assign": "GPU GPIO30",
+  "func": "CM4 GPIO10 \u2192 GPU. PWM / PIO; DPI D6",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 45,
+  "signal": "GPIO24",
+  "assign": "CPU GPIO2",
+  "func": "CM4 GPIO24 \u2192 CPU. HW: I2C1 SDA / SPI0 SCK; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 46,
+  "signal": "GPIO22",
+  "assign": "CPU GPIO0",
+  "func": "CM4 GPIO22 \u2192 CPU. HW: UART0 TX / I2C0 SDA / SPI0 RX; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 47,
+  "signal": "GPIO23",
+  "assign": "CPU GPIO1",
+  "func": "CM4 GPIO23 \u2192 CPU. HW: UART0 RX / I2C0 SCL / SPI0 CSn; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 48,
+  "signal": "GPIO27",
+  "assign": "CPU GPIO5",
+  "func": "CM4 GPIO27 \u2192 CPU. HW: UART1 RX / I2C0 SCL; PIO",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 49,
+  "signal": "GPIO18",
+  "assign": "GPU GPIO38",
+  "func": "CM4 GPIO18 \u2192 GPU. PWM / PIO; DPI D14",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 50,
+  "signal": "GPIO17",
+  "assign": "GPU GPIO37",
+  "func": "CM4 GPIO17 \u2192 GPU. PWM / PIO; DPI D13",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 51,
+  "signal": "GPIO15",
+  "assign": "GPU GPIO35",
+  "func": "CM4 GPIO15 \u2192 GPU. UART RX (F11 aux UART, verify) / PIO; DPI D11",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 52,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 53,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 54,
+  "signal": "GPIO4",
+  "assign": "GPU GPIO24",
+  "func": "CM4 GPIO4 \u2192 GPU. PWM / PIO; DPI D0",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 55,
+  "signal": "GPIO14",
+  "assign": "GPU GPIO34",
+  "func": "CM4 GPIO14 \u2192 GPU. UART TX (F11 aux UART on RP2350, verify) / PIO; DPI D10",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 56,
+  "signal": "GPIO3",
+  "assign": "GPU GPIO23",
+  "func": "CM4 GPIO3 \u2192 GPU. I2C1 SCL, 1.8 k pull-up on module (as CM4); DPI HSYNC",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 57,
+  "signal": "SD_CLK",
+  "assign": "CPU GPIO26",
+  "func": "SD CLK (SPI1 SCK); 4-bit PIO SDIO: CLK = D0\u22122. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 58,
+  "signal": "GPIO2",
+  "assign": "GPU GPIO22",
+  "func": "CM4 GPIO2 \u2192 GPU. I2C1 SDA, 1.8 k pull-up on module (as CM4); DPI VSYNC",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": "3.3 V only (GPU IOVDD fixed)"
+ },
+ {
+  "pin": 59,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 60,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 61,
+  "signal": "SD_DAT3",
+  "assign": "CPU GPIO31",
+  "func": "SD DAT3 / SPI CS (software), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 62,
+  "signal": "SD_CMD",
+  "assign": "CPU GPIO27",
+  "func": "SD CMD (SPI1 TX), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 63,
+  "signal": "SD_DAT0",
+  "assign": "CPU GPIO28",
+  "func": "SD DAT0 (SPI1 RX), 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 64,
+  "signal": "SD_DAT5",
+  "assign": "NC",
+  "func": "8-bit eMMC data, not used (4-bit SD only)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 65,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 66,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 67,
+  "signal": "SD_DAT1",
+  "assign": "CPU GPIO29",
+  "func": "SD DAT1, 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 68,
+  "signal": "SD_DAT4",
+  "assign": "NC",
+  "func": "8-bit eMMC data, not used (4-bit SD only)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 69,
+  "signal": "SD_DAT2",
+  "assign": "CPU GPIO30",
+  "func": "SD DAT2, 10 k pull-up. Carrier has no pull-ups (CM4 IO Board R17/R18 not fitted)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 70,
+  "signal": "SD_DAT7",
+  "assign": "NC",
+  "func": "8-bit eMMC data, not used (4-bit SD only)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 71,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 72,
+  "signal": "SD_DAT6",
+  "assign": "NC",
+  "func": "8-bit eMMC data, not used (4-bit SD only)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 73,
+  "signal": "SD_VDD_OVERRIDE",
+  "assign": "NC",
+  "func": "SD_VDD_OVERRIDE: input to CM4 for 1.8 V eMMC; not supported",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 74,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 75,
+  "signal": "SD_PWR_ON",
+  "assign": "10 k to +3V3 (no GPIO)",
+  "func": "SD_PWR_ON: card power always on while the module runs (the IO Board default too)",
+  "reset": "High",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 76,
+  "signal": "Reserved",
+  "assign": "NC",
+  "func": "Reserved (CM4 says do not connect)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": "Could be a second carrier-detect strap"
+ },
+ {
+  "pin": 77,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 78,
+  "signal": "GPIO_VREF",
+  "assign": "CPU GPIO43 (ADC3), sense only",
+  "func": "GPIO_VREF: carrier ties it to pin 84 or 88. Module only measures it (10 k series). See IOVDD correction",
+  "reset": "Input",
+  "risk": "OK",
+  "note": "Proposed: firmware keeps GPU-owned pins Hi-Z if it reads 1.8 V"
+ },
+ {
+  "pin": 79,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 80,
+  "signal": "SCL0",
+  "assign": "CPU GPIO7 (I2C1 SCL)",
+  "func": "SCL0: carrier RTC (PCF85063A 0x51), fan ctrl (EMC2301 0x2F), CSI/DSI I2C. 1.8 k pull-up on module (as CM4; carrier has none)",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + 1.8 k pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 81,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 82,
+  "signal": "SDA0",
+  "assign": "CPU GPIO6 (I2C1 SDA)",
+  "func": "SDA0: as SCL0. 1.8 k pull-up on module",
+  "reset": "Hi-Z (RP2350 reset, pads isolated) + 1.8 k pull-up",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 83,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 84,
+  "signal": "CM4_3.3V (Output)",
+  "assign": "+3V3",
+  "func": "CM4_3.3V output (buck); 600 mA total budget for carrier",
+  "reset": "Off while GLOBAL_EN low",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 85,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 86,
+  "signal": "CM4_3.3V (Output)",
+  "assign": "+3V3",
+  "func": "CM4_3.3V output (buck)",
+  "reset": "Off while GLOBAL_EN low",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 87,
+  "signal": "+5V (Input)",
+  "assign": "+5V_IN",
+  "func": "5 V input \u2192 TPS563201 3.3 V buck, 5 V monitor divider",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 88,
+  "signal": "CM4_1.8V (Output)",
+  "assign": "+1V8",
+  "func": "CM4_1.8V output (LDO from +3V3)",
+  "reset": "Off while GLOBAL_EN low",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 89,
+  "signal": "WL_nDisable",
+  "assign": "ESP32-C3 EN",
+  "func": "WL_nDisable: low switches the Wi-Fi/Bluetooth module off (as CM4). 10 k pull-up + 1 \u00b5F on EN; GPU GPIO4 also drives EN (open-drain)",
+  "reset": "High = radio on",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 90,
+  "signal": "CM4_1.8V (Output)",
+  "assign": "+1V8",
+  "func": "CM4_1.8V output (LDO from +3V3)",
+  "reset": "Off while GLOBAL_EN low",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 91,
+  "signal": "BT_nDisable",
+  "assign": "GPU GPIO6",
+  "func": "BT_nDisable: input; low tells firmware to keep Bluetooth off (as CM4). 10 k pull-up",
+  "reset": "Input, pulled high",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 92,
+  "signal": "RUN_PG",
+  "assign": "CPU RUN",
+  "func": "RUN_PG: 10 k pull-up to +3V3 + 100 nF (power-good delay; RP2350 has its own brown-out reset). Carrier can pull low to reset CPU",
+  "reset": "Low until 3V3 is up, then high",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 93,
+  "signal": "nRPIBOOT",
+  "assign": "CPU QSPI_SS via 1 k",
+  "func": "nRPIBOOT: low at reset = CPU BOOTSEL (USB mass-storage boot). Same circuit as Pico BOOTSEL",
+  "reset": "Floating on carrier (jumper open)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 94,
+  "signal": "AnalogIP1",
+  "assign": "NC",
+  "func": "AnalogIP1: as AnalogIP0",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 95,
+  "signal": "PI_LED_nPWR",
+  "assign": "1 k to GND (no GPIO)",
+  "func": "PI_LED_nPWR: held low, so the carrier power LED is lit whenever the module is powered",
+  "reset": "Low = LED on",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 96,
+  "signal": "AnalogIP0",
+  "assign": "NC",
+  "func": "AnalogIP0: CM4 PMIC analog input, IO Board J2 header only; dropped to free a pin",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 97,
+  "signal": "Camera_GPIO",
+  "assign": "NC",
+  "func": "Camera_GPIO: camera power enable; dropped because RP2350 Duo cannot use a CSI camera",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 98,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 99,
+  "signal": "GLOBAL_EN",
+  "assign": "Buck EN + LDO EN",
+  "func": "GLOBAL_EN: 100 k pull-up to +5V on module (as CM4). Low = all module rails off",
+  "reset": "Pulled high",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 100,
+  "signal": "nEXTRST",
+  "assign": "1 k to RUN_PG (no GPIO)",
+  "func": "nEXTRST: follows RUN_PG, low in reset and high once the CPU runs, like a CM4. CM4 IO Board uses it as USB hub RESET_N",
+  "reset": "Low until CPU runs",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 101,
+  "signal": "USB_OTG_ID",
+  "assign": "CPU GPIO44",
+  "func": "USB_OTG_ID: CM4 IO Board drives ~2.5 V when micro-USB is plugged in (device mode), else 0 V (host via hub)",
+  "reset": "Input",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 102,
+  "signal": "PCIe_CLK_nREQ",
+  "assign": "NC",
+  "func": "PCIe_CLK_nREQ: no PCIe on RP2350, so not needed. Its CPU pin now serves Ethernet",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 103,
+  "signal": "USB_N",
+  "assign": "CPU USB_DM via 27 \u03a9",
+  "func": "USB D\u2212 (90 \u03a9 pair), ESD array",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 104,
+  "signal": "Reserved",
+  "assign": "CPU GPIO47 via 1 k",
+  "func": "Carrier-detect strap: official carriers leave Reserved pins open (reads high via pull-up); an RP2350 Duo carrier ties it to GND",
+  "reset": "Input, 10 k pull-up",
+  "risk": "LOW",
+  "note": "CM4 says \"do not connect\". Verify CM5-generation carriers leave pin 104 open"
+ },
+ {
+  "pin": 105,
+  "signal": "USB_P",
+  "assign": "CPU USB_DP via 27 \u03a9",
+  "func": "USB D+ (90 \u03a9 pair), ESD array",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 106,
+  "signal": "Reserved",
+  "assign": "NC",
+  "func": "Reserved (CM4 says do not connect)",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": "Could be a second carrier-detect strap"
+ },
+ {
+  "pin": 107,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 108,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 109,
+  "signal": "PCIe_nRST",
+  "assign": "4.7 k to GND (no GPIO)",
+  "func": "PCIe_nRST: held low so a card in the slot stays in reset (RP2350 has no PCIe)",
+  "reset": "Low",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 110,
+  "signal": "PCIe_CLK_P",
+  "assign": "NC",
+  "func": "PCIe slot REFCLK, straight to slot",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 111,
+  "signal": "VDAC_COMP",
+  "assign": "NC",
+  "func": "Composite video out (TV_OUT on carrier J2 header)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 112,
+  "signal": "PCIe_CLK_N",
+  "assign": "NC",
+  "func": "PCIe slot REFCLK, straight to slot",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 113,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 114,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 115,
+  "signal": "CAM1_D0_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 116,
+  "signal": "PCIe_RX_P",
+  "assign": "NC",
+  "func": "PCIe slot RX (carrier AC-coupling caps); a card drives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 117,
+  "signal": "CAM1_D0_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 118,
+  "signal": "PCIe_RX_N",
+  "assign": "NC",
+  "func": "PCIe slot RX (carrier AC-coupling caps); a card drives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 119,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 120,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 121,
+  "signal": "CAM1_D1_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 122,
+  "signal": "PCIe_TX_P",
+  "assign": "NC",
+  "func": "PCIe slot TX; CM4 has the AC caps on-module, carrier wires straight to slot",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 123,
+  "signal": "CAM1_D1_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 124,
+  "signal": "PCIe_TX_N",
+  "assign": "NC",
+  "func": "PCIe slot TX; CM4 has the AC caps on-module, carrier wires straight to slot",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 125,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 126,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 127,
+  "signal": "CAM1_C_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 128,
+  "signal": "CAM0_D0_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 129,
+  "signal": "CAM1_C_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 130,
+  "signal": "CAM0_D0_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 131,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 132,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 133,
+  "signal": "CAM1_D2_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 134,
+  "signal": "CAM0_D1_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 135,
+  "signal": "CAM1_D2_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 136,
+  "signal": "CAM0_D1_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 137,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 138,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 139,
+  "signal": "CAM1_D3_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 140,
+  "signal": "CAM0_C_N",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 141,
+  "signal": "CAM1_D3_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 142,
+  "signal": "CAM0_C_P",
+  "assign": "NC",
+  "func": "CSI FPC connector, direct. An attached camera drives these (1.2 V-class D-PHY)",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 143,
+  "signal": "HDMI1_HOTPLUG",
+  "assign": "CPU GPIO42 (ADC2)",
+  "func": "HDMI1 hot-plug: 5 V from monitor \u2192 10 k / 20 k divider + 100 k pull-down, ESD",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 144,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 145,
+  "signal": "HDMI1_SDA",
+  "assign": "CPU GPIO40 (I2C0 SDA)",
+  "func": "HDMI1 DDC SDA (EDID). 1.8 k pull-up to +3V3, ESD",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 146,
+  "signal": "HDMI1_TX2_P",
+  "assign": "CPU GPIO18 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 147,
+  "signal": "HDMI1_SCL",
+  "assign": "CPU GPIO41 (I2C0 SCL)",
+  "func": "HDMI1 DDC SCL. 1.8 k pull-up, ESD",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 148,
+  "signal": "HDMI1_TX2_N",
+  "assign": "CPU GPIO19 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 149,
+  "signal": "HDMI1_CEC",
+  "assign": "NC",
+  "func": "HDMI1 CEC: no pin left; HDMI0 has CEC",
+  "reset": "\u2014",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 150,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 151,
+  "signal": "HDMI0_CEC",
+  "assign": "GPU GPIO45",
+  "func": "HDMI0 CEC: open-drain, 27 k pull-up to +3V3 (as CM4), ESD",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 152,
+  "signal": "HDMI1_TX1_P",
+  "assign": "CPU GPIO16 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 153,
+  "signal": "HDMI0_HOTPLUG",
+  "assign": "GPU GPIO44 (ADC4)",
+  "func": "HDMI0 hot-plug: 5 V from monitor \u2192 divider (10 k / 20 k) + 100 k pull-down, ESD",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 154,
+  "signal": "HDMI1_TX1_N",
+  "assign": "CPU GPIO17 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 155,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 156,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 157,
+  "signal": "DSI0_D0_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 158,
+  "signal": "HDMI1_TX0_P",
+  "assign": "CPU GPIO14 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 159,
+  "signal": "DSI0_D0_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 160,
+  "signal": "HDMI1_TX0_N",
+  "assign": "CPU GPIO15 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 161,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 162,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 163,
+  "signal": "DSI0_D1_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 164,
+  "signal": "HDMI1_CLK_P",
+  "assign": "CPU GPIO12 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 165,
+  "signal": "DSI0_D1_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 166,
+  "signal": "HDMI1_CLK_N",
+  "assign": "CPU GPIO13 (HSTX) via 270 \u03a9",
+  "func": "Second display: DVI TMDS from the CPU (100 \u03a9 pair), RCLAMP0524P ESD. Lane order set in HSTX config",
+  "reset": "Hi-Z (RP2350 reset, pads isolated)",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 167,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 168,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 169,
+  "signal": "DSI0_C_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 170,
+  "signal": "HDMI0_TX2_P",
+  "assign": "GPU GPIO18 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 171,
+  "signal": "DSI0_C_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 172,
+  "signal": "HDMI0_TX2_N",
+  "assign": "GPU GPIO19 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 173,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 174,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 175,
+  "signal": "DSI1_D0_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 176,
+  "signal": "HDMI0_TX1_P",
+  "assign": "GPU GPIO16 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 177,
+  "signal": "DSI1_D0_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 178,
+  "signal": "HDMI0_TX1_N",
+  "assign": "GPU GPIO17 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 179,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 180,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 181,
+  "signal": "DSI1_D1_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 182,
+  "signal": "HDMI0_TX0_P",
+  "assign": "GPU GPIO14 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 183,
+  "signal": "DSI1_D1_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 184,
+  "signal": "HDMI0_TX0_N",
+  "assign": "GPU GPIO15 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 185,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 186,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 187,
+  "signal": "DSI1_C_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 188,
+  "signal": "HDMI0_CLK_P",
+  "assign": "GPU GPIO12 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 189,
+  "signal": "DSI1_C_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 190,
+  "signal": "HDMI0_CLK_N",
+  "assign": "GPU GPIO13 (HSTX) via 270 \u03a9",
+  "func": "DVI TMDS (100 \u03a9 pair), low-cap ESD. Lane-to-pair order and P/N swap are set in HSTX config, final order chosen at layout",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 191,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 192,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 193,
+  "signal": "DSI1_D2_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 194,
+  "signal": "DSI1_D3_N",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 195,
+  "signal": "DSI1_D2_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 196,
+  "signal": "DSI1_D3_P",
+  "assign": "NC",
+  "func": "DSI FPC connector, direct. An attached display receives these",
+  "reset": "\u2014",
+  "risk": "HIGH if used",
+  "note": "Left unconnected in v1; policy is the user's call"
+ },
+ {
+  "pin": 197,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 198,
+  "signal": "GND",
+  "assign": "GND",
+  "func": "Ground",
+  "reset": "\u2014",
+  "risk": "\u2014",
+  "note": ""
+ },
+ {
+  "pin": 199,
+  "signal": "HDMI0_SDA",
+  "assign": "GPU GPIO42 (I2C1 SDA)",
+  "func": "HDMI0 DDC SDA (EDID). 1.8 k pull-up to +3V3 on module (carrier has none), ESD",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ },
+ {
+  "pin": 200,
+  "signal": "HDMI0_SCL",
+  "assign": "GPU GPIO43 (I2C1 SCL)",
+  "func": "HDMI0 DDC SCL. 1.8 k pull-up, ESD",
+  "reset": "Hi-Z; GPU unpowered until CPU GPIO10 enables it",
+  "risk": "OK",
+  "note": ""
+ }
+]

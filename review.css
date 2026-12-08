@@ -1,0 +1,63 @@
+<style>
+/* VOICE work: an engineering review sheet for a hardware decision
+   IDEA the connector itself: two 100-pin DF40 strips, every pad coloured by owner
+   PICTURE both connectors drawn pad by pad, top of first screen, click a pad to jump to its row
+   COLOUR pale pink ground, ink, teal = CPU, claret = GPU, amber = power, grey = GND
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT title + ask on top, connector strips full width beneath; phone: same order, strips wrap */
+:root{color-scheme:light dark;--bg:light-dark(#fff1ec,#1c1512);--panel:light-dark(#ffffff,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5b524e,#b9aca6);--rule:light-dark(#e6cfc7,#4a3b35);--cpu:light-dark(#0d7680,#3fb6bf);--eth:light-dark(#7cc4c9,#1f6e75);--gpu:light-dark(#990f3d,#e0507f);--pwr:light-dark(#b86e00,#e9a640);--gnd:light-dark(#b9b0ac,#5d534f);--nc:light-dark(#fff1ec,#1c1512);--warn:light-dark(#fde7c8,#3d2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;max-width:40ch}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.ask{font-size:18px;max-width:70ch}
+.meta{color:var(--mute);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:14px 0 10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block;border:1px solid var(--rule)}
+.conn{margin:12px 0 18px}
+.conn h3{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;background:var(--panel);padding:8px;border:1px solid var(--rule);border-radius:4px}
+.pad{height:22px;border-radius:2px;cursor:pointer;border:1px solid transparent;padding:0}
+.pad:hover,.pad:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.pad.CPU{background:var(--cpu)}.pad.ETH{background:var(--eth)}.pad.GPU{background:var(--gpu)}.pad.PWR{background:var(--pwr)}.pad.GND{background:var(--gnd)}
+.pad.NC{background:var(--nc);border-color:var(--rule)}
+.pad.RISK{background:repeating-linear-gradient(135deg,var(--nc) 0 3px,color-mix(in srgb,var(--gpu) 45%,transparent) 3px 5px);border-color:var(--gpu)}
+.pad.LOW{box-shadow:inset 0 -5px 0 var(--pwr)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:2px 8px 0}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:8px}
+.tally div{border-top:3px solid var(--rule);padding-top:6px}
+.tally b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.tally small{color:var(--mute);font-size:14px}
+.corr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{font-size:15px;margin:0 0 6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px;white-space:nowrap}
+.t-fix{background:var(--warn)}.t-dec{background:color-mix(in srgb,var(--gpu) 18%,transparent)}.t-ok{background:color-mix(in srgb,var(--cpu) 18%,transparent)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:color-mix(in srgb,var(--ink) 6%,var(--panel));position:sticky;top:0}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr.hl td{background:var(--warn)}
+.own{font-weight:600;white-space:nowrap}
+.own.CPU{color:var(--cpu)}.own.ETH{color:var(--cpu)}.own.GPU{color:var(--gpu)}.own.PWR{color:var(--pwr)}
+.risk-HIGH{color:var(--gpu);font-weight:600}.risk-LOW{color:var(--pwr);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters button{font:inherit;font-size:14px;min-height:36px;padding:4px 14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:18px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input{font:inherit;font-size:16px;min-height:36px;padding:4px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;width:14em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}
+.tall{max-height:560px;overflow:auto;border:1px solid var(--rule)}
+pre.mermaid{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:10px;overflow-x:auto}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px;max-width:72ch}
+code{font-size:14px;overflow-wrap:anywhere}
+.ext{color:var(--gpu);font-weight:600}.basic{color:var(--cpu);font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:7em 1fr;gap:8px;border:0;padding:2px 4px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600}.strip{gap:1px;padding:4px}.pad{height:18px}}
+</style>

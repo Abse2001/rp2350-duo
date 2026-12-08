@@ -1,0 +1,138 @@
+<header class="band"><div class="wrap">
+<p class="meta">RP2350 Duo · CM4-format dual RP2350B module · pin map draft 3 for review · 8 Dec 2026</p>
+<h1>Dual HDMI, Ethernet and Wi-Fi for about $19.35 in parts</h1>
+<p class="ask">Draft 3 adds a second HDMI port driven by the CPU and Wi-Fi + Bluetooth from a certified ESP32-C3-MINI-1U. All 96 RP2350 GPIOs and all 200 CM4 pins are assigned, with no I/O expander. Please approve the map. Two layout decisions (bottom-side connectors, board thickness) are still open.</p>
+<div class="key">
+<span><i class="sw" style="background:var(--cpu)"></i>CPU</span>
+<span><i class="sw" style="background:var(--eth)"></i>Ethernet / Wi-Fi chip</span>
+<span><i class="sw" style="background:var(--gpu)"></i>GPU</span>
+<span><i class="sw" style="background:var(--pwr)"></i>Power, or tied by a resistor</span>
+<span><i class="sw" style="background:var(--gnd)"></i>Ground</span>
+<span><i class="sw" style="background:var(--nc)"></i>No-connect</span>
+<span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--nc) 0 3px,var(--gpu) 3px 5px)"></i>Not connected: carrier hardware, unsafe to drive</span>
+<span><i class="sw" style="box-shadow:inset 0 -4px 0 var(--pwr)"></i>Used, goes to carrier hardware (low risk)</span>
+</div>
+<div class="conn"><h3>Connector 1 (pins 1–100) · odd pins top row, even pins bottom row · click a pad</h3><div class="strip" id="s1"></div><div class="axis"><span>1 / 2</span><span>99 / 100</span></div></div>
+<div class="conn"><h3>Connector 2 (pins 101–200)</h3><div class="strip" id="s2"></div><div class="axis"><span>101 / 102</span><span>199 / 200</span></div></div>
+<div class="tally" id="tally"></div>
+</div></header>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Parts cost: about $19.35 per module</h2>
+<p>Prices are from the JLC parts library today, at its listed price. Passives are an estimate. Not included: the PCB, assembly and stencil charges, and JLC's extended-part fee of about $3 per part type per order. This draft has 10 extended types, so about $30 per order.</p>
+<div class="two">
+<div class="scroll"><table class="stack"><thead><tr><th>Block</th><th>Parts</th><th>Per module</th></tr></thead><tbody id="costT"></tbody></table></div>
+<div>
+<h3 style="margin-top:0">Where the money goes</h3>
+<div id="costBars"></div>
+<h3>Ways to go lower, your call</h3>
+<ul>
+<li><b>GPU without flash: −$1.49.</b> The CPU already loads the GPU over SWD, so it can put the GPU's program into the GPU's RAM at every boot, from the CPU's own flash. Startup takes a fraction of a second longer.</li>
+<li><b>GPU without PSRAM: −$2.58.</b> A 640×480 picture at 8 bits per pixel (300 KB) fits in the GPU's 520 KB internal RAM. You lose 16-bit colour at 640×480 and the room for large graphics.</li>
+<li>Both together bring the parts to about <b>$15.29</b>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What draft 3 changed</h2>
+<div class="corr">
+<div class="card"><h3><span class="tag t-ok">added</span>Second HDMI port (HDMI1) from the CPU</h3><p>The CPU's own HSTX block (GPIO12–19) drives HDMI1 as DVI, with no extra chip: 270 Ω resistors and ESD only. EDID on CPU GPIO40/41, hot-plug on GPIO42. HDMI1's CEC is left unconnected; HDMI0 keeps CEC. The CPU draws the second picture itself, so it uses some CPU time and RAM.</p></div>
+<div class="card"><h3><span class="tag t-ok">added</span>Wi-Fi + Bluetooth: ESP32-C3-MINI-1U ($3.13)</h3><p>A certified module, so no radio certification is needed for us. It has a U.FL antenna socket, like a CM4. It talks to the CPU over UART0 (GPIO32/33). The carrier's <code>WL_nDisable</code> switches it off, as on a CM4, and <code>BT_nDisable</code> tells firmware to keep Bluetooth off. Two spare GPU pins control its enable and update-mode pins, so the CPU can load its firmware with no extra programming step at the factory.</p></div>
+<div class="card"><h3><span class="tag t-fix">changed</span>Link to the GPU is 4 data bits, and pins moved</h3><p>The link is now CPU GPIO20–25 to GPU GPIO0–3, 9 and 10: 4 data lines plus strobe and ready. It still moves tens of MB/s. <b>GPU RUN moved from CPU GPIO13 to GPIO9</b>, because GPIO13 is now part of HDMI1. GPU SWCLK (GPIO45) and SWDIO (GPIO35) stay where they were in the handheld.</p></div>
+<div class="card"><h3><span class="tag t-fix">changed</span>Three CM4 outputs tied by resistors, not GPIOs</h3><p><code>nEXTRST</code> follows RUN_PG through 1 k, so it's low in reset and high once the CPU runs, exactly as on a CM4. The power LED is held on through 1 k to ground. SD power is held on through 10 k. Camera enable and AnalogIP0/1 are dropped. The ID EEPROM is replaced by RP2350 OTP memory, and the TLV803 supervisor by an RC delay (the RP2350 has its own brown-out reset). That removes two parts.</p></div>
+<div class="card"><h3><span class="tag t-fix">cheaper</span>Same functions, cheaper parts</h3><p>One ESD part, RCLAMP0524P (0.35 pF, $0.06), now protects both HDMI ports and USB. Its 0.35 pF is low enough for the video lines, and it replaces two other ESD parts. Flash is GigaDevice GD25Q128E ($1.49) instead of Winbond W25Q128JV ($2.45); its RP2350 boot support still needs checking. The 1.8 V output uses a third TPS563201 buck. That's cheaper than the LDO ($0.12 against $0.24) and gives the full 600 mA.</p></div>
+<div class="card"><h3><span class="tag t-dec">decide</span>Still open from draft 1</h3><p><b>Bottom-side connectors:</b> the DF40 plugs must sit on the module's underside, so this needs JLC two-sided assembly (recommended) or hand-soldering. <b>Board thickness:</b> 1.2 mm, as a CM4 (recommended), or 1.6 mm. <b>Both chips at a fixed 3.3 V:</b> the CH390D and ESP32-C3 need it too, so I've assumed it.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Full 200-pin map</h2>
+<p>Reset state is shown for the moment after power-up. Per RP2350 erratum E9 (verify), any pin whose low state matters gets an external 4.7 k pull-down.</p>
+<div class="filters" id="flt">
+<button data-f="all" aria-pressed="true">All 200</button><button data-f="CPU">CPU</button><button data-f="ETH">Ethernet / Wi-Fi</button><button data-f="GPU">GPU</button><button data-f="PWR">Power / ties</button><button data-f="risk">Risky</button><button data-f="NC">No-connect</button><button data-f="GND">Ground</button>
+<input id="q" type="search" placeholder="Search signal or GPIO" aria-label="Search pins">
+</div>
+<div class="scroll tall"><table class="stack" id="pt"><thead><tr><th>Pin</th><th>CM4 signal</th><th>Module connection</th><th>Function on RP2350 Duo</th><th>State at reset</th><th>Risk</th></tr></thead><tbody></tbody></table></div>
+<p class="meta" style="margin-top:8px">Generated by <code>gen_pinmap.py</code> into <code>pinmap.csv</code>, <code>pinmap.json</code> and <code>chipmap.json</code>. The script fails if any RP2350 GPIO is used twice or left unassigned.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>All 96 RP2350 GPIOs, each used once</h2>
+<p>Coloured rows go to the CM4 connector; plain rows stay on the module. The GPU keeps two spare pins (GPIO7, GPIO8) on test pads.</p>
+<div class="two">
+<div><h3>CPU (U1)</h3><div class="scroll"><table id="cpuT"><thead><tr><th>GPIO</th><th>Use</th></tr></thead><tbody></tbody></table></div></div>
+<div><h3>GPU (U_GPU)</h3><div class="scroll"><table id="gpuT"><thead><tr><th>GPIO</th><th>Use</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Risky pins: all left unconnected</h2>
+<p>These connect to carrier hardware the RP2350 can't drive. They're unconnected in v1, and the policy for later is yours.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Group</th><th>Pins</th><th>What the IO Board connects</th><th>Danger if driven</th></tr></thead><tbody>
+<tr><td data-l="Group">Ethernet pairs 2/3</td><td data-l="Pins" class="num">3, 5, 9, 11</td><td data-l="Carrier">1:1 magjack transformer + TPD4EUSB30 ESD</td><td data-l="Danger">P and N are shorted through the winding (about 1 Ω DC). Pairs 0/1 go to the CH390D and carry no risk.</td></tr>
+<tr><td data-l="Group">PCIe data / clock</td><td data-l="Pins" class="num">110, 112, 116–124</td><td data-l="Carrier">Straight to the x1 slot</td><td data-l="Danger">A card drives RX. PCIe_nRST is held low, so a card stays in reset.</td></tr>
+<tr><td data-l="Group">Camera CSI0/1</td><td data-l="Pins" class="num">115–142</td><td data-l="Carrier">22-pin FPC connectors, direct</td><td data-l="Danger">An attached camera drives these lines.</td></tr>
+<tr><td data-l="Group">Display DSI0/1</td><td data-l="Pins" class="num">157–196</td><td data-l="Carrier">22-pin FPC connectors, direct</td><td data-l="Danger">A panel's low-voltage receivers would see 3.3 V swings.</td></tr>
+<tr><td data-l="Group">VDAC_COMP</td><td data-l="Pins" class="num">111</td><td data-l="Carrier">TV_OUT on the J2 header</td><td data-l="Danger">Low.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Block diagram</h2>
+<pre class="mermaid">
+flowchart LR
+  subgraph CAR["CM4 carrier (DF40 x2 on module underside)"]
+    V5["+5V 77-87"]; GEN["GLOBAL_EN 99"]; RPG["RUN_PG 92 / nEXTRST 100"]; RBOOT["nRPIBOOT 93"]
+    USB["USB2 103/105"]; SD["SD 57-69"]; HDR["CM4 GPIO0-21"]; HDR2["CM4 GPIO22-27"]
+    H0["HDMI0"]; H1["HDMI1"]; I2C0["SDA0/SCL0"]; ETHP["Ethernet pairs 0/1, LEDs"]; WL["WL_nDisable / BT_nDisable"]
+    O33["3.3V out 84/86"]; O18["1.8V out 88/90"]; VREF["GPIO_VREF 78"]
+  end
+  V5 --> B33["TPS563201 3.3 V"]
+  GEN -->|EN| B33
+  B33 --> O33
+  B33 --> B18["TPS563201 1.8 V"] --> O18
+  V5 --> BG["TPS563201 GPU 3.3 V, EN = CPU GPIO10"]
+  subgraph CPU["CPU: RP2350B"]
+    CF["GD25Q128 16 MB"]; CP["APS6404L 8 MB"]
+  end
+  subgraph GPU["GPU: RP2350B"]
+    GF["GD25Q128 16 MB"]; GP["APS6404L 8 MB"]
+  end
+  RPG --- CPU
+  RBOOT -->|"1k to QSPI_SS"| CPU
+  USB ---|"27 ohm + ESD"| CPU
+  SD --- CPU
+  HDR2 --- CPU
+  I2C0 --- CPU
+  VREF -->|ADC| CPU
+  CPU ---|"HSTX GPIO12-19"| H1
+  CPU ---|"SPI0"| ETH["CH390D 10/100"] --- ETHP
+  CPU ---|"UART0"| WIFI["ESP32-C3-MINI-1U Wi-Fi/BLE"]
+  WL --> WIFI
+  CPU ==>|"4-bit link + strobe/ready"| GPU
+  CPU -->|"SWD + RUN"| GPU
+  BG --> GPU
+  GPU ---|"HSTX GPIO12-19"| H0
+  GPU ---|"GPIO20-41"| HDR
+</pre>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Bill of materials</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Part</th><th>Package</th><th>Qty</th><th>LCSC</th><th>JLC</th><th>Each</th><th>Line</th></tr></thead><tbody id="bom"></tbody></table></div>
+<p class="meta" style="margin-top:8px">Optional, not in the total: BOOTSEL and RUN buttons (TS-1088, C720477, basic, $0.06 each). The carrier's nRPIBOOT jumper and RUN_PG already do the same jobs, so I left them out.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What I need from you</h2>
+<ul>
+<li><b>Approve this pin map</b>, or mark changes.</li>
+<li><b>Connectors:</b> JLC two-sided assembly for the two DF40 plugs (recommended), or hand-solder?</li>
+<li><b>Board:</b> 1.2 mm 4-layer (recommended, CM4 spec) or 1.6 mm?</li>
+<li><b>Cost options:</b> GPU without flash (−$1.49)? GPU without PSRAM (−$2.58)?</li>
+<li><b>Carrier-detect:</b> add Reserved pin 106 as a second strap? It has no free pin now, so it would take a GPU spare.</li>
+</ul>
+<p class="meta">Still to verify before layout: the DF40 X/Y positions against Raspberry Pi's CM4 design files; GD25Q128E boot on RP2350; the core-inductor LCSC number and price; RP2350 erratum E9 pull strengths; the HSTX resistor value. Also the ESP32-C3-MINI-1U height: about 2.4 mm, right at the height limit.</p>
+</div></section>
