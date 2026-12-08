@@ -24,7 +24,9 @@ lines.append(f"BOUNDS {b['minX']} {b['minY']} {b['maxX']} {b['maxY']}")
 lines.append(f"NETS {len(conns)}")
 for c in conns:
     pts = c['pointsToConnect']
-    lines.append(f"NET {c['name']} {c.get('width', 0.127)} {len(pts)}")
+    w = c.get('width', 0.127)
+    w = 0.1 if w <= 0.127 else w      # signals at JLC's 0.1 mm; power nets keep their width
+    lines.append(f"NET {c['name']} {w} {len(pts)}")
     for p in pts:
         layers = p.get('layers') or [p['layer']]
         m = 0

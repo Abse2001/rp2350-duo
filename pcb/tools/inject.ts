@@ -30,7 +30,7 @@ let unkeyed = 0
 function addRoute(route: any[], tag: string, conn?: string) {
   const id = `pcb_trace_${tag}_${tn++}`
   const base = (conn ?? "").split("_mst")[0]
-  const key = keyOf.get(base) ?? {}
+  const netKey = keyOf.get(base) ?? {}
   if (!keyOf.has(base)) unkeyed++
   const clean: any[] = []
   for (const p of route) {
@@ -41,13 +41,13 @@ function addRoute(route: any[], tag: string, conn?: string) {
       const key = `${p.x.toFixed(4)},${p.y.toFixed(4)}`
       if (!seenVia.has(key)) {
         seenVia.add(key)
-        cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id, ...key })
+        cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id, ...netKey })
       }
     }
   }
   // a pcb_trace needs at least two wire points; a lone via (via in pad) is just the via
   if (clean.filter((p) => p.route_type === "wire").length >= 2) {
-    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean, ...key })
+    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean, ...netKey })
   }
 }
 

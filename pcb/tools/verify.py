@@ -160,6 +160,27 @@ for grp, isls in group_islands.items():
         opens.append((group_label.get(grp, grp), sorted(pieces.values(), key=len, reverse=True)))
 
 # ---------------------------------------------------------------- spacing between islands
+key_group = {}
+for e in by['source_net'] + by['source_trace']:
+    k = e.get('subcircuit_connectivity_map_key')
+    if k:
+        key_group[k] = find(e.get('source_net_id') or e['source_trace_id'])
+def net_of(i):
+    l, g, k, ref = items[i]
+    if k == 'pad':
+        return find(port_src[ref['pcb_port_id']]) if ref.get('pcb_port_id') in port_src else None
+    if k == 'pour':
+        return find(ref['source_net_id']) if ref.get('source_net_id') else None
+    return key_group.get(ref.get('subcircuit_connectivity_map_key'))
+def label(i):
+    l, g, k, ref = items[i]
+    if k == 'pad':
+        return 'pad ' + port_label(ref.get('pcb_port_id'))
+    if k == 'trace':
+        return ref['pcb_trace_id']
+    if k == 'via':
+        return f"via {ref['pcb_via_id']} {ref.get('pcb_trace_id', '')}"
+    return k
 spacing = []
 for l, (tree, idx) in trees.items():
     for i in idx:
@@ -170,10 +191,13 @@ for l, (tree, idx) in trees.items():
                 continue
             if items[i][2] == 'pour' and items[j][2] == 'pour':
                 continue
+            ni, nj = net_of(i), net_of(j)
+            if ni is not None and ni == nj:
+                continue
             d = gi.distance(items[j][1])
             if d < CLR:
                 c = gi.centroid if items[i][2] != 'pour' else items[j][1].centroid
-                spacing.append((l, round(d, 3), items[i][2], items[j][2], round(c.x, 2), round(c.y, 2)))
+                spacing.append((l, round(d, 3), items[i][2], items[j][2], round(c.x, 2), round(c.y, 2), label(i), label(j)))
 
 # ---------------------------------------------------------------- via in pad
 vip = []

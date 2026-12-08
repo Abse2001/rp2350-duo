@@ -411,7 +411,7 @@ for s in shapes:
     net = conn_of_port.get(port)
     if net not in (gnd_conn, v3v3_conn, gpu3_conn) or port in done_ports:
         continue
-    if s.meta.get('source_component_name') in ('J1', 'J2'):
+    if s.meta.get('source_component_name') in ('J1', 'J2') and not str(s.meta.get('source_port_name', '')).startswith('HOLD'):
         continue
     layer = 'bottom' if 'bottom' in s.layers and len(s.layers) == 1 else 'top'
     if len(s.layers) > 1:      # plated hole: already through all layers

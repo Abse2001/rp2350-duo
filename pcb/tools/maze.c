@@ -15,8 +15,8 @@
 
 #define G 0.05
 #define CLR 0.10
-#define EPS 0.012
-#define W0 0.127
+#define EPS 0.006
+#define W0 0.100
 #define VR 0.225
 #define EDGE 0.30
 #define NR 3            /* routing layers: 0 top, 1 inner2, 2 bottom */
@@ -279,7 +279,7 @@ static int verbose = 0;
 static int route_net(int n, int soft) {
   Net *nt = &nets[n];
   nt->npaths = 0; nt->paths = realloc(nt->paths, sizeof(Path) * (nt->np + 1));
-  make_disc((nt->w - W0) / 2 + 1e-9);
+  make_disc(nt->w > W0 + 1e-6 ? (nt->w - W0) / 2 + G * 0.71 : 1e-9);
   treeStamp++;
   int *conn = calloc(nt->np, sizeof(int));
   conn[0] = 1;
@@ -398,6 +398,21 @@ static void bump_hist(int n) {
   }
 }
 
+static void write_out(const char *path) {
+  FILE *o = fopen(path, "w");
+  for (int n = 0; n < NN; n++) {
+    Net *nt = &nets[n];
+    fprintf(o, "NET %s %d %.4f %d\n", nt->name, nt->routed, nt->w, nt->routed ? nt->npaths : 0);
+    if (!nt->routed) continue;
+    for (int a = 0; a < nt->npaths; a++) {
+      Path *p = &nt->paths[a];
+      fprintf(o, "PATH %d %d %.5f %.5f %d %.5f %.5f\n", p->n, p->hasS, p->sx, p->sy, p->hasE, p->ex, p->ey);
+      for (int q = 0; q < p->n; q++) { int s = p->s[q], c = s % N; fprintf(o, "%d %.4f %.4f\n", s / N, cx_(c % NX), cy_(c / NX)); }
+    }
+  }
+  fclose(o);
+}
+
 int main(int argc, char **argv) {
   if (argc < 3) { fprintf(stderr, "usage: maze in.txt out.txt [maxIter] [order seed]\n"); return 1; }
   if (getenv("PRES0")) presFac = atof(getenv("PRES0")); if (getenv("PGROW")) presGrow = atof(getenv("PGROW")); if (getenv("PMAX")) presMax = atof(getenv("PMAX")); if (getenv("HINC")) histInc = atof(getenv("HINC"));
@@ -465,10 +480,10 @@ int main(int argc, char **argv) {
   }
   char *conf = calloc(NN, 1), *locked = calloc(NN, 1); time_t t0 = time(NULL);
   int rounds = getenv("ROUNDS") ? atoi(getenv("ROUNDS")) : 6;
-  float pres0 = presFac;
+  float pres0 = presFac; (void)pres0;
+  Net *best = calloc(NN, sizeof(Net)); int bestN = -1;
   for (int round = 1; round <= rounds; round++) {
-    presFac = pres0;
-    for (int n = 0; n < NN; n++) conf[n] = !locked[n];
+    if (round == 1) for (int n = 0; n < NN; n++) conf[n] = 1; else for (int n = 0; n < NN; n++) conf[n] = !nets[n].routed;
     for (long it = 1; it <= maxIter; it++) {
       int rr = 0;
       for (int k = 0; k < NN; k++) {
@@ -500,32 +515,30 @@ int main(int argc, char **argv) {
     for (int k = 0; k < NN; k++) { int n = order[k];
       if (locked[n] || nets[n].routed || nets[n].failed) continue;
       if (route_net(n, 0)) { nets[n].routed = 1; occ_apply(n, +1); back++; } }
-    // lock every clean net into the fixed grids
-    int nl = 0, left = 0;
-    for (int n = 0; n < NN; n++) {
-      if (locked[n]) { nl++; continue; }
-      if (nets[n].routed) { occ_apply(n, -1); commit_net(n, fixT, fixV, n); locked[n] = 1; nl++; }
-      else if (!nets[n].failed) left++;
+    int nr2 = 0; for (int n = 0; n < NN; n++) nr2 += nets[n].routed;
+    if (nr2 > bestN) {
+      bestN = nr2;
+      { char tmp[512]; snprintf(tmp, sizeof tmp, "%s.best", argv[2]); write_out(tmp); }
+      for (int n = 0; n < NN; n++) {
+        for (int a2 = 0; a2 < best[n].npaths; a2++) free(best[n].paths[a2].s);
+        free(best[n].paths); best[n].paths = NULL; best[n].npaths = 0; best[n].routed = nets[n].routed;
+        if (!nets[n].routed) continue;
+        best[n].npaths = nets[n].npaths; best[n].paths = malloc(sizeof(Path) * (nets[n].npaths + 1));
+        for (int a2 = 0; a2 < nets[n].npaths; a2++) { best[n].paths[a2] = nets[n].paths[a2];
+          best[n].paths[a2].s = malloc(sizeof(int) * nets[n].paths[a2].n); memcpy(best[n].paths[a2].s, nets[n].paths[a2].s, sizeof(int) * nets[n].paths[a2].n); }
+      }
     }
-    for (int r = 0; r < NR; r++) for (int c = 0; c < N; c++) hist[r][c] *= 0.5f;
-    fprintf(stderr, "[%lds] round %d: ripped %d, hard-rerouted %d, locked %d/%d, left %d\n", (long)(time(NULL) - t0), round, ripped, back, nl, NN, left);
+    int left = NN - nr2;
+    for (int n = 0; n < NN; n++) nets[n].failed = 0;
+    fprintf(stderr, "[%lds] round %d: ripped %d, hard-rerouted %d, clean %d/%d (best %d)\n", (long)(time(NULL) - t0), round, ripped, back, nr2, NN, bestN);
     if (left == 0) break;
   }
+  // output the best clean snapshot
+  for (int n = 0; n < NN; n++) { nets[n].routed = best[n].routed; nets[n].npaths = best[n].npaths; nets[n].paths = best[n].paths; }
   int nr = 0; for (int m = 0; m < NN; m++) nr += nets[m].routed;
   fprintf(stderr, "done: routed %d/%d\n", nr, NN);
   for (int m = 0; m < NN; m++) if (!nets[m].routed) fprintf(stderr, "UNROUTED %s\n", nets[m].name);
 
-  FILE *o = fopen(argv[2], "w");
-  for (int n = 0; n < NN; n++) {
-    Net *nt = &nets[n];
-    fprintf(o, "NET %s %d %.4f %d\n", nt->name, nt->routed, nt->w, nt->routed ? nt->npaths : 0);
-    if (!nt->routed) continue;
-    for (int a = 0; a < nt->npaths; a++) {
-      Path *p = &nt->paths[a];
-      fprintf(o, "PATH %d %d %.5f %.5f %d %.5f %.5f\n", p->n, p->hasS, p->sx, p->sy, p->hasE, p->ex, p->ey);
-      for (int q = 0; q < p->n; q++) { int s = p->s[q], c = s % N; fprintf(o, "%d %.4f %.4f\n", s / N, cx_(c % NX), cy_(c / NX)); }
-    }
-  }
-  fclose(o);
+  write_out(argv[2]);
   return 0;
 }

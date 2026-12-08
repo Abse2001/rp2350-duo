@@ -4,7 +4,7 @@ Usage: python3 tools/maze_post.py route/maze_out.txt route/out_maze.json
 """
 import json, sys
 
-LAYER = {0: 'top', 1: 'inner2', 2: 'bottom'}
+LAYER = {0: 'top', 1: 'inner2', 2: 'bottom', 3: 'inner1'}
 src, dest = sys.argv[1], sys.argv[2]
 traces = []
 unrouted = []
