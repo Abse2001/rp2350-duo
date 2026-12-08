@@ -1,0 +1,18 @@
+{
+  "mainEntrypoint": "index.tsx",
+  "alwaysUseLatestTscircuitOnCloud": false,
+  "ignoredFiles": [
+    "node_modules/**",
+    "**/*.py",
+    "**/*.pyc",
+    "**/__pycache__/**",
+    "fab/**",
+    "out/**",
+    "checks/**",
+    "route/**",
+    "tools/**",
+    "parts_*.json",
+    "package-lock.json",
+    "index.circuit.json"
+  ]
+}
