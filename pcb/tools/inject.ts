@@ -26,6 +26,12 @@ const seenVia = new Set<string>()
 const keyOf = new Map<string, any>()
 for (const e of cj) if ((e.type === "source_net" || e.type === "source_trace") && e.subcircuit_connectivity_map_key)
   keyOf.set(e.source_net_id ?? e.source_trace_id, { subcircuit_connectivity_map_key: e.subcircuit_connectivity_map_key, subcircuit_id: e.subcircuit_id })
+// one source_trace per net so tscircuit's connectivity map puts our copper on that net
+const srcTraceOf = new Map<string, string>()
+for (const e of cj) if (e.type === "source_trace") {
+  if (!srcTraceOf.has(e.source_trace_id)) srcTraceOf.set(e.source_trace_id, e.source_trace_id)
+  for (const n of e.connected_source_net_ids ?? []) if (!srcTraceOf.has(n)) srcTraceOf.set(n, e.source_trace_id)
+}
 let unkeyed = 0
 function addRoute(route: any[], tag: string, conn?: string) {
   const id = `pcb_trace_${tag}_${tn++}`
@@ -47,7 +53,8 @@ function addRoute(route: any[], tag: string, conn?: string) {
   }
   // a pcb_trace needs at least two wire points; a lone via (via in pad) is just the via
   if (clean.filter((p) => p.route_type === "wire").length >= 2) {
-    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean, ...netKey })
+    const st = srcTraceOf.get(base)
+    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean, ...netKey, ...(st ? { source_trace_id: st } : {}) })
   }
 }
 
@@ -72,6 +79,7 @@ const v3 = [[xmin, -band], [xmax, -band], [xmax, band], [xmin, band], [xmin, gy1
 const isl = [[gx0, gy0], [gx1, gy0], [gx1, gy1], [gx0, gy1]].map(([x, y]) => ({ x, y }))
 const regions = [
   { layer: "inner1", net: "GND", outline },
+  ...(process.env.OUTER_GND ? [{ layer: "top", net: "GND", outline }, { layer: "bottom", net: "GND", outline }] : []),
   { layer: "inner2", net: "V3V3", outline: v3 },
   { layer: "inner2", net: "GPU_3V3", outline: isl },
 ].map((r) => ({

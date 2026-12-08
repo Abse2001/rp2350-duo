@@ -8,7 +8,8 @@ FAN=${2:-route/fanout_paths_v7.json}
 SRJ=${3:-route/srj_fan_v7.json}
 mkdir -p out fab
 python3 tools/maze_post.py "$MAZE" route/out_maze.json
-bun tools/inject.ts route/placed.json "$FAN" route/out_maze.json "$SRJ" out/routed.circuit.json
+OUTER_GND=1 bun tools/inject.ts route/placed.json "$FAN" route/out_maze.json "$SRJ" out/raw.circuit.json
+python3 tools/prune_pours.py out/raw.circuit.json out/routed.circuit.json
 echo "== geometric verification"
 python3 tools/verify.py out/routed.circuit.json --json out/verify.json | tee out/verify.txt
 echo "== tscircuit checks"
@@ -17,7 +18,7 @@ echo "== tsci check shorts"
 timeout 600 npx tsci check shorts out/routed.circuit.json 2>&1 | tail -n 20 | tee out/shorts.txt || true
 echo "== export"
 rm -f fab/gerbers.zip
-timeout 600 npx tsci export out/routed.circuit.json -f gerbers -o fab/gerbers.zip 2>&1 | tail -n 3
+timeout 600 npx tsci export out/routed.circuit.json -f gerbers -o "$PWD/fab/gerbers.zip" 2>&1 | tail -n 3
 python3 tools/jlc_fab.py out/routed.circuit.json fab/
 bun tools/snap.ts out/routed.circuit.json out/routed.svg
 ls -la fab

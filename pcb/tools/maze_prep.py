@@ -21,6 +21,14 @@ net_id = {c['name']: i for i, c in enumerate(conns)}
 lines = []
 b = srj['bounds']
 lines.append(f"BOUNDS {b['minX']} {b['minY']} {b['maxX']} {b['maxY']}")
+as_net = set(x for x in os.environ.get('PLANE_AS_NET', '').split(',') if x)
+extra = {}
+for f in fan:
+    if f['connection'] in as_net:
+        for v in f['route']:
+            if v['route_type'] == 'via':
+                extra.setdefault(f['connection'], []).append(dict(x=v['x'], y=v['y'], layers=['top', 'inner1', 'inner2', 'bottom']))
+conns = [dict(c, pointsToConnect=c['pointsToConnect'] + extra.get(c['name'], [])) for c in conns]
 lines.append(f"NETS {len(conns)}")
 for c in conns:
     pts = c['pointsToConnect']
@@ -78,7 +86,7 @@ pl = srj['planes']
 b = srj['bounds']
 plines = []
 gi = pl['gpu_island']
-for key, kind, rects in (('gnd', 1, [[b['minX'], b['maxX'], b['minY'], b['maxY']]]), ('v3v3', 2, pl['v3v3_rects']), ('gpu3', 3, [gi])):
+for key, kind, rects in [x for x in (('gnd', 1, [[b['minX'], b['maxX'], b['minY'], b['maxY']]]), ('v3v3', 2, pl['v3v3_rects']), ('gpu3', 3, [gi])) if pl[x[0]] not in as_net]:
     if pl[key] in net_id:
         plines.append(f"PL {net_id[pl[key]]} {len(rects)}")
         plines += [f"R {r[0]} {r[2]} {r[1]} {r[3]}" for r in rects]

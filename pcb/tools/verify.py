@@ -151,6 +151,7 @@ for i, (l, g, k, ref) in enumerate(items):
         group_islands[grp].add(f2(i))
         group_ports[grp].append((f2(i), ref['pcb_port_id']))
 opens = []
+open_ports = []
 for grp, isls in group_islands.items():
     if len(isls) > 1 and len(group_ports[grp]) > 1:
         # describe the pieces
@@ -158,6 +159,10 @@ for grp, isls in group_islands.items():
         for isl, pid in group_ports[grp]:
             pieces[isl].append(port_label(pid))
         opens.append((group_label.get(grp, grp), sorted(pieces.values(), key=len, reverse=True)))
+        pp = collections.defaultdict(list)
+        for isl, pid in group_ports[grp]:
+            pp[isl].append(pid)
+        open_ports.append((group_label.get(grp, grp), sorted(pp.values(), key=len, reverse=True)))
 
 # ---------------------------------------------------------------- spacing between islands
 key_group = {}
@@ -229,4 +234,4 @@ print(f"VIA IN PAD: {len(vip)}")
 for s in vip[:10]:
     print('   ', s)
 if a.json:
-    json.dump(dict(shorts=shorts, opens=opens, spacing=spacing, via_in_pad=vip), open(a.json, 'w'), indent=1)
+    json.dump(dict(shorts=shorts, opens=opens, open_ports=open_ports, spacing=spacing, via_in_pad=vip), open(a.json, 'w'), indent=1)

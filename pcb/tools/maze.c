@@ -413,6 +413,32 @@ static void write_out(const char *path) {
   fclose(o);
 }
 
+static int load_snapshot(const char *path) {
+  FILE *f = fopen(path, "r"); if (!f) return -1;
+  char tag[16], name[64]; int ok, np; double w; int cnt = 0;
+  while (fscanf(f, "%15s", tag) == 1) {
+    if (strcmp(tag, "NET")) continue;
+    if (fscanf(f, "%63s %d %lf %d", name, &ok, &w, &np) != 4) break;
+    int n = -1; for (int k = 0; k < NN; k++) if (!strcmp(nets[k].name, name)) { n = k; break; }
+    if (n < 0 || !ok) continue;
+    Net *nt = &nets[n]; nt->paths = realloc(nt->paths, sizeof(Path) * (np + 1)); nt->npaths = np;
+    for (int a = 0; a < np; a++) {
+      Path *p = &nt->paths[a];
+      if (fscanf(f, "%15s %d %d %lf %lf %d %lf %lf", tag, &p->n, &p->hasS, &p->sx, &p->sy, &p->hasE, &p->ex, &p->ey) != 8) return -2;
+      p->s = malloc(sizeof(int) * p->n);
+      for (int q = 0; q < p->n; q++) { int r; double x, y; if (fscanf(f, "%d %lf %lf", &r, &x, &y) != 3) return -3;
+        p->s[q] = r * N + (int)lround((y - Y0) / G) * NX + (int)lround((x - X0) / G); }
+    }
+    nt->routed = 1; cnt++;
+  }
+  fclose(f); return cnt;
+}
+static Path *dup_paths(Net *nt) {
+  Path *c = malloc(sizeof(Path) * (nt->npaths + 1));
+  for (int a = 0; a < nt->npaths; a++) { c[a] = nt->paths[a]; c[a].s = malloc(sizeof(int) * c[a].n); memcpy(c[a].s, nt->paths[a].s, sizeof(int) * c[a].n); }
+  return c;
+}
+
 int main(int argc, char **argv) {
   if (argc < 3) { fprintf(stderr, "usage: maze in.txt out.txt [maxIter] [order seed]\n"); return 1; }
   if (getenv("PRES0")) presFac = atof(getenv("PRES0")); if (getenv("PGROW")) presGrow = atof(getenv("PGROW")); if (getenv("PMAX")) presMax = atof(getenv("PMAX")); if (getenv("HINC")) histInc = atof(getenv("HINC"));
@@ -470,6 +496,91 @@ int main(int argc, char **argv) {
     for (int r = 0; r <= NR; r++) { fprintf(stderr, "layer %d (net %d: . free/own, # foreign)\n", r, n);
       for (int j = cj + 36; j >= cj - 36; j -= 3) { for (int i = ci - 60; i <= ci + 60; i += 3) { if (i < 0 || j < 0 || i >= NX || j >= NY) { fputc(32, stderr); continue; } int c = j * NX + i; int v = r < NR ? fixT[r][c] : fixV[c];
         fputc(abs(i - ci) < 2 && abs(j - cj) < 2 ? '@' : (v == FREE ? '.' : v == n ? 'o' : '#'), stderr); } fputc('\n', stderr); } }
+    return 0;
+  }
+  if (getenv("FINISH")) {
+    int got = load_snapshot(getenv("FINISH"));
+    for (int n = 0; n < NN; n++) if (nets[n].routed) occ_apply(n, +1);
+    fprintf(stderr, "finisher: loaded %d routed nets\n", got);
+    int *vict = malloc(sizeof(int) * NN); presFac = getenv("FPRES") ? atof(getenv("FPRES")) : 30;
+    int passes = getenv("FPASSES") ? atoi(getenv("FPASSES")) : 40; srand(seed + 1);
+    for (int pass = 0; pass < passes; pass++) {
+      int left = 0; for (int n = 0; n < NN; n++) left += !nets[n].routed;
+      if (!left) break;
+      int improved = 0;
+      for (int u = 0; u < NN; u++) {
+        if (nets[u].routed) continue;
+        presFac = 5 + rand() % 60;
+        if (!route_net(u, 1)) { fprintf(stderr, "  %s: soft route failed\n", nets[u].name); continue; }
+        // victims: routed nets whose copper the new route touches
+        occ_apply(u, +1);
+        int nv = 0;
+        for (int m = 0; m < NN; m++) {
+          if (m == u || !nets[m].routed) continue;
+          int hit = 0; Net *nt = &nets[m];
+          for (int a = 0; a < nt->npaths && !hit; a++) for (int q = 0; q < nt->paths[a].n && !hit; q++) {
+            int s2 = nt->paths[a].s[q], r = s2 / N, c = s2 % N;
+            int isvia = (q + 1 < nt->paths[a].n && nt->paths[a].s[q + 1] / N != r) || (q > 0 && nt->paths[a].s[q - 1] / N != r);
+            if (occT[r][c] > 1 || (isvia && occV[c] > 1)) hit = 1; }
+          if (hit) vict[nv++] = m;
+        }
+        fprintf(stderr, "  %s: %d victims\n", nets[u].name, nv);
+        if (nv > (getenv("FVCAP") ? atoi(getenv("FVCAP")) : 6)) { occ_apply(u, -1); for (int a = 0; a < nets[u].npaths; a++) free(nets[u].paths[a].s); nets[u].npaths = 0; continue; }
+        // save victims, rip them, keep u, hard-route victims back
+        Path **sv = malloc(sizeof(Path *) * nv); int *svn = malloc(sizeof(int) * nv);
+        for (int k = 0; k < nv; k++) { int m = vict[k]; sv[k] = dup_paths(&nets[m]); svn[k] = nets[m].npaths; occ_apply(m, -1); nets[m].routed = 0; }
+        nets[u].routed = 1;
+        int okc = 0;
+        for (int k = 0; k < nv; k++) { int m = vict[k]; if (route_net(m, 0)) { nets[m].routed = 1; occ_apply(m, +1); okc++; } }
+        if (okc < nv) {
+          // local negotiation among u + victims
+          int S[64]; int ns = 0; S[ns++] = u; for (int k = 0; k < nv && ns < 64; k++) S[ns++] = vict[k];
+          int svx[64], svpn[64], nsv = 0; Path *svp[64];
+          float pf = 2; int fpf = getenv("FPF") ? atoi(getenv("FPF")) : 20, solved = 0;
+          for (int it = 0; it < fpf && !solved; it++) {
+            presFac = pf; int bad = 0;
+            for (int k = 0; k < ns; k++) { int m = S[k];
+              if (nets[m].routed) { occ_apply(m, -1); nets[m].routed = 0; }
+              if (route_net(m, 1)) { nets[m].routed = 1; occ_apply(m, +1); } else { bad = 1; } }
+            if (bad) break;
+            int nc = 0;
+            for (int k = 0; k < ns; k++) { Net *nt = &nets[S[k]];
+              for (int a = 0; a < nt->npaths; a++) for (int q = 0; q < nt->paths[a].n; q++) {
+                int s2 = nt->paths[a].s[q], r = s2 / N, c = s2 % N;
+                int isvia = (q + 1 < nt->paths[a].n && nt->paths[a].s[q + 1] / N != r) || (q > 0 && nt->paths[a].s[q - 1] / N != r);
+                if (occT[r][c] > 1 || (isvia && occV[c] > 1)) { nc++; hist[r][c] += 0.5f; } } }
+            // pull in outside nets that are now in conflict
+            char inS[4096] = {0}; for (int k = 0; k < ns; k++) inS[S[k]] = 1;
+            for (int m = 0; m < NN && ns < 64; m++) { if (inS[m] || !nets[m].routed) continue; Net *nt = &nets[m]; int hit = 0;
+              for (int a = 0; a < nt->npaths && !hit; a++) for (int q = 0; q < nt->paths[a].n && !hit; q++) {
+                int s2 = nt->paths[a].s[q], r = s2 / N, c = s2 % N;
+                int isvia = (q + 1 < nt->paths[a].n && nt->paths[a].s[q + 1] / N != r) || (q > 0 && nt->paths[a].s[q - 1] / N != r);
+                if (occT[r][c] > 1 || (isvia && occV[c] > 1)) hit = 1; }
+              if (hit) { if (nsv < 64) { svx[nsv] = m; svp[nsv] = dup_paths(nt); svpn[nsv] = nt->npaths; nsv++; } S[ns++] = m; nc++; } }
+            if (nc == 0) solved = 1;
+            pf *= 1.5f; if (pf > 80) pf = 80;
+          }
+          if (solved) { okc = nv; for (int k = 0; k < nsv; k++) { for (int a = 0; a < svpn[k]; a++) free(svp[k][a].s); free(svp[k]); } }
+          else for (int k = 0; k < nsv; k++) { int m = svx[k]; if (nets[m].routed) occ_apply(m, -1); for (int a = 0; a < nets[m].npaths; a++) free(nets[m].paths[a].s);
+            nets[m].paths = svp[k]; nets[m].npaths = svpn[k]; nets[m].routed = 1; occ_apply(m, +1); }
+        }
+        if (okc == nv) {
+          improved++; fprintf(stderr, "  pass %d: %s routed (moved %d)\n", pass, nets[u].name, nv);
+          for (int k = 0; k < nv; k++) { for (int a = 0; a < svn[k]; a++) free(sv[k][a].s); free(sv[k]); }
+        } else {
+          // revert
+          for (int k = 0; k < nv; k++) { int m = vict[k]; if (nets[m].routed) { occ_apply(m, -1); } for (int a = 0; a < nets[m].npaths; a++) free(nets[m].paths[a].s);
+            nets[m].paths = sv[k]; nets[m].npaths = svn[k]; nets[m].routed = 1; occ_apply(m, +1); }
+          if (nets[u].routed) occ_apply(u, -1); nets[u].routed = 0; for (int a = 0; a < nets[u].npaths; a++) free(nets[u].paths[a].s); nets[u].npaths = 0;
+          // remember the contested cells so the next attempt goes elsewhere
+          for (int k = 0; k < nv; k++) { Net *nt = &nets[vict[k]]; for (int a = 0; a < nt->npaths; a++) for (int q = 0; q < nt->paths[a].n; q++) { int s2 = nt->paths[a].s[q]; hist[s2 / N][s2 % N] += 0.3f; } }
+        }
+        free(sv); free(svn);
+      }
+      int nr3 = 0; for (int n = 0; n < NN; n++) nr3 += nets[n].routed;
+      fprintf(stderr, "finisher pass %d: routed %d/%d (+%d)\n", pass, nr3, NN, improved);
+      write_out(argv[2]);
+    }
     return 0;
   }
   if (maxIter == 0) {

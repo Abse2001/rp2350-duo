@@ -17,7 +17,7 @@ for ln in open(inp):
         ax, ay, bx, by, w, m = map(float, t[1:7])
         col = '#f66' if int(m) & 1 else ('#6af' if int(m) & 8 else '#fd5')
         el.append(f'<line x1="{X(ax):.1f}" y1="{Y(ay):.1f}" x2="{X(bx):.1f}" y2="{Y(by):.1f}" stroke="{col}" stroke-width="{w*S:.1f}"/>')
-LC = {0: '#ff4040', 1: '#ffd040', 2: '#40a0ff'}
+LC = {0: '#ff4040', 1: '#ffd040', 2: '#40a0ff', 3: '#40ff80'}
 lines = open(out).read().split('\n'); i = 0
 while i < len(lines):
     t = lines[i].split(); i += 1

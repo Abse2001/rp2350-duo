@@ -18,3 +18,5 @@ pcb/route/*.log
 pcb/route/srj_fan_v*.json
 pcb/tools/maze4
 pcb/route/*.best
+pcb/out/
+pcb/checks/
