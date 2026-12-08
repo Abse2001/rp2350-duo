@@ -4,11 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MAZE=${1:?maze output}
-FAN=${2:-route/fanout_paths_v7.json}
-SRJ=${3:-route/srj_fan_v7.json}
+FAN=${2:-route/fanout_paths_v9.json}
+SRJ=${3:-route/srj_fan_v9.json}
 mkdir -p out fab
 python3 tools/maze_post.py "$MAZE" route/out_maze.json
-OUTER_GND=1 bun tools/inject.ts route/placed.json "$FAN" route/out_maze.json "$SRJ" out/raw.circuit.json
+OUTER_GND=1 bun tools/inject.ts "${PLACED:-route/placed2.json}" "$FAN" route/out_maze.json "$SRJ" out/raw.circuit.json
 python3 tools/prune_pours.py out/raw.circuit.json out/routed.circuit.json
 echo "== geometric verification"
 python3 tools/verify.py out/routed.circuit.json --json out/verify.json | tee out/verify.txt

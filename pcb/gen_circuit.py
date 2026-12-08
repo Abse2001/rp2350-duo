@@ -293,13 +293,13 @@ FLOW = {'pin1': 'pin10', 'pin2': 'pin9', 'pin4': 'pin7', 'pin5': 'pin6'}
 
 
 def esd(name, lines, x, y):
-    """RClamp0524P used flow-through: line enters pin 1/2/4/5 (connector side) and leaves on
-    the NC pin opposite (10/9/7/6), which is tied to the same net."""
+    """RClamp0524P: lines on pins 1/2/4/5, GND on 3/8.  Pins 10/9/7/6 have no internal
+    connection (they only exist for flow-through layouts), so they are left unconnected:
+    the line just has to touch its I/O pin."""
     pins = {'pin3': 'GND', 'pin8': 'GND'}
     for pn, net in zip(['pin1', 'pin2', 'pin4', 'pin5'], lines):
         if net:
             pins[pn] = net
-            pins[FLOW[pn]] = net
     imp('RCLAMP0524P_N', name, x, y, pins, 0, 'bottom', soft=True)
 
 
