@@ -292,7 +292,12 @@ R('27', 'CPU_USB_DM', cm4('USB_N'), 7.8, -8.3, 270, 'bottom')
 FLOW = {'pin1': 'pin10', 'pin2': 'pin9', 'pin4': 'pin7', 'pin5': 'pin6'}
 
 
+MODULE_ESD = False   # ESD belongs at the HDMI/USB jacks on the carrier (decided with the user)
+
+
 def esd(name, lines, x, y):
+    if not MODULE_ESD:
+        return
     """RClamp0524P: lines on pins 1/2/4/5, GND on 3/8.  Pins 10/9/7/6 have no internal
     connection (they only exist for flow-through layouts), so they are left unconnected:
     the line just has to touch its I/O pin."""

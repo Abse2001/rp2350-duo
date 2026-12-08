@@ -488,6 +488,9 @@ int main(int argc, char **argv) {
   if (argc < 3) { fprintf(stderr, "usage: maze in.txt out.txt [maxIter] [order seed]\n"); return 1; }
   if (getenv("PRES0")) presFac = atof(getenv("PRES0")); if (getenv("PGROW")) presGrow = atof(getenv("PGROW")); if (getenv("PMAX")) presMax = atof(getenv("PMAX")); if (getenv("HINC")) histInc = atof(getenv("HINC"));
   if (getenv("INNERPEN")) INNERPEN = atof(getenv("INNERPEN"));
+#ifdef HAS_INNER1
+  if (getenv("INNER1PEN")) INNER1PEN = atof(getenv("INNER1PEN"));
+#endif
   long maxIter = argc > 3 ? atol(argv[3]) : 4000; unsigned seed = argc > 4 ? atoi(argv[4]) : 0;
   FILE *f = fopen(argv[1], "r"); char tag[32];
   if (fscanf(f, "%31s %lf %lf %lf %lf", tag, &X0, &Y0, &X1, &Y1) != 5) return 2;
