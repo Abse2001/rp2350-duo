@@ -1,6 +1,0 @@
-[0.0s] stage preprocessSimpleRouteJsonSolver
-[0.2s] stage componentDetectionSolver
-[0.2s] stage escapeViaLocationSolver
-[0.4s] stage netToPointPairsSolver
-[0.5s] stage topologyPlanningSolver
-[2.1s] stage topologyMergingSolver

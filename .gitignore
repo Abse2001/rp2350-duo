@@ -7,3 +7,12 @@ pcb/route/*.log
 pcb/route/srj*.json
 pcb/route/out*.json
 pcb/route/_fb*
+pcb/route/*.watch
+pcb/route/w*.json
+pcb/route/hd_probe_keys.txt
+pcb/tools/maze
+pcb/route/maze_in*.txt
+pcb/route/maze_out*.txt
+pcb/route/conf*.txt
+pcb/route/*.log
+pcb/route/srj_fan_v*.json

@@ -11,7 +11,7 @@
 
 Usage: python3 tools/fanout.py route/srj.json route/srj_fan.json route/fanout_paths.json
 """
-import json, math, sys
+import json, os, math, sys
 
 VIA_D, VIA_HOLE = 0.45, 0.3
 VIA_R = VIA_D / 2
@@ -134,7 +134,7 @@ for s in shapes:
 QFNS = {}
 for s in shapes:
     comp = s.meta.get('source_component_name')
-    if comp in ('U1', 'U_GPU') and min(s.w, s.h) <= 0.25 and len(s.layers) == 1:
+    if comp in ('U1', 'U_GPU', 'U_ETH') and min(s.w, s.h) <= 0.25 and len(s.layers) == 1:
         QFNS.setdefault(comp, []).append(s)
 corridors = []
 for comp, pads in QFNS.items():
@@ -168,6 +168,15 @@ def via_in_corridor(x, y, own_port=None):
     return False
 
 
+def is_via(s):
+    return s.kind == 'circle' and len(s.layers) == 4
+
+
+def is_pad(s):
+    m = getattr(s, 'meta', None) or {}
+    return 'pcb_smtpad_id' in m or 'pcb_plated_hole_id' in m
+
+
 def free(s, ignore=()):
     bb = s.bbox()
     if bb[0] < B['minX'] + EDGE or bb[1] > B['maxX'] - EDGE or bb[2] < B['minY'] + EDGE or bb[3] > B['maxY'] - EDGE:
@@ -178,7 +187,17 @@ def free(s, ignore=()):
             if id(o) in seen:
                 continue
             seen.add(id(o))
-            if o.net == s.net or o in ignore or not (o.layers & s.layers):
+            if o in ignore or not (o.layers & s.layers):
+                continue
+            if o.net == s.net:
+                # same net is fine for copper, but a via must not sit on (or touch) a pad
+                # (no via-in-pad) and must keep its hole clear of other vias
+                if not is_via(s):
+                    continue
+                if is_pad(o) and dist(s, o) < CLR:
+                    return False
+                if is_via(o) and dist(s, o) < CLR:
+                    return False
                 continue
             if dist(s, o) < CLR:
                 return False
@@ -417,7 +436,7 @@ for s in shapes:
                         commit(net, [c0, v], layer, v, 0.3, s.meta.get('pcb_port_id'))
                         n += 1
                         break
-        if n == 0:
+        if n == 0 and os.environ.get('ALLOW_EP_VIA'):
             # corners too tight (small QFN): one unfilled, tented via inside the exposed pad
             v = (s.x, s.y)
             if free(Shape('circle', LAYERS, net, x=v[0], y=v[1], r=VIA_R), ignore=(s,)):
@@ -425,7 +444,7 @@ for s in shapes:
                 n = 1
                 print('via in exposed pad:', s.meta.get('source_component_name'))
         ok = n > 0
-    elif s.meta.get('source_component_name') in ('U1', 'U_GPU') and min(s.w, s.h) <= 0.25:
+    elif s.meta.get('source_component_name') in ('U1', 'U_GPU', 'U_ETH') and min(s.w, s.h) <= 0.25:
         horiz = s.w > s.h
         comp_pads = QFNS[s.meta['source_component_name']]
         cx = sum(p.x for p in comp_pads) / len(comp_pads); cy = sum(p.y for p in comp_pads) / len(comp_pads)

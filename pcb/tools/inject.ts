@@ -23,8 +23,15 @@ const ALL = ["top", "inner1", "inner2", "bottom"]
 let tn = 0, vn = 0
 const seenVia = new Set<string>()
 
-function addRoute(route: any[], tag: string) {
+const keyOf = new Map<string, any>()
+for (const e of cj) if ((e.type === "source_net" || e.type === "source_trace") && e.subcircuit_connectivity_map_key)
+  keyOf.set(e.source_net_id ?? e.source_trace_id, { subcircuit_connectivity_map_key: e.subcircuit_connectivity_map_key, subcircuit_id: e.subcircuit_id })
+let unkeyed = 0
+function addRoute(route: any[], tag: string, conn?: string) {
   const id = `pcb_trace_${tag}_${tn++}`
+  const base = (conn ?? "").split("_mst")[0]
+  const key = keyOf.get(base) ?? {}
+  if (!keyOf.has(base)) unkeyed++
   const clean: any[] = []
   for (const p of route) {
     if (p.route_type === "wire") {
@@ -34,18 +41,18 @@ function addRoute(route: any[], tag: string) {
       const key = `${p.x.toFixed(4)},${p.y.toFixed(4)}`
       if (!seenVia.has(key)) {
         seenVia.add(key)
-        cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id })
+        cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id, ...key })
       }
     }
   }
   // a pcb_trace needs at least two wire points; a lone via (via in pad) is just the via
   if (clean.filter((p) => p.route_type === "wire").length >= 2) {
-    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean })
+    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean, ...key })
   }
 }
 
-for (const f of fan) addRoute(f.route, "fan")
-for (const t of routed.traces ?? []) addRoute(t.route, "ar")
+for (const f of fan) addRoute(f.route, "fan", f.connection)
+for (const t of routed.traces ?? []) addRoute(t.route, "ar", t.connection_name)
 
 // ---- copper pours (same parameters core uses: clearance 0.2 mm)
 const board = cj.find((e) => e.type === "pcb_board")
@@ -84,4 +91,4 @@ regions.forEach((r, i) => {
 })
 fs.mkdirSync(path.dirname(dest), { recursive: true })
 fs.writeFileSync(dest, JSON.stringify(cj))
-console.log(`traces ${tn}, vias ${vn}, pours ${pn}`)
+console.log(`traces ${tn}, vias ${vn}, pours ${pn}, without net key ${unkeyed}`)

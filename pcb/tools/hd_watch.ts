@@ -1,9 +1,11 @@
 // Drive the default pipeline; in the HD stage log every node/solver change (to find hangs).
 import fs from "node:fs"
 import * as AR from "@tscircuit/capacity-autorouter"
+import { installSpy } from "./solver_spy"
 const [inF, outF, maxMin = "60"] = process.argv.slice(2)
+installSpy(outF + ".watch", JSON.parse(process.env.SPY ?? "{}"))
 const srj = JSON.parse(fs.readFileSync(inF, "utf8"))
-const s: any = new (AR as any).AutoroutingPipelineSolver(srj, {})
+const s: any = new (AR as any)[process.env.PIPE ?? "AutoroutingPipelineSolver"](srj, { effort: Number(process.env.EFFORT ?? 1) })
 const opts = JSON.parse(process.env.HDOPTS ?? "{}")
 const t0 = Date.now(); let lastKey = "", patched = false, lastStage = ""
 const log = (m: string) => fs.appendFileSync(outF + ".watch", `[${((Date.now() - t0) / 1000).toFixed(1)}s] ${m}\n`)
