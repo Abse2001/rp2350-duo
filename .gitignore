@@ -2,3 +2,7 @@ node_modules/
 dist/
 .tscircuit/
 *.log
+__pycache__/
+pcb/route/*.log
+pcb/route/srj*.json
+pcb/route/out*.json
