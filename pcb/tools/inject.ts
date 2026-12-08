@@ -19,9 +19,11 @@ const routed: any = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile,
 const planes = JSON.parse(fs.readFileSync(srjFanFile, "utf8")).planes
 
 const VIA = { outer_diameter: 0.45, hole_diameter: 0.3 }
+const PM = Number(process.env.POUR_MARGIN ?? 0.2)
 const ALL = ["top", "inner1", "inner2", "bottom"]
 let tn = 0, vn = 0
 const seenVia = new Set<string>()
+const placedVias: { x: number; y: number }[] = []
 
 const keyOf = new Map<string, any>()
 for (const e of cj) if ((e.type === "source_net" || e.type === "source_trace") && e.subcircuit_connectivity_map_key)
@@ -39,12 +41,15 @@ function addRoute(route: any[], tag: string, conn?: string) {
   const netKey = keyOf.get(base) ?? {}
   if (!keyOf.has(base)) unkeyed++
   const clean: any[] = []
-  for (const p of route) {
+  for (let p of route) {
     if (p.route_type === "wire") {
       clean.push({ route_type: "wire", x: p.x, y: p.y, width: p.width ?? 0.127, layer: p.layer })
     } else if (p.route_type === "via") {
+      // a layer change made through an existing via (grid-snapped) reuses that via
+      for (const v of placedVias) if (Math.hypot(v.x - p.x, v.y - p.y) < 0.06) { p = { ...p, x: v.x, y: v.y }; break }
       clean.push({ route_type: "via", x: p.x, y: p.y, from_layer: p.from_layer, to_layer: p.to_layer })
       const key = `${p.x.toFixed(4)},${p.y.toFixed(4)}`
+      if (!placedVias.some((v) => v.x === p.x && v.y === p.y)) placedVias.push({ x: p.x, y: p.y })
       if (!seenVia.has(key)) {
         seenVia.add(key)
         cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id, ...netKey })
@@ -84,7 +89,7 @@ const regions = [
   { layer: "inner2", net: "GPU_3V3", outline: isl },
 ].map((r) => ({
   pcb_board_id: board.pcb_board_id, layer: r.layer, source_net_id: sourceNetOf(r.net),
-  pad_margin: 0.2, trace_margin: 0.2, pour_margin: 0.2, board_edge_margin: 0.2, cutout_margin: 0.2, outline: r.outline,
+  pad_margin: PM, trace_margin: PM, pour_margin: PM, board_edge_margin: 0.3, cutout_margin: 0.3, outline: r.outline,
 }))
 await initializeManifoldGeometry()
 const problem = convertCircuitJsonToInputProblem(cj as any, regions as any)

@@ -54,5 +54,33 @@ while i < len(lines):
                 route.append(dict(route_type='via', x=x, y=y, from_layer=LAYER[pts[k - 1][2]], to_layer=LAYER[r]))
             route.append(dict(route_type='wire', x=round(x, 4), y=round(y, 4), width=width, layer=LAYER[r]))
         traces.append(dict(connection_name=name, route=route))
+# merge same-net vias closer than 0.55 mm (branches of one tree): move the later via onto
+# the earlier one; short stubs inside the old via footprint keep both layers connected
+import math as _m
+seen = {}
+merged = 0
+for t in traces:
+    net = t['connection_name']
+    out_r = []
+    for p in t['route']:
+        if p['route_type'] == 'via':
+            hit = None
+            for (ax, ay) in seen.get(net, []):
+                d = _m.hypot(p['x'] - ax, p['y'] - ay)
+                if 1e-6 < d < 0.55:
+                    hit = (ax, ay)
+                    break
+            if hit:
+                w = out_r[-1]['width'] if out_r and out_r[-1]['route_type'] == 'wire' else 0.1
+                out_r.append(dict(route_type='wire', x=hit[0], y=hit[1], width=w, layer=p['from_layer']))
+                out_r.append(dict(p, x=hit[0], y=hit[1]))
+                out_r.append(dict(route_type='wire', x=hit[0], y=hit[1], width=w, layer=p['to_layer']))
+                out_r.append(dict(route_type='wire', x=p['x'], y=p['y'], width=w, layer=p['to_layer']))
+                merged += 1
+                continue
+            seen.setdefault(net, []).append((p['x'], p['y']))
+        out_r.append(p)
+    t['route'] = out_r
+print('merged close same-net vias:', merged)
 json.dump(dict(traces=traces), open(dest, 'w'))
 print(f'{len(traces)} traces; unrouted nets: {unrouted}')

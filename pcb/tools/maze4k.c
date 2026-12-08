@@ -26,7 +26,7 @@
 
 static int NX, NY, N;
 static double X0, Y0, X1, Y1;
-static int *fixT[NR], *dynT[NR], *fixV, *dynV;
+static int *fixT[NR], *dynT[NR], *fixV, *dynV; static int *ownVia;
 static char *jz[2]; static int jumpNet = -1; static int *jzS[2];   /* summed-area tables of jz */
 static inline int jz_sum(int side, int i0, int j0, int i1, int j1) {
   if (i0 < 0 || j0 < 0 || i1 >= NX || j1 >= NY) return 1;
@@ -101,6 +101,8 @@ static void build_fixed(int nf, double (*forbid)[4]) {
     int owner = o->net >= 0 ? o->net : BLK;
     for (int r = 0; r < NR; r++) if (o->mask & RMASK[r]) rast_obs(fixT[r], o, CLR + W0 / 2 + EPS, owner);
     int isvia = (o->mask == 15 && !o->pad);
+    if (isvia && o->net >= 0) { int ci = (int)lround((o->cx - X0) / G), cj = (int)lround((o->cy - Y0) / G);
+      if (ci >= 0 && cj >= 0 && ci < NX && cj < NY) ownVia[cj * NX + ci] = o->net; }
     rast_obs(fixV, o, CLR + VR + EPS, (o->pad || isvia) ? BLK : owner);
   }
   for (int k = 0; k < NS; k++) {
@@ -141,7 +143,7 @@ static void rebuild_dyn(void) {
 }
 
 /* ---- PathFinder occupancy: number of distinct nets whose keepout covers a cell */
-static int *viaNear; static int verbose = 0;
+static int *viaNear; static int verbose = 0; static char *goalCells; static int goalNet = -1;
 static int *occT[NR], *occV, *mk[NR + 1]; static int mkStamp = 0; static int *mkList; static int mkN, mkCap;
 static void mark_seg(int L, double ax, double ay, double bx, double by, double d) {
   double mnx = fmin(ax, bx) - d, mxx = fmax(ax, bx) + d, mny = fmin(ay, by) - d, mxy = fmax(ay, by) + d;
@@ -233,6 +235,7 @@ static inline float cellT(int r, int i, int j, int net, int soft) {
   return pen;
 }
 static inline float cellV(int c, int net, int soft) {
+  if (ownVia && ownVia[c] == net) return 0;      /* an existing via of this net: free layer change */
   int f = fixV[c]; if (f != FREE && f != net) return -1;
   if (viaNear[c] > 0) return -1;
   int o = occV[c]; if (o > 0) { if (!soft) return -1; return presFac * o * 3; }
@@ -245,6 +248,8 @@ static int curPlane = -1;
 #define PLANE_INSET 0.5
 static int plane_ok(int n, int c) {
   double x = cx_(c % NX), y = cy_(c / NX); int in = 0;
+  if (goalCells && n == goalNet) in = goalCells[c];
+  else
   for (int q = 0; q < nets[n].nrect && !in; q++) { double *R = nets[n].rect[q];
     if (x > R[0] + PLANE_INSET && x < R[2] - PLANE_INSET && y > R[1] + PLANE_INSET && y < R[3] - PLANE_INSET) in = 1; }
   if (!in) return 0;
@@ -533,6 +538,13 @@ int main(int argc, char **argv) {
   fixV = malloc(sizeof(int) * N); dynV = malloc(sizeof(int) * N); cV = malloc(sizeof(int) * N);
   gcost = malloc(sizeof(float) * NR * N); par = malloc(sizeof(int) * NR * N);
   stamp = calloc(NR * N, sizeof(int)); tree = calloc(NR * N, sizeof(int)); closed = calloc(NR * N, 1);
+  if (getenv("GOALFILE") && getenv("GOALNET")) {
+    for (int n = 0; n < NN; n++) if (!strcmp(nets[n].name, getenv("GOALNET"))) goalNet = n;
+    if (goalNet >= 0) { goalCells = calloc(N, 1); FILE *gf = fopen(getenv("GOALFILE"), "r"); int gi, gj, cnt = 0;
+      while (gf && fscanf(gf, "%d %d", &gi, &gj) == 2) if (gi >= 0 && gj >= 0 && gi < NX && gj < NY) { goalCells[gj * NX + gi] = 1; cnt++; }
+      if (gf) fclose(gf); nets[goalNet].plane = 1; fprintf(stderr, "goal net %s: %d cells\n", nets[goalNet].name, cnt); }
+  }
+  ownVia = malloc(sizeof(int) * N); for (int c = 0; c < N; c++) ownVia[c] = -1;
   build_fixed(nf, forbid);
   for (int r = 0; r < NR; r++) { occT[r] = calloc(N, sizeof(int)); mk[r] = calloc(N, sizeof(int)); }
   occV = calloc(N, sizeof(int)); mk[NR] = calloc(N, sizeof(int)); viaNear = calloc(N, sizeof(int));

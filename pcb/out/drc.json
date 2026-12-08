@@ -1,0 +1,10 @@
+[
+ {
+  "check": "checkViasInPads",
+  "type": "pcb_placement_error",
+  "pcb_placement_error_id": "via_in_pad_pcb_via_264_pcb_smtpad_721",
+  "error_type": "pcb_placement_error",
+  "message": "Via hole at (12.40mm, 17.20mm) overlaps SMD pad U_ETH.GND at (12.40mm, 17.20mm)",
+  "subcircuit_id": "subcircuit_source_group_0"
+ }
+]

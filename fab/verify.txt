@@ -1,0 +1,5 @@
+items 14319  islands 272
+SHORTS: 0
+OPEN NETS: 0
+SPACING < 0.1: 0
+VIA IN PAD: 0

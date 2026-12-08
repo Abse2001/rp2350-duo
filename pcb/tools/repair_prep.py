@@ -6,7 +6,7 @@ multi-terminal net whose terminals are one pad from every isolated piece.
 Usage: python3 tools/repair_prep.py route/maze_in9.txt route/snapshot.txt out/verify.json \
            out/routed.circuit.json route/repair_in.txt [width]
 """
-import json, math, sys
+import json, math, os, sys
 
 base, snap, ver, cjf, dest = sys.argv[1:6]
 W = float(sys.argv[6]) if len(sys.argv) > 6 else 0.15
@@ -113,8 +113,11 @@ for l in out:
         res.append(f'OBST {n_obs}')
         res += [x for x in out if x.startswith('O ')] + vias
     elif t[0] == 'FORBID':
-        res.append('FORBID 1')
-        res.append('F 0 0 60 45 4')          # no inner2 for repairs: keep the planes whole
+        if os.environ.get('REPAIR_INNER2'):
+            res.append('FORBID 0')
+        else:
+            res.append('FORBID 1')
+            res.append('F 0 0 60 45 4')          # no inner2 for repairs: keep the planes whole
     elif t[0] == 'SEGS':
         res.append(f'SEGS {sum(1 for x in out if x.startswith("S ")) + len(segs)}')
         res += [x for x in out if x.startswith('S ')] + segs
