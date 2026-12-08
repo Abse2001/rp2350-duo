@@ -92,5 +92,16 @@ for key, kind, rects in [x for x in (('gnd', 1, [[b['minX'], b['maxX'], b['minY'
         plines += [f"R {r[0]} {r[2]} {r[1]} {r[3]}" for r in rects]
 lines.append(f"PLANES {sum(1 for l in plines if l.startswith('PL'))}")
 lines += plines
+if os.environ.get('BODIES'):
+    bcj = json.load(open(os.environ['BODIES']))
+    bl = []
+    for e in bcj:
+        if e['type'] == 'pcb_component':
+            w, h = e['width'], e['height']
+            # pcb_component width/height are already in board orientation
+            m = 8 if e.get('layer') == 'bottom' else 1
+            bl.append(f"K {m} {e['center']['x'] - w / 2:.4f} {e['center']['y'] - h / 2:.4f} {e['center']['x'] + w / 2:.4f} {e['center']['y'] + h / 2:.4f}")
+    lines.append(f"BODIES {len(bl)}")
+    lines += bl
 open(dest, 'w').write('\n'.join(lines) + '\n')
 print(f"{len(conns)} nets, {sum(len(c['pointsToConnect']) for c in conns)} points, {len(obs)} obstacles, {len(forbid)} forbidden")

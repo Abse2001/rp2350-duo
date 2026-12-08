@@ -26,6 +26,14 @@
 static int NX, NY, N;
 static double X0, Y0, X1, Y1;
 static int *fixT[NR], *dynT[NR], *fixV, *dynV;
+static char *jz[2]; static int jumpNet = -1; static int *jzS[2];   /* summed-area tables of jz */
+static inline int jz_sum(int side, int i0, int j0, int i1, int j1) {
+  if (i0 < 0 || j0 < 0 || i1 >= NX || j1 >= NY) return 1;
+  int W = NX + 1; int *S = jzS[side];
+  return S[(j1 + 1) * W + i1 + 1] - S[j0 * W + i1 + 1] - S[(j1 + 1) * W + i0] + S[j0 * W + i0]; }
+#define JL 20            /* 0402 0R jumper: pad pitch 1.0 mm = 20 cells */
+#define JCOST 30.0f
+static inline int is_jump(int a, int b) { int ca = a % N, cb = b % N; return a / N == b / N && (abs(ca % NX - cb % NX) + abs(ca / NX - cb / NX)) >= 10; }
 static float *hist[NR];
 
 typedef struct { double x, y; int mask; } Pt;
@@ -112,7 +120,10 @@ static void commit_net(int n, int *T[NR], int *V, int owner) {
       int a = p->s[q], b = p->s[q + 1];
       int ra = a / N, rb = b / N, ca = a % N, cb = b % N;
       double ax = cx_(ca % NX), ay = cy_(ca / NX), bx = cx_(cb % NX), by = cy_(cb / NX);
-      if (ra == rb) {
+      if (is_jump(a, b)) {
+        rast_seg(T[ra], ax, ay, ax, ay, dT + 0.32, owner); rast_seg(V, ax, ay, ax, ay, dV + 0.32, owner);
+        rast_seg(T[ra], bx, by, bx, by, dT + 0.32, owner); rast_seg(V, bx, by, bx, by, dV + 0.32, owner);
+      } else if (ra == rb) {
         rast_seg(T[ra], ax, ay, bx, by, dT, owner);
         rast_seg(V, ax, ay, bx, by, dV, owner);
       } else {
@@ -129,6 +140,7 @@ static void rebuild_dyn(void) {
 }
 
 /* ---- PathFinder occupancy: number of distinct nets whose keepout covers a cell */
+static int *viaNear; static int verbose = 0;
 static int *occT[NR], *occV, *mk[NR + 1]; static int mkStamp = 0; static int *mkList; static int mkN, mkCap;
 static void mark_seg(int L, double ax, double ay, double bx, double by, double d) {
   double mnx = fmin(ax, bx) - d, mxx = fmax(ax, bx) + d, mny = fmin(ay, by) - d, mxy = fmax(ay, by) + d;
@@ -154,12 +166,26 @@ static void occ_apply(int n, int delta) {
     for (int q = 0; q + 1 < p->n; q++) {
       int a = p->s[q], b = p->s[q + 1], ra = a / N, rb = b / N, ca = a % N, cb = b % N;
       double ax = cx_(ca % NX), ay = cy_(ca / NX), bx = cx_(cb % NX), by = cy_(cb / NX);
-      if (ra == rb) { mark_seg(ra, ax, ay, bx, by, dT); mark_seg(NR, ax, ay, bx, by, dV); }
+      if (is_jump(a, b)) { double ux = (bx - ax) / 1.0, uy = (by - ay) / 1.0;
+        mark_seg(ra, ax - ux * 0.05, ay - uy * 0.05, ax + ux * 0.05, ay + uy * 0.05, dT + 0.3); mark_seg(NR, ax, ay, ax, ay, dV + 0.3);
+        mark_seg(ra, bx - ux * 0.05, by - uy * 0.05, bx + ux * 0.05, by + uy * 0.05, dT + 0.3); mark_seg(NR, bx, by, bx, by, dV + 0.3); }
+      else if (ra == rb) { mark_seg(ra, ax, ay, bx, by, dT); mark_seg(NR, ax, ay, bx, by, dV); }
       else { for (int r = 0; r < NR; r++) mark_seg(r, ax, ay, ax, ay, CLR + VR + W0 / 2 + EPS); mark_seg(NR, ax, ay, ax, ay, CLR + 2 * VR + EPS); }
     }
   }
   for (int k = 0; k < mkN; k++) { int L = mkList[k] / N, c = mkList[k] % N; if (L < NR) occT[L][c] += delta; else occV[c] += delta; }
+  // via-to-via spacing for every via, same net included (no overlapping drills)
+  for (int k = 0; k < nt->npaths; k++) { Path *p = &nt->paths[k];
+    for (int q = 0; q + 1 < p->n; q++) { int a = p->s[q], b = p->s[q + 1];
+      if (a / N == b / N) continue;
+      int c = a % N, ci = c % NX, cj = c / NX, R = (int)ceil((2 * VR + CLR) / G);
+      for (int dj = -R; dj <= R; dj++) for (int di = -R; di <= R; di++) {
+        if ((di * di + dj * dj) * G * G >= (2 * VR + CLR) * (2 * VR + CLR)) continue;
+        if (di == 0 && dj == 0) continue;
+        int ii = ci + di, jj = cj + dj; if (ii < 0 || jj < 0 || ii >= NX || jj >= NY) continue;
+        viaNear[jj * NX + ii] += delta; } } }
 }
+
 static float presFac = 0.5f, presGrow = 1.35f, presMax = 40, histInc = 0.4f;
 
 /* ---- A* */
@@ -207,6 +233,7 @@ static inline float cellT(int r, int i, int j, int net, int soft) {
 }
 static inline float cellV(int c, int net, int soft) {
   int f = fixV[c]; if (f != FREE && f != net) return -1;
+  if (viaNear[c] > 0) return -1;
   int o = occV[c]; if (o > 0) { if (!soft) return -1; return presFac * o * 3; }
   return 0;
 }
@@ -244,7 +271,7 @@ static int astar(int n, Pt *t, double hx[], double hy[], int nh, int wi0, int wj
     if (++it > 6000000) return -1;
     int r = s / N, c = s % N, i = c % NX, j = c / NX;
     float g0 = gcost[s];
-    for (int k = 0; k < 9 + NR; k++) {
+    for (int k = 0; k < 9 + NR + 4; k++) {
       int ns; float step;
       if (k < 8) {
         int ii = i + DI[k], jj = j + DJ[k];
@@ -254,7 +281,7 @@ static int astar(int n, Pt *t, double hx[], double hy[], int nh, int wi0, int wj
         if (tree[ns] == treeStamp) step = 0.01f;
         else { float x = cellT(r, ii, jj, n, soft); if (x < 0) continue; step = (k < 4 ? 1.0f : 1.4142f) + x + hist[r][ns - r * N]; }
         if (r == 1) step += INNERPEN;
-      } else if (k >= 9) {
+      } else if (k >= 9 && k < 9 + NR) {
         int r2 = k - 9; if (r2 == r) continue;
         ns = r2 * N + c;
         if (stamp[ns] == curStamp && closed[ns]) continue;
@@ -262,6 +289,25 @@ static int astar(int n, Pt *t, double hx[], double hy[], int nh, int wi0, int wj
         float y = 0;
         if (tree[ns] != treeStamp) { y = cellT(r2, i, j, n, soft); if (y < 0) continue; }
         step = VIACOST + x + y;
+      } else if (k >= 9 + NR) {
+        if ((jumpNet != -2 && n != jumpNet) || r == 1 || r == 3) continue;
+        int d = k - 9 - NR, dx = (d == 0) - (d == 1), dy = (d == 2) - (d == 3);
+        int ii = i + dx * JL, jj = j + dy * JL;
+        if (ii < wi0 || jj < wj0 || ii > wi1 || jj > wj1) continue;
+        ns = r * N + jj * NX + ii;
+        if (stamp[ns] == curStamp && closed[ns]) continue;
+        int side = r == 0 ? 0 : 1, okj = 1; float pen = 0;
+        // body (with 0.1 mm spacing) clear of every component body on that side
+        { int mi = i + dx * JL / 2, mj = j + dy * JL / 2, ha = JL / 2 + 8, hc = 10;
+          int i0 = mi - (dx ? ha : hc), i1 = mi + (dx ? ha : hc), j0 = mj - (dy ? ha : hc), j1 = mj + (dy ? ha : hc);
+          if (jz_sum(side, i0, j0, i1, j1)) okj = 0; }
+        // both pads (0.54 x 0.64) clear for this net
+        for (int e = 0; e < 2 && okj; e++) { int pi = e ? ii : i, pj = e ? jj : j;
+          for (int t = -5; t <= 5 && okj; t++) for (int u2 = -6; u2 <= 6 && okj; u2++) {
+            int qi = pi + (dx ? t : u2), qj = pj + (dy ? t : u2);
+            float x2 = cellT(r, qi, qj, n, soft); if (x2 < 0) okj = 0; else pen += x2; } }
+        if (!okj) continue;
+        step = JCOST + pen;
       } else continue;
       float ng = g0 + step;
       if (stamp[ns] != curStamp || ng < gcost[ns]) {
@@ -275,7 +321,6 @@ static int astar(int n, Pt *t, double hx[], double hy[], int nh, int wi0, int wj
   return -1;
 }
 
-static int verbose = 0;
 static int route_net(int n, int soft) {
   Net *nt = &nets[n];
   nt->npaths = 0; nt->paths = realloc(nt->paths, sizeof(Path) * (nt->np + 1));
@@ -470,6 +515,14 @@ int main(int argc, char **argv) {
     nets[ni].plane = 1; nets[ni].nrect = nr;
     for (int q = 0; q < nr; q++) if (fscanf(f, "%31s %lf %lf %lf %lf", tag, &nets[ni].rect[q][0], &nets[ni].rect[q][1], &nets[ni].rect[q][2], &nets[ni].rect[q][3]) != 5) return 12;
   }
+  jz[0] = calloc(N, 1); jz[1] = calloc(N, 1);
+  { int nb; if (fscanf(f, "%31s %d", tag, &nb) == 2 && !strcmp(tag, "BODIES")) for (int k = 0; k < nb; k++) {
+      int m; double x0, y0, x1, y1; if (fscanf(f, "%31s %d %lf %lf %lf %lf", tag, &m, &x0, &y0, &x1, &y1) != 6) break;
+      int side = m == 8 ? 1 : 0;
+      for (int j = (int)floor((y0 - Y0) / G); j <= (int)ceil((y1 - Y0) / G); j++) for (int i = (int)floor((x0 - X0) / G); i <= (int)ceil((x1 - X0) / G); i++)
+        if (i >= 0 && j >= 0 && i < NX && j < NY) jz[side][j * NX + i] = 1; } }
+  for (int sd = 0; sd < 2; sd++) { int W = NX + 1; jzS[sd] = calloc((size_t)W * (NY + 1), sizeof(int));
+    for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) jzS[sd][(j + 1) * W + i + 1] = jz[sd][j * NX + i] + jzS[sd][j * W + i + 1] + jzS[sd][(j + 1) * W + i] - jzS[sd][j * W + i]; }
   fclose(f);
 
   for (int r = 0; r < NR; r++) { fixT[r] = malloc(sizeof(int) * N); dynT[r] = malloc(sizeof(int) * N); hist[r] = calloc(N, sizeof(float)); cT[r] = malloc(sizeof(int) * N); }
@@ -478,7 +531,7 @@ int main(int argc, char **argv) {
   stamp = calloc(NR * N, sizeof(int)); tree = calloc(NR * N, sizeof(int)); closed = calloc(NR * N, 1);
   build_fixed(nf, forbid);
   for (int r = 0; r < NR; r++) { occT[r] = calloc(N, sizeof(int)); mk[r] = calloc(N, sizeof(int)); }
-  occV = calloc(N, sizeof(int)); mk[NR] = calloc(N, sizeof(int));
+  occV = calloc(N, sizeof(int)); mk[NR] = calloc(N, sizeof(int)); viaNear = calloc(N, sizeof(int));
   rebuild_dyn();
 
   // order: short nets first (half perimeter of terminal bbox), seed shuffles ties a little
@@ -490,6 +543,9 @@ int main(int argc, char **argv) {
     key[n] = (b - a) + (d - c) + (seed ? (rand() % 1000) / 500.0 : 0); order[n] = n;
   }
   for (int a = 0; a < NN; a++) for (int b = a + 1; b < NN; b++) if (key[order[b]] < key[order[a]]) { int t = order[a]; order[a] = order[b]; order[b] = t; }
+  if (getenv("PRIORITY")) { char buf[1024]; strncpy(buf, getenv("PRIORITY"), 1023); buf[1023] = 0; int pos = 0;
+    for (char *tk = strtok(buf, ","); tk; tk = strtok(NULL, ",")) for (int a = pos; a < NN; a++) if (!strcmp(nets[order[a]].name, tk)) {
+      int t = order[a]; memmove(&order[pos + 1], &order[pos], sizeof(int) * (a - pos)); order[pos++] = t; break; } }
   if (maxIter < 0) {
     double qx = atof(argv[4]), qy = atof(argv[5]); int n = atoi(argv[6]);
     int ci = (int)lround((qx - X0) / G), cj = (int)lround((qy - Y0) / G);
@@ -502,6 +558,11 @@ int main(int argc, char **argv) {
     int got = load_snapshot(getenv("FINISH"));
     for (int n = 0; n < NN; n++) if (nets[n].routed) occ_apply(n, +1);
     fprintf(stderr, "finisher: loaded %d routed nets\n", got);
+    if (getenv("DIAG")) { verbose = 1; jumpNet = getenv("JUMP") ? -2 : -1;
+      for (int u = 0; u < NN; u++) if (!nets[u].routed) { fprintf(stderr, "%s (%d terminals):\n", nets[u].name, nets[u].np);
+        for (int k = 0; k < nets[u].np; k++) fprintf(stderr, "   t%d %.2f %.2f mask %d\n", k, nets[u].p[k].x, nets[u].p[k].y, nets[u].p[k].mask);
+        int ok = route_net(u, 0); fprintf(stderr, "  hard route: %s\n", ok ? "OK" : "fail"); }
+      return 0; }
     int *vict = malloc(sizeof(int) * NN); presFac = getenv("FPRES") ? atof(getenv("FPRES")) : 30;
     int passes = getenv("FPASSES") ? atoi(getenv("FPASSES")) : 40; srand(seed + 1);
     for (int pass = 0; pass < passes; pass++) {
@@ -511,6 +572,9 @@ int main(int argc, char **argv) {
       for (int u = 0; u < NN; u++) {
         if (nets[u].routed) continue;
         presFac = 5 + rand() % 60;
+        jumpNet = getenv("JUMP") ? -2 : -1;
+        if (route_net(u, 0)) { nets[u].routed = 1; occ_apply(u, +1); improved++;
+          fprintf(stderr, "  %s routed hard%s\n", nets[u].name, jumpNet >= 0 ? "" : ""); continue; }
         if (!route_net(u, 1)) { fprintf(stderr, "  %s: soft route failed\n", nets[u].name); continue; }
         // victims: routed nets whose copper the new route touches
         occ_apply(u, +1);
@@ -524,7 +588,7 @@ int main(int argc, char **argv) {
             if (occT[r][c] > 1 || (isvia && occV[c] > 1)) hit = 1; }
           if (hit) vict[nv++] = m;
         }
-        fprintf(stderr, "  %s: %d victims\n", nets[u].name, nv);
+        fprintf(stderr, "  %s: %d victims:", nets[u].name, nv); for (int k = 0; k < nv; k++) fprintf(stderr, " %s(%d)", nets[vict[k]].name, nets[vict[k]].np); fprintf(stderr, "\n");
         if (nv > (getenv("FVCAP") ? atoi(getenv("FVCAP")) : 6)) { occ_apply(u, -1); for (int a = 0; a < nets[u].npaths; a++) free(nets[u].paths[a].s); nets[u].npaths = 0; continue; }
         // save victims, rip them, keep u, hard-route victims back
         Path **sv = malloc(sizeof(Path *) * nv); int *svn = malloc(sizeof(int) * nv);

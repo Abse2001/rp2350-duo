@@ -4,7 +4,7 @@ inp, out, conf, dest = sys.argv[1:5]
 vx, vy, span = (float(v) for v in sys.argv[5:8]) if len(sys.argv) > 7 else (0, 0, 55)
 S = 2200 / span
 def X(x): return (x - (vx - span / 2)) * S
-def Y(y): return ((vy + span * 0.36) - y) * S
+def Y(y): return ((vy + span * 1600 / 2200 / 2) - y) * S
 el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1600"><rect width="100%" height="100%" fill="#111"/>']
 for ln in open(inp):
     t = ln.split()
