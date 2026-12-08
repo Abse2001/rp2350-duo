@@ -233,8 +233,8 @@ def rp2350(name, rail, core, prefix, extra, xtal, ind):
     lx, ly, lrot = P[ind]
     imp('AOTA_B201610S3R3_101_T', ind, lx, ly, {'pin1': f'{prefix}_VREG_LX', 'pin2': core}, lrot)
     # decoupling under the chip on the bottom side (0402, 0.35 mm tall)
-    R('33', rail, f'{prefix}_VREG_AVDD', x - 3.2, y + 4.0, 0, 'bottom')
-    C('4.7uF', f'{prefix}_VREG_AVDD', 'GND', x - 3.2, y + 3.0, 0, 'bottom')
+    R('33', rail, f'{prefix}_VREG_AVDD', x - 7.0, y + 3.8, 0, 'bottom')
+    C('4.7uF', f'{prefix}_VREG_AVDD', 'GND', x - 7.0, y + 2.6, 0, 'bottom')
     C('4.7uF', rail, 'GND', x - 3.2, y + 1.8, 0, 'bottom', '0603')
     C('4.7uF', core, 'GND', x - 3.2, y + 0.4, 0, 'bottom', '0603')
     for k in range(8):
@@ -284,37 +284,49 @@ R('10k', 'GPU_RUN', 'GPU_3V3', -6.4, -4.4, 90, 'bottom')
 R('4.7k', 'LINK_RDY', 'GND', -5.4, -4.4, 90, 'bottom')
 
 # ================================================================ USB (bottom, by J2's USB pins)
-R('27', 'CPU_USB_DP', cm4('USB_P'), 6.8, -10.4, 90, 'bottom')
-R('27', 'CPU_USB_DM', cm4('USB_N'), 7.8, -10.4, 90, 'bottom')
-imp('RCLAMP0524P_N', 'D_ESD_USB', 7.4, -8.6, {'pin1': cm4('USB_P'), 'pin2': cm4('USB_N'), 'pin3': 'GND', 'pin8': 'GND'},
-    0, 'bottom', soft=True)
+R('27', 'CPU_USB_DP', cm4('USB_P'), 6.8, -8.3, 270, 'bottom')
+R('27', 'CPU_USB_DM', cm4('USB_N'), 7.8, -8.3, 270, 'bottom')
 
 
 # ================================================================ HDMI x2 (bottom, above J2)
+FLOW = {'pin1': 'pin10', 'pin2': 'pin9', 'pin4': 'pin7', 'pin5': 'pin6'}
+
+
+def esd(name, lines, x, y):
+    """RClamp0524P used flow-through: line enters pin 1/2/4/5 (connector side) and leaves on
+    the NC pin opposite (10/9/7/6), which is tied to the same net."""
+    pins = {'pin3': 'GND', 'pin8': 'GND'}
+    for pn, net in zip(['pin1', 'pin2', 'pin4', 'pin5'], lines):
+        if net:
+            pins[pn] = net
+            pins[FLOW[pn]] = net
+    imp('RCLAMP0524P_N', name, x, y, pins, 0, 'bottom', soft=True)
+
+
 def hdmi(port, chipname, base_x):
+    """Connector -> ESD (flow-through, nearest the connector) -> 270 R series -> chip."""
     pre = f'HDMI{port}'
     lanes = ['CLK_P', 'CLK_N', 'TX0_P', 'TX0_N', 'TX1_P', 'TX1_N', 'TX2_P', 'TX2_N']
-    for k, lane in enumerate(lanes):
-        R('270', f'{chipname}_{pre}_{lane}_L', cm4(f'{pre}_{lane}'), base_x + k * 0.75, -10.4, 90, 'bottom')
     for half in range(2):
-        pins = {pn: cm4(f'{pre}_{lanes[half * 4 + j]}') for j, pn in enumerate(['pin1', 'pin2', 'pin4', 'pin5'])}
-        pins.update({'pin3': 'GND', 'pin8': 'GND'})
-        imp('RCLAMP0524P_N', f'D_{pre}_{half}', base_x + 1.1 + half * 3.0, -8.6, pins, 0, 'bottom', soft=True)
-    R('2.2k', cm4(f'{pre}_SDA'), 'V3V3', base_x - 1.0, -9.6, 90, 'bottom')
-    R('2.2k', cm4(f'{pre}_SCL'), 'V3V3', base_x - 2.0, -9.6, 90, 'bottom')
+        esd(f'D_{pre}_{half}', [cm4(f'{pre}_{lanes[half * 4 + j]}') for j in range(4)], base_x + 1.1 + half * 3.0, -10.6)
+    for k, lane in enumerate(lanes):
+        # rotation 270: the connector-side pad (pin2) faces the connector
+        R('270', f'{chipname}_{pre}_{lane}_L', cm4(f'{pre}_{lane}'), base_x + k * 0.75, -8.3, 270, 'bottom')
+    ls = [cm4(f'{pre}_SDA'), cm4(f'{pre}_SCL'), cm4(f'{pre}_HOTPLUG'), cm4('HDMI0_CEC') if port == 0 else None]
+    esd(f'D_{pre}_LS', ls, base_x - 2.6, -10.6)
+    R('2.2k', cm4(f'{pre}_SDA'), 'V3V3', base_x - 1.0, -7.2, 90, 'bottom')
+    R('2.2k', cm4(f'{pre}_SCL'), 'V3V3', base_x - 2.0, -7.2, 90, 'bottom')
     hp = f'{chipname}_{pre}_HOTPLUG_L'
-    R('10k', cm4(f'{pre}_HOTPLUG'), hp, base_x - 1.0, -10.4, 90, 'bottom')
-    R('20k', hp, 'GND', base_x - 2.0, -10.4, 90, 'bottom')
-    R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -10.4, 90, 'bottom')
-    ls = {'pin1': cm4(f'{pre}_SDA'), 'pin2': cm4(f'{pre}_SCL'), 'pin4': cm4(f'{pre}_HOTPLUG'), 'pin3': 'GND', 'pin8': 'GND'}
+    R('10k', cm4(f'{pre}_HOTPLUG'), hp, base_x - 1.0, -8.3, 270, 'bottom')
+    R('20k', hp, 'GND', base_x - 2.0, -8.3, 90, 'bottom')
+    R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -8.3, 90, 'bottom')
     if port == 0:
-        ls['pin5'] = cm4('HDMI0_CEC')
-        R('27k', cm4('HDMI0_CEC'), 'V3V3', base_x - 3.0, -9.6, 90, 'bottom')
-    imp('RCLAMP0524P_N', f'D_{pre}_LS', base_x - 1.8, -7.8, ls, 90, 'bottom', soft=True)
+        R('27k', cm4('HDMI0_CEC'), 'V3V3', base_x - 3.0, -7.2, 90, 'bottom')
 
 
 hdmi(0, 'GPU', -12.0)    # J2 pins 170-200 sit at x -6.5 .. -12.3
 hdmi(1, 'CPU', -3.4)     # J2 pins 143-166 sit at x -1.1 .. -5.7
+esd('D_ESD_USB', [cm4('USB_P'), cm4('USB_N'), None, None], 7.4, -10.6)
 
 # ================================================================ SD pull-ups, carrier I2C, header I2C pull-ups (bottom, below J1)
 for i, sig in enumerate(['SD_CMD', 'SD_DAT0', 'SD_DAT1', 'SD_DAT2', 'SD_DAT3']):
@@ -405,6 +417,8 @@ jsx = [f"{p['head']} {place(p['x'], p['y'], p['rot'], p['layer'])} {p['tail']} /
 PATHS = os.path.join(HERE, 'route', 'paths.json')
 USE_PATHS = os.path.exists(PATHS) and not os.environ.get('NO_PATHS')
 ROUTING = '' if (os.environ.get('ROUTE') or USE_PATHS) else ' routingDisabled'
+if USE_PATHS:
+    ROUTING += ' routeRemaining={false}'
 EFFORT = os.environ.get('EFFORT', '1x')
 # nets touching 0.4 mm-pitch RP2350 pins start at 0.15 mm (the router widens power traces where it can)
 POWER = {'VIN5': 0.4, 'V3V3': 0.127, 'GPU_3V3': 0.127, 'V1V8': 0.3, 'ESP_3V3': 0.3, 'CPU_DVDD': 0.127, 'GPU_DVDD': 0.127,

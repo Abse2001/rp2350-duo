@@ -5,7 +5,7 @@ import * as AR from "@tscircuit/capacity-autorouter"
 const [inFile = "route/srj.json", outFile = "route/out.json", maxMin = "60", pipe = "default"] = process.argv.slice(2)
 const srj = JSON.parse(fs.readFileSync(inFile, "utf8"))
 const Ctor: any = pipe === "default" ? (AR as any).AutoroutingPipelineSolver : (AR as any)[pipe]
-const solver: any = new Ctor(srj, { effort: 1 })
+const solver: any = new Ctor(srj, { effort: Number(process.env.EFFORT ?? 1) })
 const t0 = Date.now()
 let last = 0
 while (!solver.solved && !solver.failed) {

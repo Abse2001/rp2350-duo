@@ -188,7 +188,7 @@ def free(s, ignore=()):
 new_shapes, paths = [], []
 
 
-def commit(net, pts, layer, via_xy, width):
+def commit(net, pts, layer, via_xy, width, port=None):
     """Wire from the pad along pts on `layer`, then a through via at via_xy."""
     segs = []
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
@@ -200,7 +200,7 @@ def commit(net, pts, layer, via_xy, width):
     route = [dict(route_type='wire', x=round(x, 4), y=round(y, 4), width=width, layer=layer) for x, y in pts]
     other = 'top' if layer == 'bottom' else 'bottom'
     route.append(dict(route_type='via', x=round(via_xy[0], 4), y=round(via_xy[1], 4), from_layer=layer, to_layer=other))
-    paths.append(dict(connection=net, route=route))
+    paths.append(dict(connection=net, port=port, route=route))
     return via
 
 
@@ -269,7 +269,7 @@ for jname in ('J1', 'J2'):
                 pts = [start, (vx, vy)] if abs(dxs) < 1e-9 else [start, (s.x, ry + toward * (TIP + 0.1)), (vx, vy)]
                 width = GND_STUB_W if s.net == gnd_conn else STUB_W
                 if try_stub(s, s.net, pts, (vx, vy), 'bottom', width):
-                    commit(s.net, pts, 'bottom', (vx, vy), width)
+                    commit(s.net, pts, 'bottom', (vx, vy), width, s.meta.get('pcb_port_id'))
                     used[lane].append(vx)
                     if signal:
                         for l in inward:
@@ -299,7 +299,7 @@ for jname in ('J1', 'J2'):
                         continue
                     pts = [(s.x, outer_y - so * TIP * 0.6), (s.x, y_run), (vx, y_run), (vx, vy)]
                     if try_stub(s, s.net, pts, (vx, vy), 'bottom', STUB_W):
-                        commit(s.net, pts, 'bottom', (vx, vy), STUB_W)
+                        commit(s.net, pts, 'bottom', (vx, vy), STUB_W, s.meta.get('pcb_port_id'))
                         used[lane].append(vx)
                         for l in inward:
                             corridors[l].append(vx)
@@ -340,7 +340,7 @@ for jname in ('J1', 'J2'):
                     if all(free(g, ignore=(s,)) for g in segs):
                         for g in segs:
                             index(g); new_shapes.append(g)
-                        paths.append(dict(connection=s.net, route=[dict(route_type='wire', x=round(x, 4), y=round(y, 4), width=STUB_W, layer='bottom') for x, y in pts]))
+                        paths.append(dict(connection=s.net, port=s.meta.get('pcb_port_id'), route=[dict(route_type='wire', x=round(x, 4), y=round(y, 4), width=STUB_W, layer='bottom') for x, y in pts]))
                         v = (sh.x, sh.y)
                         break
             if v: via_of_port[s.meta['pcb_port_id']] = v
@@ -355,7 +355,7 @@ for jname in ('J1', 'J2'):
                     vy = inner_y + d * (TIP + CLR + VIA_R + 0.02 + k * 0.1)
                     pts = [(s.x, inner_y + d * TIP * 0.6), (s.x, vy)]
                     if try_stub(s, s.net, pts, (s.x, vy), 'bottom', STUB_W):
-                        commit(s.net, pts, 'bottom', (s.x, vy), STUB_W)
+                        commit(s.net, pts, 'bottom', (s.x, vy), STUB_W, s.meta.get('pcb_port_id'))
                         v = (s.x, vy)
                         break
             if v: via_of_port[s.meta['pcb_port_id']] = v
@@ -414,14 +414,14 @@ for s in shapes:
                     dd = s.w / 2 + 0.9 + k * 0.1
                     v = (s.x + sx * dd, s.y + sy * dd)
                     if try_stub(s, net, [c0, v], v, layer, 0.3):
-                        commit(net, [c0, v], layer, v, 0.3)
+                        commit(net, [c0, v], layer, v, 0.3, s.meta.get('pcb_port_id'))
                         n += 1
                         break
         if n == 0:
             # corners too tight (small QFN): one unfilled, tented via inside the exposed pad
             v = (s.x, s.y)
             if free(Shape('circle', LAYERS, net, x=v[0], y=v[1], r=VIA_R), ignore=(s,)):
-                commit(net, [v, v], layer, v, 0.3)
+                commit(net, [v, v], layer, v, 0.3, s.meta.get('pcb_port_id'))
                 n = 1
                 print('via in exposed pad:', s.meta.get('source_component_name'))
         ok = n > 0
@@ -436,7 +436,7 @@ for s in shapes:
             v = (s.x + d * off, s.y) if horiz else (s.x, s.y + d * off)
             tip = (s.x + d * half, s.y) if horiz else (s.x, s.y + d * half)
             if region_ok(net, v) and try_stub(s, net, [tip, v], v, layer, 0.15):
-                commit(net, [tip, v], layer, v, 0.15)
+                commit(net, [tip, v], layer, v, 0.15, s.meta.get('pcb_port_id'))
                 ok = True
                 break
     else:
@@ -453,7 +453,7 @@ for s in shapes:
             if best:
                 break
         if best:
-            commit(net, [(s.x, s.y), best[0]], layer, best[0], best[1])
+            commit(net, [(s.x, s.y), best[0]], layer, best[0], best[1], s.meta.get('pcb_port_id'))
             ok = True
     if ok:
         done_ports.add(port)

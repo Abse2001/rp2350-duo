@@ -1,0 +1,87 @@
+// Plan B: put fanout + autorouter copper straight into the unrouted circuit.json,
+// then recompute the copper pours with tscircuit's pour solver (same settings as core).
+//
+// Usage: bun tools/inject.ts dist/index/circuit.json route/fanout_paths.json route/out.json route/srj_fan.json out/circuit.json
+import fs from "node:fs"
+import path from "node:path"
+import {
+  CopperPourPipelineSolver,
+  convertCircuitJsonToInputProblem,
+  initializeManifoldGeometry,
+} from "@tscircuit/copper-pour-solver"
+
+const [inCj, fanFile, outFile, srjFanFile, dest] = process.argv.slice(2)
+const cj: any[] = JSON.parse(fs.readFileSync(inCj, "utf8")).filter(
+  (e: any) => !["pcb_trace", "pcb_via", "pcb_copper_pour", "pcb_copper_pour_isolated_warning"].includes(e.type),
+)
+const fan: any[] = JSON.parse(fs.readFileSync(fanFile, "utf8"))
+const routed: any = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : { traces: [] }
+const planes = JSON.parse(fs.readFileSync(srjFanFile, "utf8")).planes
+
+const VIA = { outer_diameter: 0.45, hole_diameter: 0.3 }
+const ALL = ["top", "inner1", "inner2", "bottom"]
+let tn = 0, vn = 0
+const seenVia = new Set<string>()
+
+function addRoute(route: any[], tag: string) {
+  const id = `pcb_trace_${tag}_${tn++}`
+  const clean: any[] = []
+  for (const p of route) {
+    if (p.route_type === "wire") {
+      clean.push({ route_type: "wire", x: p.x, y: p.y, width: p.width ?? 0.127, layer: p.layer })
+    } else if (p.route_type === "via") {
+      clean.push({ route_type: "via", x: p.x, y: p.y, from_layer: p.from_layer, to_layer: p.to_layer })
+      const key = `${p.x.toFixed(4)},${p.y.toFixed(4)}`
+      if (!seenVia.has(key)) {
+        seenVia.add(key)
+        cj.push({ type: "pcb_via", pcb_via_id: `pcb_via_${vn++}`, x: p.x, y: p.y, ...VIA, layers: ALL, pcb_trace_id: id })
+      }
+    }
+  }
+  // a pcb_trace needs at least two wire points; a lone via (via in pad) is just the via
+  if (clean.filter((p) => p.route_type === "wire").length >= 2) {
+    cj.push({ type: "pcb_trace", pcb_trace_id: id, route: clean })
+  }
+}
+
+for (const f of fan) addRoute(f.route, "fan")
+for (const t of routed.traces ?? []) addRoute(t.route, "ar")
+
+// ---- copper pours (same parameters core uses: clearance 0.2 mm)
+const board = cj.find((e) => e.type === "pcb_board")
+const { width, height, center } = board
+const outline = [
+  { x: center.x - width / 2, y: center.y - height / 2 },
+  { x: center.x + width / 2, y: center.y - height / 2 },
+  { x: center.x + width / 2, y: center.y + height / 2 },
+  { x: center.x - width / 2, y: center.y + height / 2 },
+]
+const sourceNetOf = (name: string) => cj.find((e) => e.type === "source_net" && e.name === name)?.source_net_id
+const [gx0, gx1, gy0, gy1] = planes.gpu_island
+const band = Math.max(...planes.v3v3_rects.map((r: number[]) => r[3]))
+const xmin = -width / 2 + 0.3, xmax = width / 2 - 0.3
+const v3 = [[xmin, -band], [xmax, -band], [xmax, band], [xmin, band], [xmin, gy1 + 0.3], [gx1 + 0.3, gy1 + 0.3], [gx1 + 0.3, gy0 - 0.3], [xmin, gy0 - 0.3]]
+  .map(([x, y]) => ({ x, y }))
+const isl = [[gx0, gy0], [gx1, gy0], [gx1, gy1], [gx0, gy1]].map(([x, y]) => ({ x, y }))
+const regions = [
+  { layer: "inner1", net: "GND", outline },
+  { layer: "inner2", net: "V3V3", outline: v3 },
+  { layer: "inner2", net: "GPU_3V3", outline: isl },
+].map((r) => ({
+  pcb_board_id: board.pcb_board_id, layer: r.layer, source_net_id: sourceNetOf(r.net),
+  pad_margin: 0.2, trace_margin: 0.2, pour_margin: 0.2, board_edge_margin: 0.2, cutout_margin: 0.2, outline: r.outline,
+}))
+await initializeManifoldGeometry()
+const problem = convertCircuitJsonToInputProblem(cj as any, regions as any)
+const solver: any = new CopperPourPipelineSolver(problem)
+const { brep_shapes_by_region } = solver.getOutput()
+let pn = 0
+regions.forEach((r, i) => {
+  for (const brep of brep_shapes_by_region[i] ?? []) {
+    cj.push({ type: "pcb_copper_pour", pcb_copper_pour_id: `pcb_copper_pour_${pn++}`, shape: "brep", layer: r.layer,
+      brep_shape: brep, source_net_id: r.source_net_id, covered_with_solder_mask: false })
+  }
+})
+fs.mkdirSync(path.dirname(dest), { recursive: true })
+fs.writeFileSync(dest, JSON.stringify(cj))
+console.log(`traces ${tn}, vias ${vn}, pours ${pn}`)
