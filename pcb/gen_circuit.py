@@ -141,9 +141,9 @@ def rp_label(g):
 P = {
     'U_GPU': (-12.8, 0.5, 90), 'U1': (4.6, 0.5, 90),
     'U_FL_GPU': (-24.3, 0.0, 0), 'U_PS_GPU': (-24.3, -9.2, 0),
-    'U_FL_CPU': (-3.95, 9.3, 0), 'U_PS_CPU': (-3.95, -9.6, 0),
-    'Y_GPU': (-5.4, 0.3, 90), 'Y_CPU': (11.9, 0.5, 90),
-    'L_GPU': (-19.4, 3.0, 90), 'L_CPU': (-2.55, 2.5, 90),
+    'U_FL_CPU': (-3.95, 9.4, 0), 'U_PS_CPU': (-3.95, -9.6, 0),
+    'Y_GPU': (-5.4, -1.5, 90), 'Y_CPU': (11.9, 0.5, 90),
+    'L_GPU': (-20.1, 6.7, 0), 'L_CPU': (-3.4, 2.75, 90),
     'U_WIFI': (20.5, -1.5, 0),
     'U_ETH': (12.4, 17.2, 0), 'Y_ETH': (16.6, 17.2, 0),
     'BUCK_3V3': (-17.6, 18.0), 'BUCK_1V8': (12.2, 11.6), 'BUCK_GPU': (-17.6, -18.0),
@@ -180,9 +180,9 @@ buck('U_1V8', 'V1V8', 'EN_1V8', P['BUCK_1V8'], '20k', '15k', horizontal=True)
 buck('U_GPU_PWR', 'GPU_3V3', 'GPU_PWR_EN', P['BUCK_GPU'], '33k', '10k', flip=True)
 # GLOBAL_EN: 100 k pull-up to +5 V like a CM4; feeds the 3.3 V buck EN through 10 k so
 # the ESP32-C3 can also hold the module off (wake on Wi-Fi/Bluetooth) via Q_PWR.
-R('100k', cm4('GLOBAL_EN'), 'VIN5', -20.0, 12.6, 90, 'bottom')
-R('10k', cm4('GLOBAL_EN'), 'EN_3V3', -19.0, 12.6, 90, 'bottom')
-R('100k', 'EN_1V8', 'V3V3', -21.0, 12.6, 90, 'bottom')         # 1.8 V starts after 3.3 V
+R('100k', cm4('GLOBAL_EN'), 'VIN5', -20.0, 10.6, 90, 'bottom')
+R('10k', cm4('GLOBAL_EN'), 'EN_3V3', -19.0, 10.6, 90, 'bottom')
+R('100k', 'EN_1V8', 'V3V3', -21.0, 10.6, 90, 'bottom')         # 1.8 V starts after 3.3 V
 R('4.7k', 'GPU_PWR_EN', 'GND', -20.0, -12.6, 90, 'bottom')     # GPU off at reset
 # always-on 3.3 V for the ESP32-C3, enabled by GLOBAL_EN
 x, y, _ = P['U_ESP_LDO']
@@ -273,7 +273,7 @@ memories('CPU', 'V3V3', 'CPU_PSRAM_CS', '1k', False, False)
 memories('GPU', 'GPU_3V3', 'GPU_PSRAM_CS', '10k', DNP_GPU_FLASH, DNP_GPU_PSRAM)
 
 # boot: nRPIBOOT -> 1 k -> CPU QSPI_SS (BOOTSEL); GPU boot strap only on a test pad
-R('1k', cm4('nRPIBOOT'), 'CPU_QSPI_SS', -1.4, 12.6, 90, 'bottom')
+R('1k', cm4('nRPIBOOT'), 'CPU_QSPI_SS', -1.4, 10.6, 90, 'bottom')
 R('1k', 'GPU_QSPI_SS', 'GPU_BOOT_TP', -18.6, 2.0, 90, 'bottom')
 # RUN_PG: 10 k pull-up + 100 nF power-good delay; nEXTRST follows it through 1 k
 R('10k', cm4('RUN_PG'), 'V3V3', 10.0, 7.2, 90, 'bottom')
@@ -284,9 +284,9 @@ R('10k', 'GPU_RUN', 'GPU_3V3', -6.4, -4.4, 90, 'bottom')
 R('4.7k', 'LINK_RDY', 'GND', -5.4, -4.4, 90, 'bottom')
 
 # ================================================================ USB (bottom, by J2's USB pins)
-R('27', 'CPU_USB_DP', cm4('USB_P'), 6.8, -12.0, 90, 'bottom')
-R('27', 'CPU_USB_DM', cm4('USB_N'), 7.8, -12.0, 90, 'bottom')
-imp('RCLAMP0524P_N', 'D_ESD_USB', 7.4, -13.6, {'pin1': cm4('USB_P'), 'pin2': cm4('USB_N'), 'pin3': 'GND', 'pin8': 'GND'},
+R('27', 'CPU_USB_DP', cm4('USB_P'), 6.8, -10.4, 90, 'bottom')
+R('27', 'CPU_USB_DM', cm4('USB_N'), 7.8, -10.4, 90, 'bottom')
+imp('RCLAMP0524P_N', 'D_ESD_USB', 7.4, -8.6, {'pin1': cm4('USB_P'), 'pin2': cm4('USB_N'), 'pin3': 'GND', 'pin8': 'GND'},
     0, 'bottom', soft=True)
 
 
@@ -295,22 +295,22 @@ def hdmi(port, chipname, base_x):
     pre = f'HDMI{port}'
     lanes = ['CLK_P', 'CLK_N', 'TX0_P', 'TX0_N', 'TX1_P', 'TX1_N', 'TX2_P', 'TX2_N']
     for k, lane in enumerate(lanes):
-        R('270', f'{chipname}_{pre}_{lane}_L', cm4(f'{pre}_{lane}'), base_x + k * 0.75, -11.4, 90, 'bottom')
+        R('270', f'{chipname}_{pre}_{lane}_L', cm4(f'{pre}_{lane}'), base_x + k * 0.75, -10.4, 90, 'bottom')
     for half in range(2):
         pins = {pn: cm4(f'{pre}_{lanes[half * 4 + j]}') for j, pn in enumerate(['pin1', 'pin2', 'pin4', 'pin5'])}
         pins.update({'pin3': 'GND', 'pin8': 'GND'})
-        imp('RCLAMP0524P_N', f'D_{pre}_{half}', base_x + 1.1 + half * 3.0, -12.9, pins, 0, 'bottom', soft=True)
+        imp('RCLAMP0524P_N', f'D_{pre}_{half}', base_x + 1.1 + half * 3.0, -8.6, pins, 0, 'bottom', soft=True)
     R('2.2k', cm4(f'{pre}_SDA'), 'V3V3', base_x - 1.0, -9.6, 90, 'bottom')
     R('2.2k', cm4(f'{pre}_SCL'), 'V3V3', base_x - 2.0, -9.6, 90, 'bottom')
     hp = f'{chipname}_{pre}_HOTPLUG_L'
-    R('10k', cm4(f'{pre}_HOTPLUG'), hp, base_x - 1.0, -11.4, 90, 'bottom')
-    R('20k', hp, 'GND', base_x - 2.0, -11.4, 90, 'bottom')
-    R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -11.4, 90, 'bottom')
+    R('10k', cm4(f'{pre}_HOTPLUG'), hp, base_x - 1.0, -10.4, 90, 'bottom')
+    R('20k', hp, 'GND', base_x - 2.0, -10.4, 90, 'bottom')
+    R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -10.4, 90, 'bottom')
     ls = {'pin1': cm4(f'{pre}_SDA'), 'pin2': cm4(f'{pre}_SCL'), 'pin4': cm4(f'{pre}_HOTPLUG'), 'pin3': 'GND', 'pin8': 'GND'}
     if port == 0:
         ls['pin5'] = cm4('HDMI0_CEC')
         R('27k', cm4('HDMI0_CEC'), 'V3V3', base_x - 3.0, -9.6, 90, 'bottom')
-    imp('RCLAMP0524P_N', f'D_{pre}_LS', base_x - 1.8, -12.9, ls, 90, 'bottom', soft=True)
+    imp('RCLAMP0524P_N', f'D_{pre}_LS', base_x - 1.8, -7.8, ls, 90, 'bottom', soft=True)
 
 
 hdmi(0, 'GPU', -12.0)    # J2 pins 170-200 sit at x -6.5 .. -12.3
@@ -318,15 +318,15 @@ hdmi(1, 'CPU', -3.4)     # J2 pins 143-166 sit at x -1.1 .. -5.7
 
 # ================================================================ SD pull-ups, carrier I2C, header I2C pull-ups (bottom, below J1)
 for i, sig in enumerate(['SD_CMD', 'SD_DAT0', 'SD_DAT1', 'SD_DAT2', 'SD_DAT3']):
-    R('10k', cm4(sig), 'V3V3', -9.0 + i * 0.9, 12.6, 90, 'bottom')
-R('10k', cm4('SD_PWR_ON'), 'V3V3', -4.5, 12.6, 90, 'bottom')
-R('2.2k', cm4('SDA0'), 'V3V3', -3.6, 12.6, 90, 'bottom')
-R('2.2k', cm4('SCL0'), 'V3V3', -2.7, 12.6, 90, 'bottom')
-R('2.2k', cm4('GPIO2'), 'V3V3', 0.0, 12.6, 90, 'bottom')
-R('2.2k', cm4('GPIO3'), 'V3V3', 0.9, 12.6, 90, 'bottom')
-R('1k', cm4('PI_LED_nPWR'), 'GND', 1.8, 12.6, 90, 'bottom')
-R('10k', cm4('BT_nDisable'), 'V3V3', 2.7, 12.6, 90, 'bottom')
-R('4.7k', cm4('PCIe_nRST'), 'GND', 4.4, -12.0, 90, 'bottom')
+    R('10k', cm4(sig), 'V3V3', -9.0 + i * 0.9, 10.6, 90, 'bottom')
+R('10k', cm4('SD_PWR_ON'), 'V3V3', -4.5, 10.6, 90, 'bottom')
+R('2.2k', cm4('SDA0'), 'V3V3', -3.6, 10.6, 90, 'bottom')
+R('2.2k', cm4('SCL0'), 'V3V3', -2.7, 10.6, 90, 'bottom')
+R('2.2k', cm4('GPIO2'), 'V3V3', 0.0, 10.6, 90, 'bottom')
+R('2.2k', cm4('GPIO3'), 'V3V3', 0.9, 10.6, 90, 'bottom')
+R('1k', cm4('PI_LED_nPWR'), 'GND', 1.8, 10.6, 90, 'bottom')
+R('10k', cm4('BT_nDisable'), 'V3V3', 2.7, 10.6, 90, 'bottom')
+R('4.7k', cm4('PCIe_nRST'), 'GND', 4.4, -10.4, 90, 'bottom')
 R('10k', cm4('GPIO_VREF'), 'CPU_GPIO_VREF_L', 7.0, 7.2, 90, 'bottom')
 R('1k', 'CM4_RESERVED_104', 'CPU_RESERVED_L', 8.0, 7.2, 90, 'bottom')
 R('10k', 'CPU_RESERVED_L', 'V3V3', 9.0, 7.2, 90, 'bottom')
@@ -352,10 +352,10 @@ imp('CH390D', 'U_ETH', x, y, {
     'SDO': 'ETH_MISO', 'SCS': 'ETH_CS', 'SCK': 'ETH_SCK', 'SDI': 'ETH_MOSI', 'INT': 'ETH_INT',
     'RSTB': cm4('RUN_PG'), 'LED2ACT': cm4('Ethernet_nLED3'), 'LED1SPD': cm4('Ethernet_nLED2'),
     'XI': 'ETH_XI', 'XO': 'ETH_XO'}, rot)
-C('1uF', 'ETH_VDDK', 'GND', x - 0.9, y, 90, 'bottom')
+C('1uF', 'ETH_VDDK', 'GND', x - 2.4, y, 90, 'bottom')
 C('10uF', 'V3V3', 'GND', x, y - 2.8, 0, 'top', '0603')
-C('100nF', 'V3V3', 'GND', x + 0.1, y, 90, 'bottom')
-C('100nF', 'V3V3', 'GND', x + 1.1, y, 90, 'bottom')
+C('100nF', 'V3V3', 'GND', x + 2.4, y + 0.6, 90, 'bottom')
+C('100nF', 'V3V3', 'GND', x + 2.4, y - 1.4, 90, 'bottom')
 x, y, rot = P['Y_ETH']
 imp('X322525MOB4SI', 'Y_ETH', x, y, {'pin1': 'ETH_XI', 'pin3': 'ETH_XO', 'pin2': 'GND', 'pin4': 'GND'}, rot,
     extra='loadCapacitance="12pF"')
@@ -406,11 +406,26 @@ PATHS = os.path.join(HERE, 'route', 'paths.json')
 USE_PATHS = os.path.exists(PATHS) and not os.environ.get('NO_PATHS')
 ROUTING = '' if (os.environ.get('ROUTE') or USE_PATHS) else ' routingDisabled'
 EFFORT = os.environ.get('EFFORT', '1x')
-POWER = {'VIN5': 0.5, 'V3V3': 0.4, 'GPU_3V3': 0.3, 'V1V8': 0.3, 'ESP_3V3': 0.3, 'CPU_DVDD': 0.3, 'GPU_DVDD': 0.3,
-         'U_3V3_SW': 0.4, 'U_1V8_SW': 0.3, 'U_GPU_PWR_SW': 0.3, 'CPU_VREG_LX': 0.3, 'GPU_VREG_LX': 0.3}
+# nets touching 0.4 mm-pitch RP2350 pins start at 0.15 mm (the router widens power traces where it can)
+POWER = {'VIN5': 0.4, 'V3V3': 0.127, 'GPU_3V3': 0.127, 'V1V8': 0.3, 'ESP_3V3': 0.3, 'CPU_DVDD': 0.127, 'GPU_DVDD': 0.127,
+         'U_3V3_SW': 0.4, 'U_1V8_SW': 0.3, 'U_GPU_PWR_SW': 0.3, 'CPU_VREG_LX': 0.127, 'GPU_VREG_LX': 0.127}
 NETS = '    <net name="GND" isGroundNet />\n' + ''.join(
     f'    <net name="{n}" isPowerNet nominalTraceWidth="{w}mm" />\n' for n, w in POWER.items())
 NETS += '    <copperpour layer="inner1" connectsTo="net.GND" unbroken />\n'
+# inner2 power planes: same geometry as tools/fanout.py (GPU_3V3 island, V3V3 in the band between the connectors)
+_fan = os.path.join(HERE, 'route', 'srj_fan.json')
+if os.path.exists(_fan):
+    _pl = json.load(open(_fan)).get('planes')
+    if _pl:
+        gx0, gx1, gy0, gy1 = _pl['gpu_island']
+        band = max(r[3] for r in _pl['v3v3_rects'])
+        xmin, xmax = -BOARD_W / 2 + 0.3, BOARD_W / 2 - 0.3
+        v3 = [(xmin, -band), (xmax, -band), (xmax, band), (xmin, band), (xmin, gy1 + 0.3), (gx1 + 0.3, gy1 + 0.3),
+              (gx1 + 0.3, gy0 - 0.3), (xmin, gy0 - 0.3)]
+        isl = [(gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1)]
+        fmt = lambda pts: json.dumps([{'x': round(a, 3), 'y': round(b, 3)} for a, b in pts])
+        NETS += f'    <copperpour layer="inner2" connectsTo="net.V3V3" unbroken outline={{{fmt(v3)}}} />\n'
+        NETS += f'    <copperpour layer="inner2" connectsTo="net.GPU_3V3" unbroken outline={{{fmt(isl)}}} />\n'
 if USE_PATHS:
     NETS += '    <autoroutingphase pcbTracePaths={savedPaths} />\n'
 src = f'''// GENERATED by gen_circuit.py from ../pinmap.json; edit the generator, not this file.

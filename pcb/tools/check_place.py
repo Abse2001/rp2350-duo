@@ -8,7 +8,7 @@ import json, sys, re, collections
 cj = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'dist/index/circuit.json'))
 src = {e['source_component_id']: e for e in cj if e['type'] == 'source_component'}
 HOLES = [(-24, 16.5), (24, 16.5), (-24, -16.5), (24, -16.5)]
-DF40_BOTTOM = [(-15.5, 10.5, 14.0, 20.0), (-15.5, 10.5, -20.0, -14.0)]      # receptacle body + margin
+DF40_BOTTOM = [(-15.5, 10.5, 11.6, 20.0), (-15.5, 10.5, -20.0, -11.6), (-12.8 - 2.4, -12.8 + 2.4, 0.5 - 2.4, 0.5 + 2.4), (4.6 - 2.4, 4.6 + 2.4, 0.5 - 2.4, 0.5 + 2.4)]      # receptacle body + margin
 VIA_BANDS_TOP = [(-14.0, 9.0, 14.3, 20.0), (-14.0, 9.0, -20.0, -14.3)]      # fanout vias of J1/J2
 TALL_PACKAGES = ('0805', 'SOT', 'SOIC', 'SOP', 'TSOT')
 probs = []

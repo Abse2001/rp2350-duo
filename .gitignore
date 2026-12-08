@@ -6,3 +6,4 @@ __pycache__/
 pcb/route/*.log
 pcb/route/srj*.json
 pcb/route/out*.json
+pcb/route/_fb*

@@ -13,8 +13,10 @@ while (!solver.solved && !solver.failed) {
   const now = Date.now()
   if (now - last > 15000) {
     last = now
-    const active = solver.activeSubSolver?.constructor?.name ?? ""
-    console.log(`[${((now - t0) / 1000).toFixed(0)}s] iter=${solver.iterations} phase=${active} progress=${(solver.progress ?? 0).toFixed?.(3)}`)
+    const name = solver.pipelineDef?.[solver.currentPipelineStepIndex]?.solverName ?? ""
+    const st = solver.activeSubSolver?.stats ?? {}
+    const fails = solver.activeSubSolver?.failedSolvers?.length ?? ""
+    console.log(`[${((now - t0) / 1000).toFixed(0)}s] ${name} progress=${(solver.progress ?? 0).toFixed?.(3)} nodes=${st.solvedNodeCount ?? ""}/${st.nodeCount ?? ""} fallback=${st.fallbackNodeCount ?? ""} failed=${fails}`)
   }
   if (now - t0 > Number(maxMin) * 60000) { console.log("time limit"); break }
 }
