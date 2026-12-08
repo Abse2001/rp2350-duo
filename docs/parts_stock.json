@@ -1,0 +1,335 @@
+[
+ {
+  "lcsc": "C42415655",
+  "mpn": "RP2350B",
+  "type": "expand",
+  "preferred": false,
+  "stock": 6702,
+  "price": 1.2805,
+  "package": "QFN-80-EP(10x10)"
+ },
+ {
+  "lcsc": "C2758105",
+  "mpn": "GD25Q128ESIG",
+  "type": "expand",
+  "preferred": false,
+  "stock": 9736,
+  "price": 1.7767,
+  "package": "SOP-8-208mil"
+ },
+ {
+  "lcsc": "C2928891",
+  "mpn": "GD25Q128ESIGR",
+  "type": "expand",
+  "preferred": false,
+  "stock": 50397,
+  "price": 1.2576,
+  "package": "SOP-8-208mil"
+ },
+ {
+  "lcsc": "C3040877",
+  "mpn": "APS6404L-3SQR-ZR",
+  "type": "expand",
+  "preferred": false,
+  "stock": 816,
+  "price": 4.8648,
+  "package": "USON-8L"
+ },
+ {
+  "lcsc": "C5333729",
+  "mpn": "APS6404L-3SQR-SN",
+  "type": "expand",
+  "preferred": false,
+  "stock": 1851,
+  "price": 4.2868,
+  "package": "SOP-8"
+ },
+ {
+  "lcsc": "C9002",
+  "mpn": "X322512MSB4SI",
+  "type": "base",
+  "preferred": false,
+  "stock": 430760,
+  "price": 0.0934,
+  "package": "SMD3225-4P"
+ },
+ {
+  "lcsc": "C42411119",
+  "mpn": "AOTA-B201610S3R3-101-T",
+  "type": "expand",
+  "preferred": false,
+  "stock": 1374,
+  "price": 0.2964,
+  "package": "0806"
+ },
+ {
+  "lcsc": "C531031",
+  "mpn": "DF40C-100DP-0.4V(51)",
+  "type": "expand",
+  "preferred": false,
+  "stock": 2866,
+  "price": 2.2384,
+  "package": "SMD,P=0.4mm"
+ },
+ {
+  "lcsc": "C116592",
+  "mpn": "TPS563201DDCR",
+  "type": "expand",
+  "preferred": false,
+  "stock": 119573,
+  "price": 0.0636,
+  "package": "SOT-23-THIN-6"
+ },
+ {
+  "lcsc": "C315717",
+  "mpn": "WIP201610P-2R2ML",
+  "type": "expand",
+  "preferred": false,
+  "stock": 106658,
+  "price": 0.0238,
+  "package": "0806"
+ },
+ {
+  "lcsc": "C41380359",
+  "mpn": "CH390D",
+  "type": "expand",
+  "preferred": false,
+  "stock": 9540,
+  "price": 1.1757,
+  "package": "QFN-20(3x3)"
+ },
+ {
+  "lcsc": "C9006",
+  "mpn": "X322525MOB4SI",
+  "type": "base",
+  "preferred": false,
+  "stock": 331882,
+  "price": 0.0929,
+  "package": "SMD3225-4P"
+ },
+ {
+  "lcsc": "C2911374",
+  "mpn": "ESP32-C3-MINI-1U-N4",
+  "type": "expand",
+  "preferred": false,
+  "stock": 1001,
+  "price": 3.0882,
+  "package": "SMD,13.2x12.5mm"
+ },
+ {
+  "lcsc": "C316044",
+  "mpn": "RCLAMP0524P-N",
+  "type": "expand",
+  "preferred": false,
+  "stock": 98350,
+  "price": 0.0636,
+  "package": "DFN-10(2.5x1.0)"
+ },
+ {
+  "lcsc": "C8545",
+  "mpn": "2N7002",
+  "type": "base",
+  "preferred": false,
+  "stock": 5237607,
+  "price": 0.0151,
+  "package": "SOT-23"
+ },
+ {
+  "lcsc": "C2286",
+  "mpn": "KT-0603R",
+  "type": "base",
+  "preferred": false,
+  "stock": 10179710,
+  "price": 0.0077,
+  "package": "0603"
+ },
+ {
+  "lcsc": "C82942",
+  "mpn": "ME6211C33M5G-N",
+  "type": "expand",
+  "preferred": false,
+  "stock": 245307,
+  "price": 0.0541,
+  "package": "SOT-23-5"
+ },
+ {
+  "lcsc": "C25099",
+  "mpn": "0402WGF2700TCE",
+  "type": "expand",
+  "preferred": false,
+  "stock": 808098,
+  "price": 0.0011,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25100",
+  "mpn": "0402WGF270JTCE",
+  "type": "expand",
+  "preferred": false,
+  "stock": 472124,
+  "price": 0.0012,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25105",
+  "mpn": "0402WGF330JTCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 4330281,
+  "price": 0.0009,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C11702",
+  "mpn": "0402WGF1001TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 24969737,
+  "price": 0.001,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25900",
+  "mpn": "0402WGF4701TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 13407993,
+  "price": 0.0012,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25744",
+  "mpn": "0402WGF1002TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 25235389,
+  "price": 0.001,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25765",
+  "mpn": "0402WGF2002TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 3116193,
+  "price": 0.001,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25771",
+  "mpn": "0402WGF2702TCE",
+  "type": "expand",
+  "preferred": true,
+  "stock": 557794,
+  "price": 0.0009,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25779",
+  "mpn": "0402WGF3302TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 1787854,
+  "price": 0.0031,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25741",
+  "mpn": "0402WGF1003TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 12419520,
+  "price": 0.001,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25879",
+  "mpn": "0402WGF2201TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 3377104,
+  "price": 0.0011,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C25756",
+  "mpn": "0402WGF1502TCE",
+  "type": "base",
+  "preferred": false,
+  "stock": 1459843,
+  "price": 0.0011,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C1562",
+  "mpn": "0402CG330J500NT",
+  "type": "base",
+  "preferred": false,
+  "stock": 1738522,
+  "price": 0.0017,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C1525",
+  "mpn": "CL05B104KO5NNNC",
+  "type": "base",
+  "preferred": false,
+  "stock": 41862632,
+  "price": 0.0021,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C52923",
+  "mpn": "CL05A105KA5NQNC",
+  "type": "base",
+  "preferred": false,
+  "stock": 9086520,
+  "price": 0.0055,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C23733",
+  "mpn": "CL05A475MP5NRNC",
+  "type": "base",
+  "preferred": false,
+  "stock": 4092483,
+  "price": 0.0094,
+  "package": "0402"
+ },
+ {
+  "lcsc": "C19666",
+  "mpn": "CL10A475KO8NNNC",
+  "type": "base",
+  "preferred": false,
+  "stock": 3453133,
+  "price": 0.0138,
+  "package": "0603"
+ },
+ {
+  "lcsc": "C15850",
+  "mpn": "CL21A106KAYNNNE",
+  "type": "base",
+  "preferred": false,
+  "stock": 9199078,
+  "price": 0.0222,
+  "package": "0805"
+ },
+ {
+  "lcsc": "C45783",
+  "mpn": "CL21A226MAQNNNE",
+  "type": "base",
+  "preferred": false,
+  "stock": 4226005,
+  "price": 0.0924,
+  "package": "0805"
+ },
+ {
+  "lcsc": "C19702",
+  "mpn": "CL10A106KP8NNNC",
+  "type": "base",
+  "preferred": false,
+  "stock": 9225643,
+  "price": 0.0111,
+  "package": "0603"
+ }
+]
