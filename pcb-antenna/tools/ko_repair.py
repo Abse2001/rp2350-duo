@@ -310,7 +310,7 @@ def emit(end, prev, net, w, start_xy, end_xy):
     for t in out:
         kept_traces.append(t)
     for x, y in new_vias:
-        vias.append(dict(net=net, x=round(float(x), 4), y=round(float(y), 4), d=VIA_D, hole=VIA_H))
+        vias.append(dict(net=net, x=round(float(x), 4), y=round(float(y), 4), d=VIA_D, hole=VIA_H, _added=True))
     return out, new_vias
 
 
@@ -395,33 +395,61 @@ def keyhole(outer, holes):
 
 
 new_pours = []
-for q in pours:
-    poly = Polygon([(p['x'], p['y']) for p in q['outline']]).buffer(0)
-    L, net = q['layer'], q['net']
-    cut = [KO]
+# what may cut a pour on each layer: the keep-out, plus new copper of other nets (+ clearance)
+cut_items = {L: [('__ko__', KO)] for L in LAYERS}
+for L in LAYERS:
     for n, g in new_cu_by_layer[L]:
-        if n != net:
-            cut.append(g.buffer(CLR))
-    for v in vias:
-        if v['net'] != net:
-            cut.append(Point(v['x'], v['y']).buffer(v['d'] / 2 + CLR))
-    if not poly.intersects(WIN.buffer(2)):
+        cut_items[L].append((n, g.buffer(CLR)))
+new_via_keys = set()
+for t in new_copper:
+    pass
+for v in vias:
+    if v.get('_added'):
+        for L in LAYERS:
+            cut_items[L].append((v['net'], Point(v['x'], v['y']).buffer(v['d'] / 2 + CLR)))
+# same-net copper index for the island check
+by_net_layer = {}
+for LL, n, g in cu_all:
+    for L in ([LL] if LL else LAYERS):
+        by_net_layer.setdefault((n, L), []).append(g)
+trees = {}
+def touches_net(part, net, L):
+    k = (net, L)
+    if k not in trees:
+        gs = by_net_layer.get(k, [])
+        trees[k] = (shapely.STRtree(gs), gs) if gs else None
+    if trees[k] is None:
+        return False
+    tree, gs = trees[k]
+    return len(tree.query(part, predicate='intersects')) > 0
+changed = 0
+for q in pours:
+    L, net = q['layer'], q['net']
+    ring = [(p['x'], p['y']) for p in q['outline']]
+    bb = shapely.box(*Polygon(ring).bounds)
+    cut = [g for n, g in cut_items[L] if n != net and g.intersects(bb)]
+    if not cut:
         new_pours.append(q); continue
-    res = poly.difference(unary_union(cut))
-    res = res.buffer(-0.01).buffer(0.01)     # no slivers
+    poly = Polygon(ring).buffer(0)
+    cutg = unary_union(cut)
+    if not poly.intersects(cutg):
+        new_pours.append(q); continue
+    changed += 1
+    res = poly.difference(cutg).buffer(-0.01).buffer(0.01)
     parts = [p for p in getattr(res, 'geoms', [res]) if not p.is_empty and p.area > 0.02]
-    same = unary_union([g for LL, n, g in cu_all if n == net and (LL == L or LL is None)])
     for p in parts:
-        if not p.intersects(same):
+        if not touches_net(p, net, L):
             print(f'  drop isolated {net}/{L} pour piece area={p.area:.2f}')
             continue
         p = shapely.set_precision(p, 1e-4)
-        if p.is_empty or p.geom_type != 'Polygon':
-            continue
-        outer = list(p.exterior.coords)[:-1]
-        holes = [list(i.coords)[:-1] for i in p.interiors]
-        ring = keyhole(outer, holes) if holes else outer
-        new_pours.append(dict(net=net, layer=L, outline=[dict(x=round(x, 4), y=round(y, 4)) for x, y in ring]))
+        for pp in getattr(p, 'geoms', [p]):
+            if pp.is_empty or pp.geom_type != 'Polygon':
+                continue
+            outer = list(pp.exterior.coords)[:-1]
+            holes = [list(i.coords)[:-1] for i in pp.interiors]
+            ring2 = keyhole(outer, holes) if holes else outer
+            new_pours.append(dict(net=net, layer=L, outline=[dict(x=round(x, 4), y=round(y, 4)) for x, y in ring2]))
+print(f'pours changed: {changed}')
 
 # ---------------------------------------------------------------- write board-data
 for f in os.listdir(BD):
@@ -435,7 +463,7 @@ def chunks(name, items, per):
         names.append(fn)
     return names
 for v in vias:
-    v.pop('_new', None)
+    v.pop('_added', None)
 tn, vn, pn = chunks('traces', kept_traces, 120), chunks('vias', vias, 1000), chunks('pours', new_pours, 20)
 idxs = [f'import {n.replace("-", "_")} from "./{n}"' for n in tn + vn + pn]
 idxs.append(f'const traces = [{", ".join("..." + n.replace("-", "_") for n in tn)}]')
