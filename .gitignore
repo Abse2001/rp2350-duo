@@ -19,3 +19,4 @@ pcb/route/srj_fan_v*.json
 pcb/tools/maze4
 pcb/route/*.best
 pcb/checks/
+pcb/schonly.circuit.json

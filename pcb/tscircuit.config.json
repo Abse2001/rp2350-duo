@@ -18,6 +18,8 @@
     "imports/A_0402WGF2700TCE.tsx",
     "imports/A_0402WGF270JTCE.tsx",
     "imports/GD25Q128ESIG.tsx",
-    "imports/RCLAMP0524P_N.tsx"
+    "imports/RCLAMP0524P_N.tsx",
+    "schonly.tsx",
+    "_old.tsx"
   ]
 }

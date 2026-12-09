@@ -36,7 +36,7 @@ for e in cj:
         if len(cur) >= 2:
             runs.append(cur)
         for run in runs:
-            traces.append(dict(net=key_net[e['subcircuit_connectivity_map_key']], st=e.get('source_trace_id'), route=run))
+            traces.append(dict(net=key_net[e['subcircuit_connectivity_map_key']], route=run))
     elif e['type'] == 'pcb_via':
         vias.append(dict(net=key_net[e['subcircuit_connectivity_map_key']], x=R(e['x']), y=R(e['y']), d=e['outer_diameter'], hole=e['hole_diameter']))
 

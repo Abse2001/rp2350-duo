@@ -5,8 +5,16 @@ Wi-Fi/BLE (ESP32-C3-MINI-1U), dual HDMI (HSTX) and USB, for official CM4 carrier
 HDMI/USB ESD belongs on the carrier next to the jacks.
 
 - 4 layers, 1.2 mm, JLC economy rules: 0.1 mm trace/space, 0.3/0.45 mm through vias.
-- Parts and placement come from `index.tsx` / `imports/` / `lib/`; the routed copper, vias and pours
-  come from `board-data/` (saved from the verified board). Nothing is autorouted on build.
+- The circuit is plain TSX, one file per schematic sheet in `sheets/` (Power, CPU, GPU, Memory,
+  HDMI, Network, CM4). Every part there carries its PCB placement and its schematic position;
+  `sheets/index.tsx` declares the nets and the `<schematicsheet>`s, `index.tsx` adds the board.
+  JLC parts are in `imports/` (`tsci import`), the CM4-numbered DF40 wrapper is `lib/Cm4Connector.tsx`.
+- The routed copper, vias and pours come from `board-data/` (saved from the verified board); nothing
+  is autorouted on build. Each saved trace is tied to its net via `board-data/trace-ids.ts`: after
+  changing the circuit run `python3 tools/relink_traces.py --check` on the build and, if it fails,
+  `python3 tools/relink_traces.py` and rebuild.
+- Schematic: 7 A4 sheets with `<schematicsection>` blocks. `npx tsx tools/sch_check.ts dist/index/circuit.json`
+  runs tscircuit's schematic checks (0 issues).
 - `dist/` is pushed prebuilt, so the cloud does not need to build.
 
 Checks on `dist/index/circuit.json`: tsci check shorts clean, tscircuit DRC clean, geometric

@@ -7,8 +7,8 @@ const pinLabels = {
 } as const
 
 const pinAttributes = {
-  pin1: {isInput: true},
-  pin2: {isPassive: true},
+  pin1: {isPassive: true},
+  pin2: {isPassive: true, requiresGround: true},
   pin3: {isPassive: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 

@@ -67,6 +67,7 @@ const pinLabels = {
 const pinAttributes = {
   pin1: {requiresGround: true},
   pin2: {requiresGround: true},
+  pin3: {requiresPower: true},
   pin4: {doNotConnect: true},
   pin7: {doNotConnect: true},
   pin9: {doNotConnect: true},

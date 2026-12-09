@@ -20,13 +20,21 @@ type Props = {
   nets: Record<number, string>
   pcbX: number
   pcbY: number
+  schX?: number
+  schY?: number
+  schSheetName?: string
+  schSectionName?: string
 }
 
 // hold-down pads tied to GND: HOLD1 (-x,-y), HOLD2 (+x,-y), HOLD3 (-x,+y), HOLD4 (+x,+y)
 const HOLD_PIN = { HOLD1: 103, HOLD2: 101, HOLD3: 104, HOLD4: 102 } as const
 
-export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY }: Props) => {
+export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY, schX, schY, schSheetName, schSectionName }: Props) => {
   const pinLabels: Record<string, string[]> = {}
+  // a board-to-board connector only passes signals through: every pin is passive
+  // and none of them is the connector's own supply or ground
+  const pinAttributes: Record<string, object> = {}
+  for (let p = 1; p <= 104; p++) pinAttributes[`pin${p}`] = { isPassive: true, requiresGround: false, requiresPower: false }
   const connections: Record<string, string> = {}
   for (let i = 0; i < 100; i++) {
     const cm4Pin = firstPin + i
@@ -40,6 +48,10 @@ export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY }: Props) => {
     pinLabels[`pin${pin}`] = [label]
     connections[label] = "net.GND"
   }
+  // schematic: odd CM4 pins down the left, even pins down the right (as on the
+  // CM4 datasheet pinout table), hold-downs along the bottom
+  const odd = Array.from({ length: 50 }, (_, c) => `CM4_${firstPin + 2 * c}`)
+  const even = Array.from({ length: 50 }, (_, c) => `CM4_${firstPin + 2 * c + 1}`)
   return (
     <DF40C_100DP_0_4V_51_
       name={name}
@@ -47,7 +59,18 @@ export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY }: Props) => {
       pcbX={pcbX}
       pcbY={pcbY}
       pinLabels={pinLabels as any}
+      pinAttributes={pinAttributes as any}
       connections={connections as any}
+      schX={schX}
+      schY={schY}
+      schSheetName={schSheetName}
+      schSectionName={schSectionName}
+      schWidth={1.6}
+      schPinArrangement={{
+        leftSide: { direction: "top-to-bottom", pins: odd },
+        rightSide: { direction: "top-to-bottom", pins: even },
+        bottomSide: { direction: "left-to-right", pins: Object.keys(HOLD_PIN) },
+      } as any}
     />
   )
 }
