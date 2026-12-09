@@ -1,4 +1,4 @@
-// QSPI flash + PSRAM for both RP2350Bs (GPU set is DNP)
+// QSPI flash + PSRAM for both RP2350Bs
 import { APS6404L_3SQR_SN } from "../imports/APS6404L_3SQR_SN"
 import { GD25Q128ESIGR } from "../imports/GD25Q128ESIGR"
 
@@ -22,8 +22,8 @@ export const MemorySheet = () => (
   <>
     <schematicsection name="mem_cfl" displayName="CPU QSPI flash" {...onSheet} />
     <schematicsection name="mem_cps" displayName="CPU PSRAM" {...onSheet} />
-    <schematicsection name="mem_gfl" displayName="GPU QSPI flash (DNP)" {...onSheet} />
-    <schematicsection name="mem_gps" displayName="GPU PSRAM (DNP)" {...onSheet} />
+    <schematicsection name="mem_gfl" displayName="GPU QSPI flash" {...onSheet} />
+    <schematicsection name="mem_gps" displayName="GPU PSRAM" {...onSheet} />
     <GD25Q128ESIGR name="U_FL_CPU"
       pcbX={-3.95} pcbY={9.4}
       schSheetName={sheet} schSectionName="mem_cfl" schX={-5.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
@@ -62,7 +62,7 @@ export const MemorySheet = () => (
       pcbX={-3.25} pcbY={-9.6} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="mem_cps" schX={-9.8} schY={-2.4} schRotation={90}
       connections={{ pin1: "net.CPU_PSRAM_CS", pin2: "net.V3V3" }} />
-    <GD25Q128ESIGR name="U_FL_GPU" doNotPlace
+    <GD25Q128ESIGR name="U_FL_GPU"
       pcbX={-24.3} pcbY={0.0}
       schSheetName={sheet} schSectionName="mem_gfl" schX={10.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
       connections={{
@@ -79,7 +79,7 @@ export const MemorySheet = () => (
       pcbX={-24.3} pcbY={0.0} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="mem_gfl" schX={11.9} schY={2.6} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
-    <APS6404L_3SQR_SN name="U_PS_GPU" doNotPlace
+    <APS6404L_3SQR_SN name="U_PS_GPU"
       pcbX={-24.3} pcbY={-9.2}
       schSheetName={sheet} schSectionName="mem_gps" schX={10.0} schY={-4.4} schWidth={1.6} schPinArrangement={APS6404L_3SQR_SN_PINS}
       connections={{

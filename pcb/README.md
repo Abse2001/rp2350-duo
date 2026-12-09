@@ -29,5 +29,5 @@ ESP32-C3 EN/BOOT (GPIO46/47) and UART (GPIO32/33). On a CM4 IO Board the CPU als
 BOOTSEL on the nRPIBOOT jumper.
 
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
-the carrier next to the jacks (the module has none). GPU flash/PSRAM are do-not-place to keep the
-parts cost under $20.
+the carrier next to the jacks (the module has none). GPU flash and PSRAM are fitted like the
+CPU's.
