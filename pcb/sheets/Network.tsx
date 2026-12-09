@@ -127,7 +127,7 @@ export const NetworkSheet = () => (
       pcbX={17.5} pcbY={-2.1} layer="bottom"
       schSheetName={sheet} schSectionName="net_wifi" schX={6.8} schY={3.4} schRotation={270}
       connections={{ pin1: "net.ESP_EN", pin2: "net.GND" }} />
-    <resistor name="R75" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }}
+    <resistor name="R75" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }}
       pcbX={17.5} pcbY={-3.3} layer="bottom"
       schSheetName={sheet} schSectionName="net_wifi" schX={2.0} schY={3.2}
       connections={{ pin1: "net.CM4_WL_NDISABLE", pin2: "net.ESP_EN" }} />

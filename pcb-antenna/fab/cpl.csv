@@ -3,7 +3,7 @@ U_3V3,-17.600mm,18.000mm,Top,0
 L_U_3V3,-17.600mm,15.000mm,Top,0
 C1,-17.600mm,12.700mm,Top,0
 C2,-17.600mm,10.700mm,Top,0
-C3,-17.600mm,18.000mm,Bottom,0
+C3,-14.700mm,18.150mm,Top,270
 C4,-18.195mm,19.225mm,Bottom,0
 R1,-18.300mm,16.400mm,Bottom,0
 R2,-16.825mm,16.270mm,Bottom,90
@@ -30,8 +30,6 @@ R10,-20.000mm,-12.600mm,Bottom,90
 U_ESP_LDO,12.400mm,-17.400mm,Top,0
 C13,10.200mm,-17.400mm,Top,90
 C14,12.585mm,-14.429mm,Top,0
-Q_PWR,16.400mm,-17.400mm,Top,0
-R11,18.750mm,-17.400mm,Top,90
 R70,-20.000mm,-9.000mm,Bottom,90
 R71,-19.000mm,-9.000mm,Bottom,90
 U1,4.600mm,0.500mm,Top,90
@@ -86,7 +84,6 @@ C45,-6.100mm,-1.500mm,Bottom,90
 C46,-4.700mm,-1.500mm,Bottom,90
 R22,-6.859mm,-3.807mm,Bottom,0
 R23,-4.350mm,-4.400mm,Bottom,90
-R67,-8.000mm,7.200mm,Bottom,90
 R68,-9.000mm,7.200mm,Bottom,90
 Q_ACT,-8.675mm,7.730mm,Top,0
 R69,-8.485mm,8.644mm,Bottom,0

@@ -28,6 +28,27 @@ the whole module without a carrier. The CPU programs the GPU over SWD (GPIO45/35
 ESP32-C3 EN/BOOT (GPIO46/47) and UART (GPIO32/33). On a CM4 IO Board the CPU also has USB with
 BOOTSEL on the nRPIBOOT jumper.
 
+Design-review fixes (pcb v0.3.2 / pcb-antenna v0.1.2):
+- ESP32 power switch Q_PWR (2N7002) and its pull-down R11 are not fitted. With them fitted, pulling
+  EN_3V3 low also dragged CM4_GLOBAL_EN and the ESP LDO enable to ~0.45 V through R7/R8, and a
+  powered-down ESP would be back-fed through its UART and the EN/BOOT lines. Fit them only if
+  you also rework that divider. Firmware: keep the ESP running and use deep sleep instead.
+- GPU buck enabled by default: R10 is now a 10k pull-up from GPU_PWR_EN to 3V3 (was a 4.7k pull-down).
+  The GPU's pull-ups, HPD and VIN sense would otherwise feed an unpowered RP2350. The CPU can still
+  drive GPU_PWR_EN low to turn the GPU off, but must first release every line it shares with the GPU.
+- R75 (CPU side of WL_nDISABLE) is now 1k instead of 10k, so the CM4 pin's 10k R74 can no longer fight it.
+- ESP32 LDO changed from ME6211 to AP2112K-3.3 (600 mA, same SOT-23-5 pinout, JLC C51118) for Wi-Fi TX peaks.
+- Crystals: Abracon ABM8-272-T3 12 MHz, 10 pF load (JLC C20625731), the part Raspberry Pi qualifies
+  with RP2350, with 15 pF load caps C29/C30/C45/C46 (was 20 pF crystal + 33 pF caps). Same 3225 land pattern.
+- C3 (buck input 10 uF 0603) moved from the bottom to the top, next to U_3V3 VIN/GND. On the bottom it
+  sat over the CM4 IO Board's R4/R5 (0805) in the 1.5 mm connector gap, with almost no clearance.
+- R67 (to CM4 pin 104, reserved) not fitted.
+Left as is: the buck input/output caps and inductor are within TI's ranges for these loads; HDMI DDC
+stays at 3.3 V (the carrier shifts it); there are no ID_SD/ID_SC pull-ups (the carrier's EEPROM
+lines are unused); SD_PWR_ON is always on; J_PROG pin 1 is the module's 5 V input.
+Firmware notes: CH390D INT is active-high; PSRAM is on QMI CS1 (GPIO8 on the CPU, GPIO47 on the GPU);
+flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
+
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
 the carrier next to the jacks (the module has none). GPU flash and PSRAM are fitted like the
 CPU's.

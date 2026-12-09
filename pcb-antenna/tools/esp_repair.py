@@ -153,6 +153,18 @@ new_pads = [(pad_net(e), g) for e, g in new_pads_raw if pp_src.get(e.get('pcb_po
 port_xy = {e['pcb_port_id']: (e['x'], e['y']) for e in cj if e['type'] == 'pcb_port'}
 pad_port = {id(g): port_xy.get(e.get('pcb_port_id')) for e, g in new_pads_raw}
 old_union = unary_union([g for e, g in old_pads])
+old_by_layer = {}
+for e, g in old_pads:
+    old_by_layer.setdefault(e['layer'], []).append(g)
+old_by_layer = {L: unary_union(gs).buffer(1e-3) for L, gs in old_by_layer.items()}
+pad_layer = {id(g): e['layer'] for e, g in new_pads_raw}
+# routing window: env WIN=x0,y0,x1,y1, else 5 mm around the part's old and new pads
+if os.environ.get('WIN'):
+    WIN = box(*map(float, os.environ['WIN'].split(',')))
+elif REF != 'U_WIFI':
+    WIN = unary_union([g for e, g in old_pads + new_pads_raw]).envelope.buffer(5.0, join_style=2).intersection(BOARD)
+    WIN = box(*WIN.bounds)
+print('window', [round(v, 2) for v in WIN.bounds])
 new_by_net = {}
 for n, g in new_pads:
     new_by_net.setdefault(n, []).append(g)
@@ -168,18 +180,23 @@ for t in traces:
     w = max(q.get('width', 0.1) for q in r)
     L = r[-1]['layer']
     a, b = r[0], r[-1]
-    on_old_a = L == 'top' and old_union.buffer(1e-3).contains(pt(a))
-    on_old_b = L == 'top' and old_union.buffer(1e-3).contains(pt(b))
+    on_old_a = a.get('layer', L) in old_by_layer and old_by_layer[a.get('layer', L)].contains(pt(a))
+    on_old_b = b.get('layer', L) in old_by_layer and old_by_layer[b.get('layer', L)].contains(pt(b))
     if on_old_a or on_old_b:
         if not (on_old_a and on_old_b):
             far = b if on_old_a else a
             pad_goals.setdefault(net, []).append((far['x'], far['y'], far['layer']))
         continue
     # clash with a new pad of another net?
-    if L == 'top':
-        clash = unary_union([g for n, gs in new_by_net.items() if n != net for g in gs]).buffer(CLR + w / 2)
+    if True:
+        clash = {}
+        for n, gs in new_by_net.items():
+            if n != net:
+                for g in gs:
+                    clash.setdefault(pad_layer[id(g)], []).append(g)
+        clash = {LL: unary_union(gs).buffer(CLR + w / 2) for LL, gs in clash.items()}
         segs = list(zip(r, r[1:]))
-        if any(LineString([(p['x'], p['y']), (q['x'], q['y'])]).intersects(clash) for p, q in segs):
+        if any(q.get('layer') in clash and LineString([(p['x'], p['y']), (q['x'], q['y'])]).intersects(clash[q['layer']]) for p, q in segs):
             pairs.append((net, (a['x'], a['y'], a['layer']), (b['x'], b['y'], b['layer'])))
             continue
     kept_traces.append(t)
@@ -237,6 +254,12 @@ print('old pad runs removed ->', {n: len(v) for n, v in pad_goals.items()})
 print('clashing runs ->', [(n, a[:2], b[:2]) for n, a, b in pairs])
 print('removed vias ->', [(v['net'], v['x'], v['y']) for v in removed_vias])
 print('extra dangling ends ->', terms)
+# grow the window to take in every far end we must reach
+_pts = [q for gs in pad_goals.values() for q in gs] + [q for n, a, b in pairs for q in (a, b)] + [q for es in terms.values() for q in es]
+if _pts and not os.environ.get('WIN'):
+    x0, y0, x1, y1 = WIN.bounds
+    WIN = box(min([x0] + [q[0] - 2 for q in _pts]), min([y0] + [q[1] - 2 for q in _pts]), max([x1] + [q[0] + 2 for q in _pts]), max([y1] + [q[1] + 2 for q in _pts])).intersection(BOARD)
+    print('window grown to', [round(v, 2) for v in WIN.bounds])
 widths = {}
 for t in traces:
     widths[t['net']] = max(widths.get(t['net'], 0), *(p.get('width', 0.1) for p in t['route']))
@@ -290,10 +313,12 @@ def blocked_for(net, w):
     return blocked, via_ok
 
 
-def gnd_plane_ok():
-    """cells where a new via lands on the inner1 GND pour (after KO clipping)"""
-    g = unary_union([Polygon([(p['x'], p['y']) for p in q['outline']]).buffer(0) for q in pours if q['net'] == 'GND' and q['layer'] == 'inner1'])
-    return raster(g.difference(KO).buffer(-(VIA_D / 2 + 0.05)))
+def gnd_plane_ok(net='GND', layers=('inner1',)):
+    """cells where a new via lands on an inner pour of `net` (after KO clipping); None if the net has no inner pour"""
+    gs = [Polygon([(p['x'], p['y']) for p in q['outline']]).buffer(0) for q in pours if q['net'] == net and q['layer'] in layers]
+    if not gs:
+        return None
+    return raster(unary_union(gs).difference(KO).buffer(-(VIA_D / 2 + 0.05)))
 
 
 def idx(x, y):
@@ -432,9 +457,9 @@ def pad_center(g):
     """start at the pad's port position when it lies on this pad, else inside the pad"""
     xy = pad_port.get(id(g))
     if xy and g.buffer(1e-6).contains(Point(xy)):
-        return (round(xy[0], 4), round(xy[1], 4), 'top')
+        return (round(xy[0], 4), round(xy[1], 4), pad_layer[id(g)])
     c = g.representative_point()
-    return (round(c.x, 4), round(c.y, 4), 'top')
+    return (round(c.x, 4), round(c.y, 4), pad_layer[id(g)])
 
 
 # 1) every new pad gets connected
@@ -478,7 +503,21 @@ for net in sorted({n for n, g in new_pads if n}, key=lambda n: (n != 'GND', PRIO
     goals = list(pad_goals.get(net, []))
     for g in pads_n:
         if not goals:
-            sys.exit(f'{net}: pad at {pad_center(g)} has nothing to connect to')
+            # no removed run to re-attach to (net changed on this pad): drop a via onto the net's inner plane
+            pok = gnd_plane_ok(net, ('inner1', 'inner2'))
+            if pok is None:
+                sys.exit(f'{net}: pad at {pad_center(g)} has nothing to connect to')
+            # also accept any existing copper of the net inside the window (nearest wins in A*)
+            wb = WIN.buffer(-0.5)
+            near = [q for q in sample([t for t in kept_traces if t['net'] == net]) if wb.contains(Point(q[0], q[1]))]
+            near += [(v['x'], v['y'], L) for v in vias if v['net'] == net and wb.contains(Point(v['x'], v['y'])) for L in ('top', 'bottom')]
+            res = route_pair(net, pad_center(g), near, [0.3, 0.2, 0.15, 0.1], any_via=pok)
+            if not res:
+                sys.exit(f'FAILED plane via {net} at {pad_center(g)}')
+            new_copper += res[0]
+            print(f'pad {net} {pad_center(g)[:2]} -> plane via w={res[2]} vias={len(res[1])}')
+            goals = sample(res[0])
+            continue
         w0 = widths.get(net, 0.1)
         res = route_pair(net, pad_center(g), goals, [w for w in (w0, 0.25, 0.2, 0.15, 0.1) if w <= w0] or [w0])
         if not res:
@@ -564,7 +603,7 @@ new_pours = []
 # what may cut a pour on each layer: the keep-out, plus new copper of other nets (+ clearance)
 cut_items = {L: [] for L in LAYERS}
 for e, g in new_pads_raw:
-    cut_items['top'].append((pad_net(e) or '__nc__', g.buffer(CLR)))
+    cut_items[e['layer']].append((pad_net(e) or '__nc__', g.buffer(CLR)))
 for L in LAYERS:
     for n, g in new_cu_by_layer[L]:
         cut_items[L].append((n, g.buffer(CLR)))

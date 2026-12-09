@@ -2,7 +2,7 @@
 import { AOTA_B201610S3R3_101_T } from "../imports/AOTA_B201610S3R3_101_T"
 import { A_2N7002 } from "../imports/A_2N7002"
 import { RP2350B } from "../imports/RP2350B"
-import { X322512MSB4SI } from "../imports/X322512MSB4SI"
+import { ABM8_272_T3 } from "../imports/ABM8_272_T3"
 
 const sheet = "GPU"
 // <schematicsection> takes its sheet from schSheetName like any component
@@ -171,7 +171,7 @@ export const GpuSheet = () => (
       pcbX={-11.203} pcbY={-4.336} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_dec" schX={-11.3} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_DVDD", pin2: "net.GND" }} />
-    <X322512MSB4SI name="Y_GPU" loadCapacitance="20pF"
+    <ABM8_272_T3 name="Y_GPU" loadCapacitance="10pF"
       pcbX={-5.4} pcbY={-1.5} pcbRotation={90}
       schSheetName={sheet} schSectionName="gpu_xtal" schX={-11.0} schY={-4.6}
       connections={{ pin1: "net.GPU_XIN", pin3: "net.GPU_XTAL_OUT", pin2: "net.GND", pin4: "net.GND" }} />
@@ -179,11 +179,11 @@ export const GpuSheet = () => (
       pcbX={-5.4} pcbY={-4.1} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_xtal" schX={-9.0} schY={-2.8}
       connections={{ pin1: "net.GPU_XOUT", pin2: "net.GPU_XTAL_OUT" }} />
-    <capacitor name="C45" capacitance="33pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1562"] }}
+    <capacitor name="C45" capacitance="15pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1548"] }}
       pcbX={-6.1} pcbY={-1.5} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_xtal" schX={-13.0} schY={-6.0} schRotation={270}
       connections={{ pin1: "net.GPU_XIN", pin2: "net.GND" }} />
-    <capacitor name="C46" capacitance="33pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1562"] }}
+    <capacitor name="C46" capacitance="15pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1548"] }}
       pcbX={-4.7} pcbY={-1.5} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_xtal" schX={-9.0} schY={-6.0} schRotation={270}
       connections={{ pin1: "net.GPU_XTAL_OUT", pin2: "net.GND" }} />
@@ -195,7 +195,7 @@ export const GpuSheet = () => (
       pcbX={-4.35} pcbY={-4.4} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_ctl" schX={10.8} schY={7.0} schRotation={270}
       connections={{ pin1: "net.LINK_RDY", pin2: "net.GND" }} />
-    <resistor name="R67" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }}
+    <resistor name="R67" doNotPlace resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }}
       pcbX={-8.0} pcbY={7.2} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="gpu_ctl" schX={12.0} schY={3.6}
       connections={{ pin1: "net.CM4_RESERVED_104", pin2: "net.GPU_RESERVED_L" }} />

@@ -1,6 +1,6 @@
 // Power: 5 V in, 3V3 / 1V8 / GPU 3V3 bucks, ESP LDO, sequencing
 import { A_2N7002 } from "../imports/A_2N7002"
-import { ME6211C33M5G_N } from "../imports/ME6211C33M5G_N"
+import { AP2112K_3_3TRG1 } from "../imports/AP2112K_3_3TRG1"
 import { TPS563201DDCR } from "../imports/TPS563201DDCR"
 import { WIP201610P_2R2ML } from "../imports/WIP201610P_2R2ML"
 
@@ -8,10 +8,10 @@ const sheet = "Power"
 // <schematicsection> takes its sheet from schSheetName like any component
 const onSheet = { schSheetName: sheet } as any
 
-const ME6211C33M5G_N_PINS = {
-  leftSide: { direction: "top-to-bottom", pins: ["VIN", "CE"] },
+const AP2112K_3_3TRG1_PINS = {
+  leftSide: { direction: "top-to-bottom", pins: ["VIN", "EN"] },
   rightSide: { direction: "top-to-bottom", pins: ["VOUT", "NC"] },
-  bottomSide: { direction: "left-to-right", pins: ["VSS"] },
+  bottomSide: { direction: "left-to-right", pins: ["GND"] },
 } as const
 
 const TPS563201DDCR_PINS = {
@@ -26,7 +26,7 @@ export const PowerSheet = () => (
     <schematicsection name="pwr_1v8" displayName="1V8 buck (TPS563201)" {...onSheet} />
     <schematicsection name="pwr_gpu" displayName="GPU 3V3 buck (TPS563201)" {...onSheet} />
     <schematicsection name="pwr_seq" displayName="Enables" {...onSheet} />
-    <schematicsection name="pwr_esp" displayName="ESP32 LDO (ME6211)" {...onSheet} />
+    <schematicsection name="pwr_esp" displayName="ESP32 LDO (AP2112K, 600 mA)" {...onSheet} />
     <schematicsection name="pwr_sense" displayName="VIN sense" {...onSheet} />
     <schematicsection name="pwr_tp" displayName="Rail test points" {...onSheet} />
     <TPS563201DDCR name="U_3V3"
@@ -53,7 +53,7 @@ export const PowerSheet = () => (
       schSheetName={sheet} schSectionName="pwr_3v3" schX={-3.3} schY={5.8} schRotation={270}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
     <capacitor name="C3" capacitance="10uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19702"] }}
-      pcbX={-17.6} pcbY={18.0} layer="bottom"
+      pcbX={-14.7} pcbY={18.15} pcbRotation={-90}
       schSheetName={sheet} schSectionName="pwr_3v3" schX={-13.2} schY={5.8} schRotation={270}
       connections={{ pin1: "net.VIN5", pin2: "net.GND" }} />
     <capacitor name="C4" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
@@ -158,14 +158,14 @@ export const PowerSheet = () => (
       pcbX={-21.0} pcbY={10.6} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="pwr_seq" schX={-6.4} schY={-7.4} schRotation={90}
       connections={{ pin1: "net.EN_1V8", pin2: "net.V3V3" }} />
-    <resistor name="R10" resistance="4.7k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25900"] }}
+    <resistor name="R10" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }}
       pcbX={-20.0} pcbY={-12.6} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="pwr_seq" schX={-4.8} schY={-7.4} schRotation={270}
-      connections={{ pin1: "net.GPU_PWR_EN", pin2: "net.GND" }} />
-    <ME6211C33M5G_N name="U_ESP_LDO"
+      schSheetName={sheet} schSectionName="pwr_seq" schX={-4.8} schY={-7.4} schRotation={90}
+      connections={{ pin1: "net.GPU_PWR_EN", pin2: "net.V3V3" }} />
+    <AP2112K_3_3TRG1 name="U_ESP_LDO"
       pcbX={12.4} pcbY={-17.4}
-      schSheetName={sheet} schSectionName="pwr_esp" schX={5.4} schY={-1.4} schPinArrangement={ME6211C33M5G_N_PINS}
-      connections={{ VIN: "net.VIN5", VSS: "net.GND", CE: "net.CM4_GLOBAL_EN", VOUT: "net.ESP_3V3" }} />
+      schSheetName={sheet} schSectionName="pwr_esp" schX={5.4} schY={-1.4} schPinArrangement={AP2112K_3_3TRG1_PINS}
+      connections={{ VIN: "net.VIN5", GND: "net.GND", EN: "net.CM4_GLOBAL_EN", VOUT: "net.ESP_3V3" }} />
     <capacitor name="C13" capacitance="1uF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C52923"] }}
       pcbX={10.2} pcbY={-17.4} pcbRotation={90}
       schSheetName={sheet} schSectionName="pwr_esp" schX={1.6} schY={-1.6} schRotation={270}
@@ -174,11 +174,11 @@ export const PowerSheet = () => (
       pcbX={12.585} pcbY={-14.429}
       schSheetName={sheet} schSectionName="pwr_esp" schX={8.8} schY={-1.6} schRotation={270}
       connections={{ pin1: "net.ESP_3V3", pin2: "net.GND" }} />
-    <A_2N7002 name="Q_PWR"
+    <A_2N7002 name="Q_PWR" doNotPlace
       pcbX={16.4} pcbY={-17.4}
       schSheetName={sheet} schSectionName="pwr_seq" schX={-7.8} schY={-8.8}
       connections={{ G: "net.ESP_PWR_OFF", S: "net.GND", D: "net.EN_3V3" }} />
-    <resistor name="R11" resistance="100k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25741"] }}
+    <resistor name="R11" doNotPlace resistance="100k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25741"] }}
       pcbX={18.75} pcbY={-17.4} pcbRotation={90}
       schSheetName={sheet} schSectionName="pwr_seq" schX={-10.4} schY={-10.6} schRotation={270}
       connections={{ pin1: "net.ESP_PWR_OFF", pin2: "net.GND" }} />

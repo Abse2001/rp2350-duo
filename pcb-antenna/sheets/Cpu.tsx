@@ -2,7 +2,7 @@
 import { AOTA_B201610S3R3_101_T } from "../imports/AOTA_B201610S3R3_101_T"
 import { RP2350B } from "../imports/RP2350B"
 import { StandardJstSwdResetUpward } from "@tsci/tscircuit.standard-jst-programmer"
-import { X322512MSB4SI } from "../imports/X322512MSB4SI"
+import { ABM8_272_T3 } from "../imports/ABM8_272_T3"
 
 const sheet = "CPU"
 // <schematicsection> takes its sheet from schSheetName like any component
@@ -179,7 +179,7 @@ export const CpuSheet = () => (
       pcbX={6.197} pcbY={-4.336} layer="bottom"
       schSheetName={sheet} schSectionName="cpu_dec" schX={-11.3} schY={4.6} schRotation={270}
       connections={{ pin1: "net.CPU_DVDD", pin2: "net.GND" }} />
-    <X322512MSB4SI name="Y_CPU" loadCapacitance="20pF"
+    <ABM8_272_T3 name="Y_CPU" loadCapacitance="10pF"
       pcbX={11.9} pcbY={0.5} pcbRotation={90}
       schSheetName={sheet} schSectionName="cpu_xtal" schX={-11.0} schY={-4.6}
       connections={{ pin1: "net.CPU_XIN", pin3: "net.CPU_XTAL_OUT", pin2: "net.GND", pin4: "net.GND" }} />
@@ -187,11 +187,11 @@ export const CpuSheet = () => (
       pcbX={11.9} pcbY={-2.1} layer="bottom"
       schSheetName={sheet} schSectionName="cpu_xtal" schX={-9.0} schY={-2.8}
       connections={{ pin1: "net.CPU_XOUT", pin2: "net.CPU_XTAL_OUT" }} />
-    <capacitor name="C29" capacitance="33pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1562"] }}
+    <capacitor name="C29" capacitance="15pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1548"] }}
       pcbX={11.2} pcbY={0.5} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="cpu_xtal" schX={-13.0} schY={-6.0} schRotation={270}
       connections={{ pin1: "net.CPU_XIN", pin2: "net.GND" }} />
-    <capacitor name="C30" capacitance="33pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1562"] }}
+    <capacitor name="C30" capacitance="15pF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1548"] }}
       pcbX={12.6} pcbY={0.5} pcbRotation={90} layer="bottom"
       schSheetName={sheet} schSectionName="cpu_xtal" schX={-9.0} schY={-6.0} schRotation={270}
       connections={{ pin1: "net.CPU_XTAL_OUT", pin2: "net.GND" }} />
