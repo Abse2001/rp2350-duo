@@ -1,8 +1,8 @@
 // RP2350 Duo: CM4-format compute module with two RP2350B (CPU + GPU), CH390D Ethernet,
 // ESP32-C3 Wi-Fi/BLE and dual HDMI over HSTX.
 // VARIANT: ESP32-C3-MINI-1 with its built-in PCB antenna (one 2.4 GHz antenna for Wi-Fi + BLE)
-// instead of the -1U with a U.FL connector. The antenna sits at the right board edge over a
-// copper keep-out on all four layers. 55 x 40 mm, 4 layers, JLC economy rules.
+// instead of the -1U with a U.FL connector. The module is turned so its 4.1 mm antenna section
+// overhangs the right board edge (Espressif's preferred placement: no board under the antenna). 55 x 40 mm, 4 layers, JLC economy rules.
 //
 // The circuit is written per schematic sheet in sheets/*.tsx (each part carries its PCB
 // placement and its schematic position). The routed copper, vias and pours come from
@@ -12,8 +12,6 @@ import data from "./board-data"
 import { TRACE_ID } from "./board-data/trace-ids"
 import { Nets, SchematicSheets } from "./sheets"
 
-/** copper keep-out under the ESP32-C3-MINI-1 PCB antenna (board x 13.6..27.5, y 5.4..9.85) */
-export const ANTENNA_KEEPOUT = { x: 20.55, y: 7.625, width: 13.9, height: 4.45 }
 
 export default () => (
   <board
@@ -34,17 +32,6 @@ export default () => (
     <Nets />
     <SchematicSheets />
 
-    {/* ESP32-C3-MINI-1 antenna: no copper on any layer (module antenna section, board x 13.9..27.4,
-        y 5.4..9.5, plus 0.3 mm margin on the inner sides, out to the board edge) */}
-    <keepout
-      shape="rect"
-      pcbX={ANTENNA_KEEPOUT.x}
-      pcbY={ANTENNA_KEEPOUT.y}
-      width={ANTENNA_KEEPOUT.width}
-      height={ANTENNA_KEEPOUT.height}
-      layers={["top", "inner1", "inner2", "bottom"]}
-      excludeRefs={[".U_WIFI"]}
-    />
 
     {/* saved copper (board coordinates) */}
     {data.traces.map((t: any, i: number) => (

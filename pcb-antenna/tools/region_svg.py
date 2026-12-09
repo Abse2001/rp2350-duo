@@ -24,6 +24,9 @@ for e in cj:
         for a, b in zip(e['route'], e['route'][1:]):
             if 'x' in a and 'x' in b and b.get('layer') in layers:
                 el.append(f'<line x1="{X(a["x"]):.1f}" y1="{Y(a["y"]):.1f}" x2="{X(b["x"]):.1f}" y2="{Y(b["y"]):.1f}" stroke="{C[b["layer"]]}" stroke-width="{max(1,b.get("width",.1)*S):.1f}" opacity="0.8" stroke-linecap="round"/>')
+    elif t == 'pcb_smtpad' and e['layer'] in layers and e.get('shape') == 'polygon':
+        d = 'M' + ' L'.join(f'{X(q["x"]):.1f},{Y(q["y"]):.1f}' for q in e['points']) + ' Z'
+        el.append(f'<path d="{d}" fill="{C[e["layer"]]}" opacity="0.9"/>')
     elif t == 'pcb_smtpad' and e['layer'] in layers:
         w, h = e.get('width', 0.3), e.get('height', 0.3)
         el.append(f'<rect x="{X(e["x"]-w/2):.1f}" y="{Y(e["y"]+h/2):.1f}" width="{w*S:.1f}" height="{h*S:.1f}" fill="{C[e["layer"]]}" opacity="0.9"/>')
@@ -32,6 +35,7 @@ for e in cj:
 for e in cj:
     if e['type'] == 'pcb_component':
         c = e['center']; w, h = e['width'], e['height']
+        if e.get('rotation') in (90, 270, -90): w, h = h, w
         if c['x'] + w/2 < x0 or c['x'] - w/2 > x1 or c['y'] + h/2 < y0 or c['y'] - h/2 > y1: continue
         col = '#fff' if e.get('layer') == 'top' else '#8cf'
         el.append(f'<rect x="{X(c["x"]-w/2):.1f}" y="{Y(c["y"]+h/2):.1f}" width="{w*S:.1f}" height="{h*S:.1f}" fill="none" stroke="{col}" stroke-dasharray="4,3"/>')

@@ -70,6 +70,8 @@ for p in by['pcb_smtpad']:
             g = LineString([(p['x'] - p['width'] / 2 + r, p['y']), (p['x'] + p['width'] / 2 - r, p['y'])]).buffer(r, 16)
         else:
             g = LineString([(p['x'], p['y'] - p['height'] / 2 + r), (p['x'], p['y'] + p['height'] / 2 - r)]).buffer(r, 16)
+    elif p['shape'] == 'polygon':
+        g = Polygon([(q['x'], q['y']) for q in p['points']])
     else:
         g = box(p['x'] - p['width'] / 2, p['y'] - p['height'] / 2, p['x'] + p['width'] / 2, p['y'] + p['height'] / 2)
     add(p['layer'], g, 'pad', p)

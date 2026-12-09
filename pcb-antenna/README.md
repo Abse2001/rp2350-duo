@@ -1,4 +1,15 @@
-# RP2350 Duo
+# RP2350 Duo (PCB-antenna variant)
+
+Variant of `../pcb` (package `rp2350-duo`): the ESP32-C3-MINI-1U + U.FL is replaced by the
+ESP32-C3-MINI-1-N4 (JLC C2838502) with its built-in PCB antenna, one 2.4 GHz antenna shared by
+Wi-Fi and BLE. The module is turned so its 4.1 mm antenna section overhangs the right board edge
+(Espressif's preferred placement: no board copper under the antenna). Check that your carrier and
+enclosure leave room for it beyond the CM4 outline. Everything else matches `../pcb`; the ESP
+copper was re-routed locally with `tools/esp_repair.py`. Through vias only (0.3/0.45 mm).
+
+Verified on `dist/index/circuit.json`: 0 shorts, 0 opens, 0 spacing < 0.1 mm, no via in pad
+(tools/verify.py); tscircuit DRC (18 checks) clean; `tsci check shorts` clean; `tsci check netlist`
+0 errors / 0 warnings; 887 vias, all top-to-bottom 0.3/0.45 mm.
 
 CM4-format (55 x 40 mm) compute module with two RP2350B chips (CPU + GPU), 10/100 Ethernet (CH390D),
 Wi-Fi/BLE (ESP32-C3-MINI-1U), dual HDMI (HSTX) and USB, for official CM4 carriers. No module-side ESD:
@@ -29,5 +40,5 @@ ESP32-C3 EN/BOOT (GPIO46/47) and UART (GPIO32/33). On a CM4 IO Board the CPU als
 BOOTSEL on the nRPIBOOT jumper.
 
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
-the carrier next to the jacks (the module has none). GPU flash/PSRAM are do-not-place to keep the
-parts cost under $20.
+the carrier next to the jacks (the module has none). GPU flash/PSRAM are fitted (about $5.54 more per board than the
+previous do-not-place build).

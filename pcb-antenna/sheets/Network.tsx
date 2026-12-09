@@ -1,4 +1,4 @@
-// CH390D 10/100 Ethernet (SPI) and ESP32-C3-MINI-1 Wi-Fi/BLE (built-in PCB antenna at the right board edge)
+// CH390D 10/100 Ethernet (SPI) and ESP32-C3-MINI-1 Wi-Fi/BLE (built-in PCB antenna overhanging the right board edge)
 import { CH390D } from "../imports/CH390D"
 import { ESP32_C3_MINI_1_N4 } from "../imports/ESP32_C3_MINI_1_N4"
 import { X322525MOB4SI } from "../imports/X322525MOB4SI"
@@ -23,7 +23,7 @@ const ESP32_C3_MINI_1_N4_PINS = {
 export const NetworkSheet = () => (
   <>
     <schematicsection name="net_eth" displayName="Ethernet CH390D" {...onSheet} />
-    <schematicsection name="net_wifi" displayName="Wi-Fi / BLE ESP32-C3 (PCB antenna)" {...onSheet} />
+    <schematicsection name="net_wifi" displayName="Wi-Fi / BLE ESP32-C3" {...onSheet} />
     <CH390D name="U_ETH"
       pcbX={12.4} pcbY={17.2}
       schSheetName={sheet} schSectionName="net_eth" schX={-8.0} schY={-0.4} schWidth={2.1} schPinArrangement={CH390D_PINS}
@@ -69,8 +69,8 @@ export const NetworkSheet = () => (
       schSheetName={sheet} schSectionName="net_eth" schX={-13.2} schY={-3.6}
       connections={{ pin1: "net.ETH_XI", pin3: "net.ETH_XO", pin2: "net.GND", pin4: "net.GND" }} />
     <ESP32_C3_MINI_1_N4 name="U_WIFI"
-      pcbX={20.5} pcbY={-1.5}
-      schSheetName={sheet} schSectionName="net_wifi" schX={8.4} schY={-0.4} schWidth={7.1} schPinArrangement={ESP32_C3_MINI_1_N4_PINS}
+      pcbX={20.585} pcbY={-1.5} pcbRotation={-90} allowOffBoard
+      schSheetName={sheet} schSectionName="net_wifi" schX={8.4} schY={-0.4} schWidth={5.51} schPinArrangement={ESP32_C3_MINI_1_N4_PINS}
       connections={{
         "3V3": "net.ESP_3V3",
         EN: "net.ESP_EN",

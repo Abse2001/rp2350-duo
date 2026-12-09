@@ -365,30 +365,32 @@ cu_all = copper()
 
 
 def keyhole(outer, holes):
+    """Merge holes into the outer ring with zero-width bridges. Each hole is bridged from one of
+    its vertices to a nearby ring vertex whose bridge stays inside the copper (O(ring) per hole)."""
     from shapely.prepared import prep
     poly = Polygon(outer, holes)
     inside = prep(poly.buffer(1e-6))
     ring = list(outer)
-    pending = [list(h) for h in holes]
-    while pending:
-        R_ = np.array(ring)
-        best = []
-        for hi, hh in enumerate(pending):
-            H = np.array(hh)
-            d = ((H[:, None, :] - R_[None, :, :]) ** 2).sum(-1)
-            for f in np.argsort(d, axis=None)[:40]:
-                a_i, b_i = divmod(int(f), len(ring))
-                best.append((float(d.flat[f]), hi, a_i, b_i))
-        best.sort()
+    # bridge holes from the top down so each bridge reaches already-merged copper quickly
+    pending = sorted((list(h) for h in holes), key=lambda h: -max(p[1] for p in h))
+    for hh in pending:
+        R_ = np.asarray(ring)
+        H = np.asarray(hh)
+        order = np.argsort(-H[:, 1])[:8]          # try the hole's top vertices first
         chosen = None
-        for dd, hi, a_i, b_i in best:
-            seg = LineString([pending[hi][a_i], ring[b_i]])
-            if seg.length < 1e-9 or inside.contains(seg):
-                chosen = (hi, a_i, b_i); break
+        for a_i in order:
+            d = ((R_ - H[a_i]) ** 2).sum(1)
+            cand = np.argpartition(d, min(60, len(d) - 1))[:60]
+            for b_i in cand[np.argsort(d[cand])]:
+                seg = LineString([tuple(H[a_i]), tuple(R_[b_i])])
+                if seg.length < 1e-9 or inside.contains(seg):
+                    chosen = (int(a_i), int(b_i)); break
+            if chosen:
+                break
         if chosen is None:
-            chosen = best[0][1:]
-        hi, a_i, b_i = chosen
-        hh = pending.pop(hi)
+            d = ((R_ - H[order[0]]) ** 2).sum(1)
+            chosen = (int(order[0]), int(np.argmin(d)))
+        a_i, b_i = chosen
         h_rot = hh[a_i:] + hh[:a_i]
         ring = ring[:b_i + 1] + h_rot + [h_rot[0], ring[b_i]] + ring[b_i + 1:]
     return ring
@@ -435,7 +437,7 @@ for q in pours:
     if not poly.intersects(cutg):
         new_pours.append(q); continue
     changed += 1
-    res = poly.difference(cutg).buffer(-0.01).buffer(0.01)
+    res = poly.difference(cutg)
     parts = [p for p in getattr(res, 'geoms', [res]) if not p.is_empty and p.area > 0.02]
     for p in parts:
         if not touches_net(p, net, L):
