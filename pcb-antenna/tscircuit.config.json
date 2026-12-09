@@ -1,0 +1,25 @@
+{
+  "mainEntrypoint": "index.tsx",
+  "alwaysUseLatestTscircuitOnCloud": false,
+  "ignoredFiles": [
+    "node_modules/**",
+    "**/*.py",
+    "**/*.pyc",
+    "**/__pycache__/**",
+    "fab/**",
+    "out/**",
+    "checks/**",
+    "route/**",
+    "tools/**",
+    "parts_*.json",
+    "package-lock.json",
+    "index.circuit.json",
+    "imports/APS6404L_3SQR_ZR.tsx",
+    "imports/A_0402WGF2700TCE.tsx",
+    "imports/A_0402WGF270JTCE.tsx",
+    "imports/GD25Q128ESIG.tsx",
+    "imports/RCLAMP0524P_N.tsx",
+    "schonly.tsx",
+    "_old.tsx"
+  ]
+}

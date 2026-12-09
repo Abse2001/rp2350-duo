@@ -1,0 +1,18 @@
+{
+  "name": "rp2350-duo-pcb-antenna",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RP2350 Duo variant with ESP32-C3-MINI-1 (built-in PCB antenna for Wi-Fi + BLE): CM4-format module, two RP2350B, Ethernet, dual HDMI, 4 layers, through vias only",
+  "scripts": {
+    "build": "tsci build"
+  },
+  "devDependencies": {
+    "@tscircuit/cli": "^0.1.2475",
+    "tscircuit": "^0.0.3247"
+  },
+  "main": "index.tsx",
+  "dependencies": {
+    "@tsci/tscircuit.standard-jst-programmer": "^0.8.1"
+  }
+}

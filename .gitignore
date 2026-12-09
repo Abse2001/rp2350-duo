@@ -20,3 +20,6 @@ pcb/tools/maze4
 pcb/route/*.best
 pcb/checks/
 pcb/schonly.circuit.json
+pcb-antenna/node_modules
+pcb-antenna/checks/
+pcb-antenna/schonly.circuit.json

@@ -1,0 +1,26 @@
+import traces_0 from "./traces-0"
+import traces_1 from "./traces-1"
+import traces_2 from "./traces-2"
+import traces_3 from "./traces-3"
+import traces_4 from "./traces-4"
+import traces_5 from "./traces-5"
+import traces_6 from "./traces-6"
+import traces_7 from "./traces-7"
+import traces_8 from "./traces-8"
+import traces_9 from "./traces-9"
+import traces_10 from "./traces-10"
+import vias_0 from "./vias-0"
+import pours_0 from "./pours-0"
+import pours_1 from "./pours-1"
+import pours_2 from "./pours-2"
+import pours_3 from "./pours-3"
+import pours_4 from "./pours-4"
+import pours_5 from "./pours-5"
+import pours_6 from "./pours-6"
+import pours_7 from "./pours-7"
+import pours_8 from "./pours-8"
+import pours_9 from "./pours-9"
+const traces = [...traces_0, ...traces_1, ...traces_2, ...traces_3, ...traces_4, ...traces_5, ...traces_6, ...traces_7, ...traces_8, ...traces_9, ...traces_10]
+const vias = [...vias_0]
+const pours = [...pours_0, ...pours_1, ...pours_2, ...pours_3, ...pours_4, ...pours_5, ...pours_6, ...pours_7, ...pours_8, ...pours_9]
+export default { traces, vias, pours }

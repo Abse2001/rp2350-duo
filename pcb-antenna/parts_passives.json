@@ -1,0 +1,121 @@
+{
+ "R_27_0402": {
+  "lcsc": "C5141043",
+  "mfr": "SC0402J27R0F2ANRH",
+  "stock": null,
+  "basic": false,
+  "price": 0.0002
+ },
+ "R_33_0402": {
+  "lcsc": "C25105",
+  "mfr": "0402WGF330JTCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.001
+ },
+ "R_1k_0402": {
+  "lcsc": "C11702",
+  "mfr": "0402WGF1001TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0011
+ },
+ "R_4.7k_0402": {
+  "lcsc": "C25900",
+  "mfr": "0402WGF4701TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0011
+ },
+ "R_10k_0402": {
+  "lcsc": "C25744",
+  "mfr": "0402WGF1002TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0029
+ },
+ "R_20k_0402": {
+  "lcsc": "C25765",
+  "mfr": "0402WGF2002TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0012
+ },
+ "R_27k_0402": {
+  "lcsc": "C25771",
+  "mfr": "0402WGF2702TCE",
+  "stock": null,
+  "basic": false,
+  "price": 0.0011
+ },
+ "R_33k_0402": {
+  "lcsc": "C25779",
+  "mfr": "0402WGF3302TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0008
+ },
+ "R_100k_0402": {
+  "lcsc": "C25741",
+  "mfr": "0402WGF1003TCE",
+  "stock": null,
+  "basic": true,
+  "price": 0.004
+ },
+ "C_33pF_0402": {
+  "lcsc": "C1562",
+  "mfr": "0402CG330J500NT",
+  "stock": null,
+  "basic": true,
+  "price": 0.0049
+ },
+ "C_100nF_0402": {
+  "lcsc": "C1525",
+  "mfr": "CL05B104KO5NNNC",
+  "stock": null,
+  "basic": true,
+  "price": 0.006
+ },
+ "C_1uF_0402": {
+  "lcsc": "C52923",
+  "mfr": "CL05A105KA5NQNC",
+  "stock": null,
+  "basic": true,
+  "price": 0.0143
+ },
+ "C_4.7uF_0402": {
+  "lcsc": "C23733",
+  "mfr": "CL05A475MP5NRNC",
+  "stock": null,
+  "basic": true,
+  "price": 0.0192
+ },
+ "C_4.7uF_0603": {
+  "lcsc": "C19666",
+  "mfr": "CL10A475KO8NNNC",
+  "stock": null,
+  "basic": true,
+  "price": 0.0236
+ },
+ "C_10uF_0805": {
+  "lcsc": "C15850",
+  "mfr": "CL21A106KAYNNNE",
+  "stock": null,
+  "basic": true,
+  "price": 0.0773
+ },
+ "C_22uF_0805": {
+  "lcsc": "C45783",
+  "mfr": "CL21A226MAQNNNE",
+  "stock": null,
+  "basic": true,
+  "price": 0.1185
+ },
+ "C_10uF_0603": {
+  "lcsc": "C19702",
+  "mfr": "CL10A106KP8NNNC",
+  "stock": null,
+  "basic": true,
+  "price": 0.0824
+ }
+}
