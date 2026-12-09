@@ -680,11 +680,19 @@ int main(int argc, char **argv) {
     fprintf(stderr, "alone fails: %d\n", bad); return 0;
   }
   char *conf = calloc(NN, 1), *locked = calloc(NN, 1); time_t t0 = time(NULL);
+  int seeded = 0;
+  if (getenv("SEED_SNAPSHOT")) {   /* start the negotiation from a saved solution */
+    int got = load_snapshot(getenv("SEED_SNAPSHOT")); seeded = 1;
+    if (getenv("ALIASNET")) for (int n = 0; n < NN; n++) if (!strcmp(nets[n].name, getenv("ALIASNET"))) aliasNet = n;
+    for (int n = 0; n < NN; n++) if (nets[n].routed) {
+      if (n == aliasNet) { commit_net(n, fixT, fixV, n); locked[n] = 1; } else occ_apply(n, +1); }
+    fprintf(stderr, "seeded from snapshot: %d routed (alias %d)\n", got, aliasNet);
+  }
   int rounds = getenv("ROUNDS") ? atoi(getenv("ROUNDS")) : 6;
   float pres0 = presFac; (void)pres0;
   Net *best = calloc(NN, sizeof(Net)); int bestN = -1;
   for (int round = 1; round <= rounds; round++) {
-    if (round == 1) for (int n = 0; n < NN; n++) conf[n] = 1; else for (int n = 0; n < NN; n++) conf[n] = !nets[n].routed;
+    if (round == 1 && !seeded) for (int n = 0; n < NN; n++) conf[n] = 1; else for (int n = 0; n < NN; n++) conf[n] = !nets[n].routed;
     for (long it = 1; it <= maxIter; it++) {
       int rr = 0;
       for (int k = 0; k < NN; k++) {
