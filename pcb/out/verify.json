@@ -87,6 +87,7 @@
      "R11.pin2",
      "U1.VREG_PGND",
      "U1.GND",
+     "C15.pin2",
      "C16.pin2",
      "C17.pin2",
      "C18.pin2",
@@ -188,9 +189,6 @@
      "TP16.pin1"
     ],
     [
-     "C15.pin2"
-    ],
-    [
      "R51.pin2"
     ]
    ]
@@ -283,6 +281,7 @@
      "pcb_port_289",
      "pcb_port_351",
      "pcb_port_370",
+     "pcb_port_376",
      "pcb_port_378",
      "pcb_port_380",
      "pcb_port_382",
@@ -382,9 +381,6 @@
      "pcb_port_803",
      "pcb_port_807",
      "pcb_port_831"
-    ],
-    [
-     "pcb_port_376"
     ],
     [
      "pcb_port_649"

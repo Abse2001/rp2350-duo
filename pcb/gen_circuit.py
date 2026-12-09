@@ -324,8 +324,13 @@ def hdmi(port, chipname, base_x):
     R('2.2k', cm4(f'{pre}_SCL'), 'V3V3', base_x - 2.0, -7.2, 90, 'bottom')
     hp = f'{chipname}_{pre}_HOTPLUG_L'
     R('10k', cm4(f'{pre}_HOTPLUG'), hp, base_x - 1.0, -8.3, 270, 'bottom')
-    R('20k', hp, 'GND', base_x - 2.0, -8.3, 90, 'bottom')
-    R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -8.3, 90, 'bottom')
+    if port == 1:
+        # HPD divider bottom leg sits right above the 100 k so their GND pads can be tied (fanout TIE)
+        R('20k', hp, 'GND', -7.217, -4.83, 0, 'bottom', soft=False)
+        R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', -7.217, -5.884, 0, 'bottom', soft=False)
+    else:
+        R('20k', hp, 'GND', base_x - 2.0, -8.3, 90, 'bottom')
+        R('100k', cm4(f'{pre}_HOTPLUG'), 'GND', base_x - 3.0, -8.3, 90, 'bottom')
     if port == 0:
         R('27k', cm4('HDMI0_CEC'), 'V3V3', base_x - 3.0, -7.2, 90, 'bottom')
 

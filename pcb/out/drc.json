@@ -6,20 +6,5 @@
   "error_type": "pcb_placement_error",
   "message": "Via hole at (12.40mm, 17.20mm) overlaps SMD pad U_ETH.GND at (12.40mm, 17.20mm)",
   "subcircuit_id": "subcircuit_source_group_0"
- },
- {
-  "check": "checkDanglingTraces",
-  "type": "pcb_trace_error",
-  "error_type": "pcb_trace_error",
-  "pcb_trace_error_id": "disconnected_endpoint_pcb_trace_ar_382_end",
-  "message": "Trace [.J1 > .CM4_84 to net.V3V3] has dangling endpoint at (13.81, 18.00)",
-  "source_trace_id": "source_trace_69",
-  "pcb_trace_id": "pcb_trace_ar_382",
-  "center": {
-   "x": 13.8074,
-   "y": 18.0001
-  },
-  "pcb_component_ids": [],
-  "pcb_port_ids": []
  }
 ]

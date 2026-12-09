@@ -351,7 +351,7 @@ static int route_net(int n, int soft) {
       }
       if (goal < 0) { ok2 = 0; if (verbose) fprintf(stderr, "  plane term %d (%.2f,%.2f) failed\n", a, t->x, t->y); break; }
       int len = 0; for (int s = goal; s >= 0; s = par[s]) len++;
-      int viaEnd = tree[goal] != treeStamp;
+      int viaEnd = tree[goal] != treeStamp && !(goalCells && nets[n].goal && goalCells[goal % N] == 2);   /* existing via: no new one */
       Path *p = &nt->paths[nt->npaths++];
       p->n = len + viaEnd; p->s = malloc(sizeof(int) * p->n);
       { int q = len - 1; for (int s = goal; s >= 0; s = par[s]) p->s[q--] = s; }

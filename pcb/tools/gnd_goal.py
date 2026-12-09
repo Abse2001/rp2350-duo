@@ -29,12 +29,6 @@ G, X0, Y0, NX, NY = 0.05, -27.5, -20.0, 1101, 801
 I, J = np.meshgrid(np.arange(NX), np.arange(NY))
 inside = shapely.contains_xy(area, X0 + I * G, Y0 + J * G)
 cells = [f'{i} {j} 1' for i, j in zip(I[inside], J[inside])]
-# pads of the main GND piece are goals too
-for e in cj:
-    if e['type'] == 'pcb_smtpad' and e.get('pcb_port_id') in main_ports and e['shape'] == 'rect':
-        for i in range(int((e['x'] - e['width'] / 2 - X0) / G) + 1, int((e['x'] + e['width'] / 2 - X0) / G) + 1):
-            for j in range(int((e['y'] - e['height'] / 2 - Y0) / G) + 1, int((e['y'] + e['height'] / 2 - Y0) / G) + 1):
-                cells.append(f'{i} {j} 2')
 # existing vias of the main GND piece are goals too (touching one connects to main ground)
 for p in main_vias:
     cells.append(f'{int(round((p.x - X0) / G))} {int(round((p.y - Y0) / G))} 2')

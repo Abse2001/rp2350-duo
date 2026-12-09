@@ -406,6 +406,26 @@ def region_ok(net, v):
 
 done_ports = {p for p, v in via_of_port.items() if conn_of_port.get(p) == gnd_conn}
 failed = []
+# TIE="R51.pin2:R52.pin2,...": join a pad to an adjacent same-net pad with a short trace
+# (the second pad gets the plane via); used where a pad's own drop keeps getting boxed in
+for spec in [t for t in os.environ.get('TIE', '').split(',') if t]:
+    an, bn = spec.split(':')
+    def find(nm):
+        c, pn = nm.split('.')
+        return next(x for x in shapes if x.meta.get('source_component_name') == c and x.meta.get('source_port_name') == pn)
+    A, Bp = find(an), find(bn)
+    lay = 'bottom' if 'bottom' in A.layers else 'top'
+    net = conn_of_port.get(A.meta.get('pcb_port_id'))
+    seg = Shape('seg', [lay], net, x1=A.x, y1=A.y, x2=Bp.x, y2=Bp.y, r=0.1)
+    if free(seg, ignore=(A, Bp)):
+        index(seg); new_shapes.append(seg)
+        paths.append(dict(connection=net, port=A.meta.get('pcb_port_id'), route=[
+            dict(route_type='wire', x=round(A.x, 4), y=round(A.y, 4), width=0.2, layer=lay),
+            dict(route_type='wire', x=round(Bp.x, 4), y=round(Bp.y, 4), width=0.2, layer=lay)]))
+        done_ports.add(A.meta.get('pcb_port_id'))
+        print('tie', spec)
+    else:
+        print('tie blocked', spec)
 for s in shapes:
     port = s.meta.get('pcb_port_id')
     net = conn_of_port.get(port)
