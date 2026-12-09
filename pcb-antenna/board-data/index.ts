@@ -20,7 +20,8 @@ import pours_6 from "./pours-6"
 import pours_7 from "./pours-7"
 import pours_8 from "./pours-8"
 import pours_9 from "./pours-9"
+import pours_10 from "./pours-10"
 const traces = [...traces_0, ...traces_1, ...traces_2, ...traces_3, ...traces_4, ...traces_5, ...traces_6, ...traces_7, ...traces_8, ...traces_9, ...traces_10]
 const vias = [...vias_0]
-const pours = [...pours_0, ...pours_1, ...pours_2, ...pours_3, ...pours_4, ...pours_5, ...pours_6, ...pours_7, ...pours_8, ...pours_9]
+const pours = [...pours_0, ...pours_1, ...pours_2, ...pours_3, ...pours_4, ...pours_5, ...pours_6, ...pours_7, ...pours_8, ...pours_9, ...pours_10]
 export default { traces, vias, pours }

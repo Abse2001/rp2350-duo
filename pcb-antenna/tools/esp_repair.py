@@ -26,7 +26,7 @@ from shapely.ops import unary_union
 
 CJ, OLD, BD, REF = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 KO = box(0, 0, 0, 0)   # no keep-out (kept for the shared helpers)
-CLR = 0.1            # copper-copper clearance (JLC economy)
+CLR = 0.11           # copper-copper clearance: JLC economy is 0.1, +0.01 headroom for the 0.05 grid
 VIA_D, VIA_H = 0.45, 0.3
 STEP = 0.05
 WIN = box(8.0, -15.0, 27.5, 12.0)   # routing window around the ESP32 module
@@ -479,7 +479,8 @@ for net in sorted({n for n, g in new_pads if n}, key=lambda n: (n != 'GND', PRIO
     for g in pads_n:
         if not goals:
             sys.exit(f'{net}: pad at {pad_center(g)} has nothing to connect to')
-        res = route_pair(net, pad_center(g), goals, [widths.get(net, 0.1), 0.15, 0.1])
+        w0 = widths.get(net, 0.1)
+        res = route_pair(net, pad_center(g), goals, [w for w in (w0, 0.25, 0.2, 0.15, 0.1) if w <= w0] or [w0])
         if not res:
             sys.exit(f'FAILED pad {net} at {pad_center(g)}')
         out, nv, tw = res
@@ -499,7 +500,8 @@ for net in sorted({n for n, g in new_pads if n}, key=lambda n: (n != 'GND', PRIO
         goals = sample(out)      # any further pad of this net joins the copper just laid
 # 2) re-join cut runs and dangling via feeds
 for net, a, b in pairs:
-    res = route_pair(net, a, [b], [widths.get(net, 0.1), 0.15, 0.1])
+    w0 = widths.get(net, 0.1)
+    res = route_pair(net, a, [b], [w for w in (w0, 0.25, 0.2, 0.15, 0.1) if w <= w0] or [w0])
     if not res:
         sys.exit(f'FAILED rejoin {net} {a} {b}')
     new_copper += res[0]

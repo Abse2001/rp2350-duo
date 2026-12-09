@@ -7,9 +7,16 @@ Wi-Fi and BLE. The module is turned so its 4.1 mm antenna section overhangs the 
 enclosure leave room for it beyond the CM4 outline. Everything else matches `../pcb`; the ESP
 copper was re-routed locally with `tools/esp_repair.py`. Through vias only (0.3/0.45 mm).
 
-Verified on `dist/index/circuit.json`: 0 shorts, 0 opens, 0 spacing < 0.1 mm, no via in pad
+Verified on `dist/index/circuit.json` (v0.1.1): 0 shorts, 0 opens, 0 spacing < 0.1 mm, no via in pad
 (tools/verify.py); tscircuit DRC (18 checks) clean; `tsci check shorts` clean; `tsci check netlist`
-0 errors / 0 warnings; 887 vias, all top-to-bottom 0.3/0.45 mm.
+0 errors / 0 warnings; 896 vias, all top-to-bottom 0.3/0.45 mm.
+
+Official CM4 IO Board (v5 KiCad design): the module was fitted onto the carrier's CM4 connectors
+(all 200 pins). The antenna overhangs carrier x 172.1..185.3, y 125..129.1 mm, its underside 2.7 mm
+above the carrier (1.5 mm DF40 stack + 1.2 mm board). The ESP32 sits at module y -0.3 (v0.1.1, was -1.5)
+so the overhang clears the carrier's 24 MHz HC-49 crystal Y1 by 0.45 mm; only low parts remain under it
+(0402s, an MSOP-10, <= ~1.1 mm). See ../docs/antenna-variant-on-cm4io.png. The antenna sits close to
+the carrier's copper, so expect less range than in free air.
 
 CM4-format (55 x 40 mm) compute module with two RP2350B chips (CPU + GPU), 10/100 Ethernet (CH390D),
 Wi-Fi/BLE (ESP32-C3-MINI-1U), dual HDMI (HSTX) and USB, for official CM4 carriers. No module-side ESD:
