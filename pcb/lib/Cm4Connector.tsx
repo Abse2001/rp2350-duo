@@ -40,7 +40,7 @@ export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY, schX, schY, sch
     const cm4Pin = firstPin + i
     const col = Math.floor(i / 2)
     const df40Pin = i % 2 === 0 ? 100 - col : 1 + col
-    const label = `CM4_${cm4Pin}`
+    const label = `P${cm4Pin}`
     pinLabels[`pin${df40Pin}`] = [label]
     if (nets[cm4Pin]) connections[label] = nets[cm4Pin]
   }
@@ -48,10 +48,22 @@ export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY, schX, schY, sch
     pinLabels[`pin${pin}`] = [label]
     connections[label] = "net.GND"
   }
-  // schematic: odd CM4 pins down the left, even pins down the right (as on the
-  // CM4 datasheet pinout table), hold-downs along the bottom
-  const odd = Array.from({ length: 50 }, (_, c) => `CM4_${firstPin + 2 * c}`)
-  const even = Array.from({ length: 50 }, (_, c) => `CM4_${firstPin + 2 * c + 1}`)
+  // schematic: ground pins (and hold-downs) form one bus along the bottom, supply pins
+  // one bus per rail along the top; the remaining odd CM4 pins run down the left and
+  // even pins down the right, in CM4 datasheet order (each connector has its own sheet).
+  const all = Array.from({ length: 100 }, (_, i) => firstPin + i)
+  const netOf = (p: number) => nets[p]?.replace(/^net\./, "")
+  const SUPPLIES = ["VIN5", "V3V3", "V1V8"]
+  const gnd = [...all.filter((p) => netOf(p) === "GND").map((p) => `P${p}`), ...Object.keys(HOLD_PIN)]
+  const supply = SUPPLIES.flatMap((s) => all.filter((p) => netOf(p) === s).map((p) => `P${p}`))
+  const rest = all.filter((p) => netOf(p) !== "GND" && !SUPPLIES.includes(netOf(p) ?? ""))
+  const odd = rest.filter((p) => p % 2 === 1).map((p) => `P${p}`)
+  const even = rest.filter((p) => p % 2 === 0).map((p) => `P${p}`)
+  const bottom = gnd
+  const top = supply
+  // extra height leaves room in the corners so side-pin and top/bottom-pin labels never touch
+  const schWidth = Math.max(top.length, bottom.length) * 0.2
+  const schHeight = Math.max(odd.length, even.length) * 0.2 + 0.71 + (top.length ? 0.4 : 0) + (bottom.length ? 0.4 : 0)
   return (
     <DF40C_100DP_0_4V_51_
       name={name}
@@ -65,11 +77,13 @@ export const Cm4Connector = ({ name, firstPin, nets, pcbX, pcbY, schX, schY, sch
       schY={schY}
       schSheetName={schSheetName}
       schSectionName={schSectionName}
-      schWidth={1.6}
+      schWidth={schWidth}
+      schHeight={schHeight}
       schPinArrangement={{
         leftSide: { direction: "top-to-bottom", pins: odd },
         rightSide: { direction: "top-to-bottom", pins: even },
-        bottomSide: { direction: "left-to-right", pins: Object.keys(HOLD_PIN) },
+        bottomSide: { direction: "left-to-right", pins: bottom },
+        ...(top.length ? { topSide: { direction: "left-to-right", pins: top } } : {}),
       } as any}
     />
   )

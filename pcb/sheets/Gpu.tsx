@@ -25,7 +25,7 @@ export const GpuSheet = () => (
     <schematicsection name="gpu_tp" displayName="GPU debug test points" {...onSheet} />
     <RP2350B name="U_GPU"
       pcbX={-12.8} pcbY={0.5} pcbRotation={90}
-      schSheetName={sheet} schSectionName="gpu_mcu" schX={1.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2350B_PINS}
+      schSheetName={sheet} schSectionName="gpu_mcu" schX={2.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2350B_PINS}
       connections={{
         IOVDD1: "net.GPU_3V3",
         IOVDD2: "net.GPU_3V3",
@@ -109,67 +109,67 @@ export const GpuSheet = () => (
       }} />
     <AOTA_B201610S3R3_101_T name="L_GPU"
       pcbX={-20.1} pcbY={6.7}
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-7.8} schY={4.8}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-8.8} schY={4.8}
       connections={{ pin1: "net.GPU_VREG_LX", pin2: "net.GPU_DVDD" }} />
     <resistor name="R14" resistance="33" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25105"] }}
       pcbX={-19.8} pcbY={4.3} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-5.8} schY={4.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-6.6} schY={4.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GPU_VREG_AVDD" }} />
     <capacitor name="C31" capacitance="4.7uF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C23733"] }}
       pcbX={-19.8} pcbY={3.1} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-4.5} schY={4.6} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-5.3} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_VREG_AVDD", pin2: "net.GND" }} />
     <capacitor name="C32" capacitance="4.7uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19666"] }}
       pcbX={-16.0} pcbY={2.3} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-14.6} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-13.4} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C33" capacitance="4.7uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19666"] }}
       pcbX={-16.765} pcbY={-0.025} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-14.6} schY={4.6} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-15.2} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_DVDD", pin2: "net.GND" }} />
     <capacitor name="C34" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-14.0} pcbY={3.4} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-13.3} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-12.2} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C35" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-12.111} pcbY={3.396} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-12.0} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-11.0} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C36" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-10.545} pcbY={3.942} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-10.7} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-9.8} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C37" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-9.5} pcbY={3.1} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-9.4} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-8.6} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C38" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-14.0} pcbY={-2.4} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-8.1} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-7.4} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C39" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-12.111} pcbY={-2.396} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-6.8} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-6.2} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C40" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-12.046} pcbY={-3.374} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-5.5} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-5.0} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C41" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-10.055} pcbY={-2.389} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-4.2} schY={7.8} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-3.8} schY={7.8} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C42" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-14.0} pcbY={-3.7} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-13.3} schY={4.6} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-13.9} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_DVDD", pin2: "net.GND" }} />
     <capacitor name="C43" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-13.139} pcbY={-4.694} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-12.0} schY={4.6} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-12.6} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_DVDD", pin2: "net.GND" }} />
     <capacitor name="C44" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-11.203} pcbY={-4.336} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_dec" schX={-10.7} schY={4.6} schRotation={270}
+      schSheetName={sheet} schSectionName="gpu_dec" schX={-11.3} schY={4.6} schRotation={270}
       connections={{ pin1: "net.GPU_DVDD", pin2: "net.GND" }} />
     <X322512MSB4SI name="Y_GPU" loadCapacitance="20pF"
       pcbX={-5.4} pcbY={-1.5} pcbRotation={90}
@@ -217,7 +217,7 @@ export const GpuSheet = () => (
       connections={{ anode: "net.GPU_LED_A", cathode: "net.GND" }} />
     <resistor name="R73" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }}
       pcbX={-19.8} pcbY={-6.2} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="gpu_led" schX={10.4} schY={-5.0}
+      schSheetName={sheet} schSectionName="gpu_led" schX={12.8} schY={-4.4} schRotation={270}
       connections={{ pin1: "net.GPU_LED", pin2: "net.GPU_LED_A" }} />
     <testpoint name="TP8" footprintVariant="pad" padShape="circle" padDiameter="0.9mm"
       pcbX={-26.0} pcbY={-1.6} layer="bottom"

@@ -42,15 +42,15 @@ export const PowerSheet = () => (
       }} />
     <WIP201610P_2R2ML name="L_U_3V3"
       pcbX={-17.6} pcbY={15.0}
-      schSheetName={sheet} schSectionName="pwr_3v3" schX={-7.0} schY={6.3}
+      schSheetName={sheet} schSectionName="pwr_3v3" schX={-6.4} schY={6.3}
       connections={{ pin1: "net.U_3V3_SW", pin2: "net.V3V3" }} />
     <capacitor name="C1" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={-17.6} pcbY={12.7}
-      schSheetName={sheet} schSectionName="pwr_3v3" schX={-5.0} schY={5.8} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_3v3" schX={-4.6} schY={5.8} schRotation={270}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
     <capacitor name="C2" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={-17.6} pcbY={10.7}
-      schSheetName={sheet} schSectionName="pwr_3v3" schX={-3.7} schY={5.8} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_3v3" schX={-3.3} schY={5.8} schRotation={270}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
     <capacitor name="C3" capacitance="10uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19702"] }}
       pcbX={-17.6} pcbY={18.0} layer="bottom"
@@ -58,7 +58,7 @@ export const PowerSheet = () => (
       connections={{ pin1: "net.VIN5", pin2: "net.GND" }} />
     <capacitor name="C4" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-18.195} pcbY={19.225} layer="bottom"
-      schSheetName={sheet} schSectionName="pwr_3v3" schX={-7.8} schY={7.6}
+      schSheetName={sheet} schSectionName="pwr_3v3" schX={-7.8} schY={7.9} schRotation={270}
       connections={{ pin1: "net.U_3V3_BST", pin2: "net.U_3V3_SW" }} />
     <resistor name="R1" resistance="33k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25779"] }}
       pcbX={-18.3} pcbY={16.4} layer="bottom"
@@ -81,15 +81,15 @@ export const PowerSheet = () => (
       }} />
     <WIP201610P_2R2ML name="L_U_1V8"
       pcbX={16.0} pcbY={11.6} pcbRotation={90}
-      schSheetName={sheet} schSectionName="pwr_1v8" schX={7.0} schY={6.3}
+      schSheetName={sheet} schSectionName="pwr_1v8" schX={7.6} schY={6.3}
       connections={{ pin1: "net.U_1V8_SW", pin2: "net.V1V8" }} />
     <capacitor name="C5" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={18.8} pcbY={11.6} pcbRotation={90}
-      schSheetName={sheet} schSectionName="pwr_1v8" schX={9.0} schY={5.8} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_1v8" schX={9.4} schY={5.8} schRotation={270}
       connections={{ pin1: "net.V1V8", pin2: "net.GND" }} />
     <capacitor name="C6" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={20.9} pcbY={11.6} pcbRotation={90}
-      schSheetName={sheet} schSectionName="pwr_1v8" schX={10.3} schY={5.8} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_1v8" schX={10.7} schY={5.8} schRotation={270}
       connections={{ pin1: "net.V1V8", pin2: "net.GND" }} />
     <capacitor name="C7" capacitance="10uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19702"] }}
       pcbX={12.2} pcbY={11.6} layer="bottom"
@@ -97,7 +97,7 @@ export const PowerSheet = () => (
       connections={{ pin1: "net.VIN5", pin2: "net.GND" }} />
     <capacitor name="C8" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={12.2} pcbY={12.9} layer="bottom"
-      schSheetName={sheet} schSectionName="pwr_1v8" schX={6.2} schY={7.6}
+      schSheetName={sheet} schSectionName="pwr_1v8" schX={6.2} schY={7.9} schRotation={270}
       connections={{ pin1: "net.U_1V8_BST", pin2: "net.U_1V8_SW" }} />
     <resistor name="R3" resistance="20k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25765"] }}
       pcbX={11.5} pcbY={10.0} layer="bottom"
@@ -120,15 +120,15 @@ export const PowerSheet = () => (
       }} />
     <WIP201610P_2R2ML name="L_U_GPU_PWR"
       pcbX={-17.6} pcbY={-15.0}
-      schSheetName={sheet} schSectionName="pwr_gpu" schX={-7.0} schY={-1.1}
+      schSheetName={sheet} schSectionName="pwr_gpu" schX={-6.4} schY={-1.1}
       connections={{ pin1: "net.U_GPU_PWR_SW", pin2: "net.GPU_3V3" }} />
     <capacitor name="C9" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={-17.6} pcbY={-12.7}
-      schSheetName={sheet} schSectionName="pwr_gpu" schX={-5.0} schY={-1.6} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_gpu" schX={-4.6} schY={-1.6} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C10" capacitance="22uF" footprint="0805" supplierPartNumbers={{ jlcpcb: ["C45783"] }}
       pcbX={-17.6} pcbY={-10.7}
-      schSheetName={sheet} schSectionName="pwr_gpu" schX={-3.7} schY={-1.6} schRotation={270}
+      schSheetName={sheet} schSectionName="pwr_gpu" schX={-3.3} schY={-1.6} schRotation={270}
       connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <capacitor name="C11" capacitance="10uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19702"] }}
       pcbX={-17.6} pcbY={-18.0} layer="bottom"
@@ -136,7 +136,7 @@ export const PowerSheet = () => (
       connections={{ pin1: "net.VIN5", pin2: "net.GND" }} />
     <capacitor name="C12" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-18.195} pcbY={-19.225} layer="bottom"
-      schSheetName={sheet} schSectionName="pwr_gpu" schX={-7.8} schY={0.2}
+      schSheetName={sheet} schSectionName="pwr_gpu" schX={-7.8} schY={0.5} schRotation={270}
       connections={{ pin1: "net.U_GPU_PWR_BST", pin2: "net.U_GPU_PWR_SW" }} />
     <resistor name="R5" resistance="33k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25779"] }}
       pcbX={-18.3} pcbY={-16.4} layer="bottom"
@@ -152,7 +152,7 @@ export const PowerSheet = () => (
       connections={{ pin1: "net.CM4_GLOBAL_EN", pin2: "net.VIN5" }} />
     <resistor name="R8" resistance="10k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25744"] }}
       pcbX={-19.0} pcbY={10.6} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="pwr_seq" schX={-10.6} schY={-8.6}
+      schSheetName={sheet} schSectionName="pwr_seq" schX={-10.0} schY={-8.6} schRotation={90}
       connections={{ pin1: "net.CM4_GLOBAL_EN", pin2: "net.EN_3V3" }} />
     <resistor name="R9" resistance="100k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25741"] }}
       pcbX={-21.0} pcbY={10.6} pcbRotation={90} layer="bottom"

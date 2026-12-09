@@ -70,7 +70,7 @@ export const NetworkSheet = () => (
       connections={{ pin1: "net.ETH_XI", pin3: "net.ETH_XO", pin2: "net.GND", pin4: "net.GND" }} />
     <ESP32_C3_MINI_1U_N4 name="U_WIFI"
       pcbX={20.5} pcbY={-1.5}
-      schSheetName={sheet} schSectionName="net_wifi" schX={8.4} schY={-0.4} schPinArrangement={ESP32_C3_MINI_1U_N4_PINS}
+      schSheetName={sheet} schSectionName="net_wifi" schX={8.4} schY={-0.4} schWidth={7.1} schPinArrangement={ESP32_C3_MINI_1U_N4_PINS}
       connections={{
         "3V3": "net.ESP_3V3",
         EN: "net.ESP_EN",

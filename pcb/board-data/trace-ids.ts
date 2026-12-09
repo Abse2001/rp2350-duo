@@ -63,7 +63,7 @@ export const TRACE_ID: Record<string, string> = {
   CM4_ID_SD: "source_trace_275",
   CM4_NEXTRST: "source_trace_220",
   CM4_NRPIBOOT: "source_trace_424",
-  CM4_PCIE_NRST: "source_trace_661",
+  CM4_PCIE_NRST: "source_trace_687",
   CM4_PI_LED_NPWR: "source_trace_647",
   CM4_PI_NLED_ACTIVITY: "source_trace_368",
   CM4_RESERVED_104: "source_trace_362",

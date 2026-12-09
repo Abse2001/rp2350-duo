@@ -26,7 +26,7 @@ export const MemorySheet = () => (
     <schematicsection name="mem_gps" displayName="GPU PSRAM (DNP)" {...onSheet} />
     <GD25Q128ESIGR name="U_FL_CPU"
       pcbX={-3.95} pcbY={9.4}
-      schSheetName={sheet} schSectionName="mem_cfl" schX={-5.0} schY={3.4} schPinArrangement={GD25Q128ESIGR_PINS}
+      schSheetName={sheet} schSectionName="mem_cfl" schX={-5.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
       connections={{
         N_CS: "net.CPU_QSPI_SS",
         SO_IO1: "net.CPU_QSPI_SD1",
@@ -64,7 +64,7 @@ export const MemorySheet = () => (
       connections={{ pin1: "net.CPU_PSRAM_CS", pin2: "net.V3V3" }} />
     <GD25Q128ESIGR name="U_FL_GPU" doNotPlace
       pcbX={-24.3} pcbY={0.0}
-      schSheetName={sheet} schSectionName="mem_gfl" schX={10.0} schY={3.4} schPinArrangement={GD25Q128ESIGR_PINS}
+      schSheetName={sheet} schSectionName="mem_gfl" schX={10.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
       connections={{
         N_CS: "net.GPU_QSPI_SS",
         SO_IO1: "net.GPU_QSPI_SD1",

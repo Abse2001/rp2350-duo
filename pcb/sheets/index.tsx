@@ -6,6 +6,7 @@ import { MemorySheet } from "./Memory"
 import { HdmiSheet } from "./Hdmi"
 import { NetworkSheet } from "./Network"
 import { Cm4Sheet } from "./Cm4"
+import { Cm4J2Sheet } from "./Cm4J2"
 
 /** Named nets: rails get power/ground symbols, wide nets keep their PCB width. */
 export const Nets = () => (
@@ -34,7 +35,8 @@ export const SchematicSheets = () => (
     <schematicsheet name="Memory" displayName="4 · Flash + PSRAM" sheetIndex={3} />
     <schematicsheet name="HDMI" displayName="5 · HDMI" sheetIndex={4} />
     <schematicsheet name="Network" displayName="6 · Ethernet + Wi-Fi" sheetIndex={5} />
-    <schematicsheet name="CM4" displayName="7 · CM4 connectors" sheetIndex={6} />
+    <schematicsheet name="CM4" displayName="7 · CM4 connector J1" sheetIndex={6} />
+    <schematicsheet name="CM4J2" displayName="8 · CM4 connector J2" sheetIndex={7} />
     <PowerSheet />
     <CpuSheet />
     <GpuSheet />
@@ -42,5 +44,6 @@ export const SchematicSheets = () => (
     <HdmiSheet />
     <NetworkSheet />
     <Cm4Sheet />
+    <Cm4J2Sheet />
   </>
 )
