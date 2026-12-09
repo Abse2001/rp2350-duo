@@ -5,7 +5,7 @@ The finisher can then connect them while pushing other nets aside.
 Usage: python3 tools/gndfix_prep.py route/maze_in.txt route/fanout_paths.json out/verify.json \
            out/routed.circuit.json route/maze_in_fix.txt
 """
-import json, math, sys
+import json, math, os, sys
 
 base, fanf, ver, cjf, dest = sys.argv[1:6]
 lines = open(base).read().split('\n')
@@ -40,7 +40,7 @@ for f in fan:
         geom_of.setdefault(f['port'], []).extend((r['x'], r['y']) for r in f['route'])
 def owner(x, y, tol=0.02):
     for k, (q, m) in enumerate(pairs):
-        for p in (q, m):
+        for p in ((q,) if os.environ.get('SINGLE') else (q, m)):
             if abs(x - p['x']) < tol and abs(y - p['y']) < tol:
                 return NEW + k
             if any(abs(x - gx) < tol and abs(y - gy) < tol for gx, gy in geom_of.get(p['pcb_port_id'], [])):
@@ -58,8 +58,12 @@ for l in lines:
     if t[0] == 'OBST':
         # append the new net's definition right before the obstacle section
         for k, (q, m) in enumerate(pairs):
-            out.append(f'NET gndfix{k} 0.1 2')
-            out += [f"P {p['x']:.5f} {p['y']:.5f} {LM[p['layer']]}" for p in (m, q)]
+            if os.environ.get('SINGLE'):          # reach the main GND pour (goal cells) from the isolated pad
+                out.append(f'NET gndfix{k} 0.1 1')
+                out.append(f"P {q['x']:.5f} {q['y']:.5f} {LM[q['layer']]}")
+            else:
+                out.append(f'NET gndfix{k} 0.1 2')
+                out += [f"P {p['x']:.5f} {p['y']:.5f} {LM[p['layer']]}" for p in (m, q)]
         out.append(l)
         continue
     if t[0] == 'O' and owner(float(t[2]), float(t[3])) is not None:

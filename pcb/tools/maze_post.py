@@ -6,6 +6,15 @@ import json, sys
 
 LAYER = {0: 'top', 1: 'inner2', 2: 'bottom', 3: 'inner1'}
 src, dest = sys.argv[1], sys.argv[2]
+# terminal layers (optional SRJ): an exact end stub is only valid on a layer the terminal has
+import os
+TERM_LAYERS = {}
+if os.environ.get('SRJ'):
+    RI = {'top': 0, 'inner2': 1, 'bottom': 2, 'inner1': 3}
+    for c in json.load(open(os.environ['SRJ']))['connections']:
+        for q in c['pointsToConnect']:
+            ls = q.get('layers') or [q['layer']]
+            TERM_LAYERS.setdefault((round(q['x'], 3), round(q['y'], 3)), set()).update(RI[l] for l in ls)
 traces = []
 unrouted = []
 lines = open(src).read().split('\n')
@@ -43,9 +52,14 @@ while i < len(lines):
             r, x, y = lines[i].split()
             i += 1
             pts.append((float(x), float(y), int(r)))
+        for a, b in zip(pts, pts[1:]):
+            # router steps are one grid cell; a longer same-layer step is a 0R-jumper hop, which
+            # needs a placed resistor: refuse it rather than turn it into a wire
+            if a[2] == b[2] and abs(a[0] - b[0]) + abs(a[1] - b[1]) > 0.2:
+                sys.exit(f'jumper hop in {name} at ({a[0]}, {a[1]}): not supported here')
         if hasS:
             pts.insert(0, (sx, sy, pts[0][2]))
-        if hasE:
+        if hasE and not (TERM_LAYERS and pts[-1][2] not in TERM_LAYERS.get((round(ex, 3), round(ey, 3)), {pts[-1][2]})):
             pts.append((ex, ey, pts[-1][2]))
         pts = simplify(pts)
         route = []

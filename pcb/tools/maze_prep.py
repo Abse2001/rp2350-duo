@@ -77,9 +77,21 @@ for f in fan:
             obs.append(f"O 1 {v['x']:.5f} {v['y']:.5f} 0.45 0.45 15 {net} 0")
 lines.append(f"OBST {len(obs)}")
 lines += obs
-lines.append(f"FORBID {len(forbid)}")
+extra_f = []
+if os.environ.get('NO_INNER1_BANDS'):
+    # keep signals off the inner GND layer in the connector bands (the connectors' GND pins drop there)
+    band = max(r[3] for r in srj['planes']['v3v3_rects'])
+    for sgn in (1, -1):
+        cy = sgn * (band + 20) / 2
+        extra_f.append(f"F 0 {cy:.4f} 60 {20 - band:.4f} 2")
+    for r in os.environ.get('NO_INNER1_RECTS', '').split(';'):
+        if r:
+            x0, x1, y0, y1 = map(float, r.split(','))
+            extra_f.append(f"F {(x0 + x1) / 2:.4f} {(y0 + y1) / 2:.4f} {x1 - x0:.4f} {y1 - y0:.4f} 2")
+lines.append(f"FORBID {len(forbid) + len(extra_f)}")
 for o in forbid:
     lines.append(f"F {o['center']['x']:.5f} {o['center']['y']:.5f} {o['width']:.5f} {o['height']:.5f} 4")
+lines += extra_f
 lines.append(f"SEGS {len(segs)}")
 lines += segs
 pl = srj['planes']

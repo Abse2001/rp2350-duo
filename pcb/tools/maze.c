@@ -41,7 +41,7 @@ typedef struct { int n; int *s; double sx, sy, ex, ey; int hasS, hasE; } Path;
 typedef struct {
   char name[64]; double w; int np; Pt *p;
   int routed, failed, rips; Path *paths; int npaths;
-  int plane; int nrect; double rect[8][4];
+  int plane, goal; int nrect; double rect[8][4];
 } Net;
 static Net *nets; static int NN;
 
@@ -84,7 +84,7 @@ static void rast_obs(int *g, Obs *o, double d, int net) {
 
 static const int RMASK[NR] = {1, 4, 8};
 
-static void build_fixed(int nf, double (*forbid)[4]) {
+static void build_fixed(int nf, double (*forbid)[5]) {
   for (int r = 0; r < NR; r++) for (int c = 0; c < N; c++) fixT[r][c] = FREE;
   for (int c = 0; c < N; c++) fixV[c] = FREE;
   // board edge
@@ -109,7 +109,9 @@ static void build_fixed(int nf, double (*forbid)[4]) {
     for (int r = 0; r < NR; r++) if (q->mask & RMASK[r]) rast_seg(fixT[r], q->ax, q->ay, q->bx, q->by, q->w / 2 + CLR + W0 / 2 + EPS, owner);
     rast_seg(fixV, q->ax, q->ay, q->bx, q->by, q->w / 2 + CLR + VR + EPS, owner);
   }
-  for (int k = 0; k < nf; k++) rast_rect(fixT[1], forbid[k][0], forbid[k][1], forbid[k][2] / 2, forbid[k][3] / 2, W0 / 2 + EPS, BLK);
+  for (int k = 0; k < nf; k++) { int m = (int)forbid[k][4];
+    if (m & 4) rast_rect(fixT[1], forbid[k][0], forbid[k][1], forbid[k][2] / 2, forbid[k][3] / 2, W0 / 2 + EPS, BLK);
+    if ((m & 2) && NR > 3) rast_rect(fixT[NR - 1], forbid[k][0], forbid[k][1], forbid[k][2] / 2, forbid[k][3] / 2, W0 / 2 + EPS, BLK); }
 }
 
 /* ---- committed copper of routed nets */
@@ -142,7 +144,7 @@ static void rebuild_dyn(void) {
 }
 
 /* ---- PathFinder occupancy: number of distinct nets whose keepout covers a cell */
-static int *viaNear; static int verbose = 0; static char *goalCells; static int goalNet = -1;
+static int *viaNear; static int verbose = 0; static int aliasNet = -1;   /* goal (repair) nets count as this net */ static char *goalCells; static int goalNet = -1;
 static int *occT[NR], *occV, *mk[NR + 1]; static int mkStamp = 0; static int *mkList; static int mkN, mkCap;
 static void mark_seg(int L, double ax, double ay, double bx, double by, double d) {
   double mnx = fmin(ax, bx) - d, mxx = fmax(ax, bx) + d, mny = fmin(ay, by) - d, mxy = fmax(ay, by) + d;
@@ -222,20 +224,21 @@ static void make_disc(double rad) {
 static float INNERPEN = 0.15f;
 
 /* returns -1 if blocked, else extra cost */
+static inline int same_net(int f, int net) { return f == net || (aliasNet >= 0 && nets[net].goal && f == aliasNet); }
 static inline float cellT(int r, int i, int j, int net, int soft) {
   float pen = 0;
   for (int k = 0; k < discN; k++) {
     int ii = i + discOff[k][0], jj = j + discOff[k][1];
     if (ii < 0 || jj < 0 || ii >= NX || jj >= NY) return -1;
     int c = jj * NX + ii;
-    int f = fixT[r][c]; if (f != FREE && f != net) return -1;
+    int f = fixT[r][c]; if (f != FREE && !same_net(f, net)) return -1;
     int o = occT[r][c]; if (o > 0) { if (!soft) return -1; pen += presFac * o; }
   }
   return pen;
 }
 static inline float cellV(int c, int net, int soft) {
-  if (ownVia && ownVia[c] == net) return 0;      /* an existing via of this net: free layer change */
-  int f = fixV[c]; if (f != FREE && f != net) return -1;
+  if (ownVia && ownVia[c] >= 0 && same_net(ownVia[c], net)) return 0;      /* an existing via of this net: free layer change */
+  int f = fixV[c]; if (f != FREE && !same_net(f, net)) return -1;
   if (viaNear[c] > 0) return -1;
   int o = occV[c]; if (o > 0) { if (!soft) return -1; return presFac * o * 3; }
   return 0;
@@ -246,15 +249,16 @@ static const int DI[8] = {1, -1, 0, 0, 1, 1, -1, -1}, DJ[8] = {0, 0, 1, -1, 1, -
 static int curPlane = -1;
 #define PLANE_INSET 0.5
 static int plane_ok(int n, int c) {
+  if (goalCells && nets[n].goal && goalCells[c] == 2) return 1;      /* reached a main-GND via */
   double x = cx_(c % NX), y = cy_(c / NX); int in = 0;
-  if (goalCells && n == goalNet) in = goalCells[c];
+  if (goalCells && nets[n].goal) in = goalCells[c];
   else
   for (int q = 0; q < nets[n].nrect && !in; q++) { double *R = nets[n].rect[q];
     if (x > R[0] + PLANE_INSET && x < R[2] - PLANE_INSET && y > R[1] + PLANE_INSET && y < R[3] - PLANE_INSET) in = 1; }
   if (!in) return 0;
-  if (fixV[c] != FREE && fixV[c] != n) return 0;
+  if (fixV[c] != FREE && !same_net(fixV[c], n)) return 0;
   if (occV[c] > 0) return 0;
-  for (int r = 0; r < NR; r += 2) { int f = fixT[r][c]; if (f != FREE && f != n) return 0; if (occT[r][c] > 0) return 0; }
+  for (int r = 0; r < NR; r += 2) { int f = fixT[r][c]; if (f != FREE && !same_net(f, n)) return 0; if (occT[r][c] > 0) return 0; }
   return 1;
 }
 
@@ -399,7 +403,7 @@ static int route_net(int n, int soft) {
     int gc = goal % N;
     for (int b = 0; b < nt->np; b++) if (conn[b]) {
       int c = (int)lround((nt->p[b].y - Y0) / G) * NX + (int)lround((nt->p[b].x - X0) / G);
-      if (c == gc) { p->hasE = 1; p->ex = nt->p[b].x; p->ey = nt->p[b].y; break; }
+      if (c == gc && (nt->p[b].mask & RMASK[goal / N])) { p->hasE = 1; p->ex = nt->p[b].x; p->ey = nt->p[b].y; break; }
     }
     for (int q = 0; q < len; q++) tree[p->s[q]] = treeStamp;
     // the new terminal joins the tree on all its layers
@@ -512,8 +516,8 @@ int main(int argc, char **argv) {
   for (int k = 0; k < NO; k++) { Obs *o = &obs[k];
     if (fscanf(f, "%31s %d %lf %lf %lf %lf %d %d %d", tag, &o->kind, &o->cx, &o->cy, &o->w, &o->h, &o->mask, &o->net, &o->pad) != 9) return 6; }
   int nf; if (fscanf(f, "%31s %d", tag, &nf) != 2) return 7;
-  double (*forbid)[4] = malloc(sizeof(double) * 4 * (nf + 1)); int dummy;
-  for (int k = 0; k < nf; k++) if (fscanf(f, "%31s %lf %lf %lf %lf %d", tag, &forbid[k][0], &forbid[k][1], &forbid[k][2], &forbid[k][3], &dummy) != 6) return 8;
+  double (*forbid)[5] = malloc(sizeof(double) * 5 * (nf + 1)); int dummy;
+  for (int k = 0; k < nf; k++) if (fscanf(f, "%31s %lf %lf %lf %lf %d", tag, &forbid[k][0], &forbid[k][1], &forbid[k][2], &forbid[k][3], &dummy) != 6) return 8; else forbid[k][4] = dummy;
   if (fscanf(f, "%31s %d", tag, &NS) != 2) return 9;
   segs = malloc(sizeof(Seg) * (NS + 1));
   for (int k = 0; k < NS; k++) { Seg *q = &segs[k];
@@ -538,9 +542,10 @@ int main(int argc, char **argv) {
   gcost = malloc(sizeof(float) * NR * N); par = malloc(sizeof(int) * NR * N);
   stamp = calloc(NR * N, sizeof(int)); tree = calloc(NR * N, sizeof(int)); closed = calloc(NR * N, 1);
   if (getenv("GOALFILE") && getenv("GOALNET")) {
-    for (int n = 0; n < NN; n++) if (!strcmp(nets[n].name, getenv("GOALNET"))) goalNet = n;
+    const char *gp = getenv("GOALNET"); size_t gl = strlen(gp);
+    for (int n = 0; n < NN; n++) if (!strncmp(nets[n].name, gp, gl)) { if (goalNet < 0) goalNet = n; nets[n].plane = 1; nets[n].goal = 1; }
     if (goalNet >= 0) { goalCells = calloc(N, 1); FILE *gf = fopen(getenv("GOALFILE"), "r"); int gi, gj, cnt = 0;
-      while (gf && fscanf(gf, "%d %d", &gi, &gj) == 2) if (gi >= 0 && gj >= 0 && gi < NX && gj < NY) { goalCells[gj * NX + gi] = 1; cnt++; }
+      int gv; while (gf && fscanf(gf, "%d %d %d", &gi, &gj, &gv) == 3) if (gi >= 0 && gj >= 0 && gi < NX && gj < NY) { goalCells[gj * NX + gi] = (char)gv; cnt++; }
       if (gf) fclose(gf); nets[goalNet].plane = 1; fprintf(stderr, "goal net %s: %d cells\n", nets[goalNet].name, cnt); }
   }
   ownVia = malloc(sizeof(int) * N); for (int c = 0; c < N; c++) ownVia[c] = -1;
@@ -571,8 +576,10 @@ int main(int argc, char **argv) {
   }
   if (getenv("FINISH")) {
     int got = load_snapshot(getenv("FINISH"));
-    for (int n = 0; n < NN; n++) if (nets[n].routed) occ_apply(n, +1);
-    fprintf(stderr, "finisher: loaded %d routed nets\n", got);
+    if (getenv("ALIASNET")) for (int n = 0; n < NN; n++) if (!strcmp(nets[n].name, getenv("ALIASNET"))) aliasNet = n;
+    for (int n = 0; n < NN; n++) if (nets[n].routed) {
+      if (n == aliasNet) commit_net(n, fixT, fixV, n); else occ_apply(n, +1); }
+    fprintf(stderr, "finisher: loaded %d routed nets (alias %d)\n", got, aliasNet);
     if (getenv("DIAG")) { verbose = 1; jumpNet = getenv("JUMP") ? -2 : -1;
       for (int u = 0; u < NN; u++) if (!nets[u].routed) { fprintf(stderr, "%s (%d terminals):\n", nets[u].name, nets[u].np);
         for (int k = 0; k < nets[u].np; k++) fprintf(stderr, "   t%d %.2f %.2f mask %d\n", k, nets[u].p[k].x, nets[u].p[k].y, nets[u].p[k].mask);
@@ -588,7 +595,8 @@ int main(int argc, char **argv) {
         if (nets[u].routed) continue;
         presFac = 5 + rand() % 60;
         jumpNet = getenv("JUMP") ? -2 : -1;
-        if (route_net(u, 0)) { nets[u].routed = 1; occ_apply(u, +1); improved++;
+        if (route_net(u, 0)) { nets[u].routed = 1; improved++;
+          if (aliasNet >= 0 && nets[u].goal) commit_net(u, fixT, fixV, aliasNet); else occ_apply(u, +1);
           fprintf(stderr, "  %s routed hard%s\n", nets[u].name, jumpNet >= 0 ? "" : ""); continue; }
         if (!route_net(u, 1)) { fprintf(stderr, "  %s: soft route failed\n", nets[u].name); continue; }
         // victims: routed nets whose copper the new route touches
@@ -596,6 +604,7 @@ int main(int argc, char **argv) {
         int nv = 0;
         for (int m = 0; m < NN; m++) {
           if (m == u || !nets[m].routed) continue;
+          if (aliasNet >= 0 && (nets[m].goal || m == aliasNet)) continue;   /* frozen GND copper */
           int hit = 0; Net *nt = &nets[m];
           for (int a = 0; a < nt->npaths && !hit; a++) for (int q = 0; q < nt->paths[a].n && !hit; q++) {
             int s2 = nt->paths[a].s[q], r = s2 / N, c = s2 % N;
@@ -645,6 +654,7 @@ int main(int argc, char **argv) {
         }
         if (okc == nv) {
           improved++; fprintf(stderr, "  pass %d: %s routed (moved %d)\n", pass, nets[u].name, nv);
+          if (aliasNet >= 0 && nets[u].goal && nets[u].routed) { occ_apply(u, -1); commit_net(u, fixT, fixV, aliasNet); }
           for (int k = 0; k < nv; k++) { for (int a = 0; a < svn[k]; a++) free(sv[k][a].s); free(sv[k]); }
         } else {
           // revert

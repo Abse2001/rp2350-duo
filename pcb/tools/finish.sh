@@ -7,7 +7,7 @@ MAZE=${1:?maze output}
 FAN=${2:-route/fanout_paths_v9.json}
 SRJ=${3:-route/srj_fan_v9.json}
 mkdir -p out fab
-python3 tools/maze_post.py "$MAZE" route/out_maze.json
+SRJ="$SRJ" python3 tools/maze_post.py "$MAZE" route/out_maze.json
 OUTER_GND=1 bun tools/inject.ts "${PLACED:-route/placed2.json}" "$FAN" route/out_maze.json "$SRJ" out/raw.circuit.json
 python3 tools/prune_pours.py out/raw.circuit.json out/routed.circuit.json
 echo "== geometric verification"

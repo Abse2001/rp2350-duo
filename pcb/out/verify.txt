@@ -1,5 +1,6 @@
-items 14319  islands 272
+items 15923  islands 276
 SHORTS: 0
-OPEN NETS: 0
+OPEN NETS: 1
+    GND J1.CM4_1,J1.CM4_2,J1.CM4_7,J1.CM4_8,J1.CM4_13,J1.CM4_14… | C15.pin2 | R51.pin2
 SPACING < 0.1: 0
 VIA IN PAD: 0
