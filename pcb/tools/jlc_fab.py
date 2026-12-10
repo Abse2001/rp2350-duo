@@ -1,9 +1,10 @@
 """Write JLC assembly files (BOM + CPL) from a routed circuit.json.
 
 Usage: python3 tools/jlc_fab.py dist/index/circuit.json fab/
-Parts marked doNotPlace are left out of both files.  Rotations are the
-tscircuit rotations; JLC may need per-footprint offsets, which must be checked
-in JLC's placement preview before ordering.
+Parts marked doNotPlace are left out of both files. The CPL rotation and position of
+every part are then set from JLC's own (EasyEDA) footprint for its LCSC number by
+tools/cpl_check.py: it fits that footprint onto our pads, so JLC places each part
+the way it is drawn here (e.g. LED polarity).
 """
 import collections, csv, json, os, sys
 
@@ -60,3 +61,7 @@ with open(os.path.join(out, 'cpl.csv'), 'w', newline='') as f:
         w.writerow([r['name'], f"{r['x']:.3f}mm", f"{r['y']:.3f}mm", r['layer'], f"{r['rot']:.0f}"])
 print(f"{len(groups)} BOM lines, {sum(len(v) for v in groups.values())} placements;",
       f"missing LCSC: {missing}" if missing else "every placed part has an LCSC number")
+import subprocess
+r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cpl_check.py'), sys.argv[1],
+                    os.path.join(out, 'cpl.csv'), '--write', os.path.join(out, 'cpl.csv')], capture_output=True, text=True)
+print(r.stdout.strip().splitlines()[-2] if r.returncode == 0 else 'cpl_check failed: ' + r.stderr[-300:])

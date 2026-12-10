@@ -58,8 +58,8 @@ C51,11.000mm,7.200mm,Bottom,90
 R21,12.000mm,7.200mm,Bottom,90
 R24,6.800mm,-8.300mm,Bottom,270
 R25,7.800mm,-8.300mm,Bottom,270
-J_PROG,19.727mm,-11.117mm,Top,0
-D1,12.000mm,6.400mm,Top,0
+J_PROG,19.727mm,-11.055mm,Top,0
+D1,12.000mm,6.400mm,Top,180
 R72,11.670mm,5.727mm,Bottom,0
 U_GPU,-12.800mm,0.500mm,Top,90
 L_GPU,-20.100mm,6.700mm,Top,0
@@ -87,7 +87,7 @@ R23,-4.350mm,-4.400mm,Bottom,90
 R68,-9.000mm,7.200mm,Bottom,90
 Q_ACT,-8.675mm,7.730mm,Top,0
 R69,-8.485mm,8.644mm,Bottom,0
-D2,-19.800mm,-6.200mm,Top,90
+D2,-19.800mm,-6.200mm,Top,270
 R73,-19.800mm,-6.200mm,Bottom,90
 U_PS_GPU,-24.300mm,-9.200mm,Top,0
 C50,-25.000mm,-9.200mm,Bottom,90

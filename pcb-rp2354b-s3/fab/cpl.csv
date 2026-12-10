@@ -33,8 +33,8 @@ C30,12.600mm,0.500mm,Bottom,90
 R20,10.000mm,7.200mm,Bottom,90
 C51,11.000mm,7.200mm,Bottom,90
 R21,12.000mm,7.200mm,Bottom,90
-J_PROG,19.727mm,-11.117mm,Top,0
-D1,12.000mm,6.400mm,Top,0
+J_PROG,19.727mm,-11.055mm,Top,0
+D1,12.000mm,6.400mm,Top,180
 R72,11.670mm,5.727mm,Bottom,0
 R18,-1.400mm,10.600mm,Bottom,90
 U_S3,-14.450mm,0.500mm,Top,90

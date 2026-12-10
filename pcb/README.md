@@ -64,7 +64,9 @@ lines are unused); SD_PWR_ON is always on; J_PROG pin 1 is the module's 5 V inpu
 Firmware notes: CH390D INT is active-high; PSRAM (GPU only) is on QMI CS1 = GPIO47;
 flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
-Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
+Placement file: tools/jlc_fab.py sets every CPL rotation and position from JLC's own footprint
+for the LCSC part (tools/cpl_check.py fits it onto our pads), so polarised parts such as the LEDs come out right.
+JLC's placement preview is still worth a glance. ESD for HDMI/USB belongs on
 the carrier next to the jacks (the module has none). The GPU PSRAM is fitted.
 
 Cleanup (pcb v0.4.1 / pcb-antenna v0.2.1 / rp2354b-s3-module v0.1.1): tools/cleanup.py removed every via
