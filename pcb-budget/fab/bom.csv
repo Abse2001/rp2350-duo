@@ -1,0 +1,27 @@
+Comment,Designator,Footprint,JLCPCB Part #
+TPS563201DDCR,U_3V3,simple_chip,C116592
+1kΩ,"R13,R18,R21,R63,R72",simple_resistor,C11702
+100nF,"C18,C19,C20,C21,C22,C23,C24,C25,C26,C27,C28,C4,C51,C60",simple_capacitor,C1525
+15pF,"C29,C30",simple_capacitor,C1548
+BM05B-SRSS-TB(LF)(SN),J_PROG,simple_connector,C160391
+4.7uF,"C16,C17",simple_capacitor,C19666
+10uF,"C3,C59",simple_capacitor,C19702
+ABM8-272-T3,Y_CPU,simple_crystal,C20625731
+D1,D1,simple_led,C2286
+4.7uF,C15,simple_capacitor,C23733
+270Ω,"R40,R41,R42,R43,R44,R45,R46,R47",simple_resistor,C25099
+33Ω,R12,simple_resistor,C25105
+100kΩ,"R52,R7",simple_resistor,C25741
+10kΩ,"R2,R20,R50,R53,R54,R55,R56,R57,R58,R66,R8",simple_resistor,C25744
+20kΩ,R51,simple_resistor,C25765
+33kΩ,R1,simple_resistor,C25779
+2.2kΩ,"R48,R49,R59,R60,R61,R62",simple_resistor,C25879
+4.7kΩ,"R23,R65,R69",simple_resistor,C25900
+ESP32-S3-MINI-1-N4R2,U_S3,simple_chip,C3013941
+2.2uH,L_U_3V3,simple_inductor,C315717
+RP2354B,U1,simple_chip,C39843328
+3.3uH,L_CPU,simple_inductor,C42411119
+22uF,"C1,C2",simple_capacitor,C45783
+1000nF,C61,simple_capacitor,C52923
+DF40C-100DP-0.4V(51),"J1,J2",simple_chip,C531031
+2N7002,Q_ACT,simple_chip,C8545

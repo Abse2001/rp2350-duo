@@ -10,20 +10,21 @@ const sheet = "S3"
 const onSheet = { schSheetName: sheet } as any
 
 const ESP32_S3_MINI_1_N4R2_PINS = {
-  leftSide: { direction: "top-to-bottom", pins: ["3V3", "EN", "IO0", "IO19", "IO20", "IO9", "TXD0", "RXD0", "IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8", "IO10"] },
-  rightSide: { direction: "top-to-bottom", pins: ["IO13", "IO14", "IO15", "IO16", "IO17", "IO18", "IO21", "IO47", "IO33", "IO34", "IO48", "IO35", "IO36", "IO37", "IO38", "IO39", "IO40", "IO41", "IO11", "IO12", "IO26", "IO42", "IO45", "IO46"] },
+  leftSide: { direction: "top-to-bottom", pins: ["3V3", "EN", "IO0", "IO19", "IO20", "IO9", "TXD0", "RXD0", "IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8"] },
+  rightSide: { direction: "top-to-bottom", pins: ["IO13", "IO14", "IO15", "IO16", "IO17", "IO18", "IO21", "IO47", "IO33", "IO34", "IO48", "IO35", "IO36", "IO37", "IO38", "IO39", "IO40", "IO41"] },
+  topSide: { direction: "left-to-right", pins: ["IO10", "IO11", "IO12", "IO26", "IO42", "IO45", "IO46"] },
   bottomSide: { direction: "left-to-right", pins: ["GND1", "GND2", "GND3", "GND4", "GND5", "GND6", "GND7", "GND8", "GND9", "GND10", "GND11", "GND12", "GND13", "GND14", "GND15", "GND16", "GND17", "GND18", "GND19", "GND20"] },
 } as const
 
 export const S3Sheet = () => (
   <>
     <schematicsection name="s3_mcu" displayName="ESP32-S3-MINI-1-N4R2 (Wi-Fi / BLE / USB host)" {...onSheet} />
-    <schematicsection name="s3_dec" displayName="Decoupling / EN" {...onSheet} />
+    <schematicsection name="s3_dec" displayName="Bypass" {...onSheet} />
     <schematicsection name="s3_link" displayName="Link to RP2354B" {...onSheet} />
     <schematicsection name="s3_act" displayName="Activity LED driver (follows the status LED, RP2354B GPIO11)" {...onSheet} />
     <ESP32_S3_MINI_1_N4R2 name="U_S3"
       pcbX={-14.45} pcbY={0.5} pcbRotation={90}
-      schSheetName={sheet} schSectionName="s3_mcu" schX={0.0} schY={0.0} schWidth={4.0} schPinArrangement={ESP32_S3_MINI_1_N4R2_PINS}
+      schSheetName={sheet} schSectionName="s3_mcu" schX={0.0} schY={0.0} schWidth={4.2} schHeight={5.0} schPinArrangement={ESP32_S3_MINI_1_N4R2_PINS}
       connections={{
         "3V3": "net.V3V3",
         EN: "net.CM4_RUN_PG",
@@ -82,15 +83,15 @@ export const S3Sheet = () => (
       }} />
     <capacitor name="C59" capacitance="10uF" footprint="0603" supplierPartNumbers={{ jlcpcb: ["C19702"] }}
       pcbX={-18.7} pcbY={-8.0} layer="bottom"
-      schSheetName={sheet} schSectionName="s3_dec" schX={-9.0} schY={5.0} schRotation={270}
+      schSheetName={sheet} schSectionName="s3_dec" schX={-9.0} schY={3.2} schRotation={270}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
     <capacitor name="C60" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
       pcbX={-15.9} pcbY={-8.0} layer="bottom"
-      schSheetName={sheet} schSectionName="s3_dec" schX={-7.6} schY={5.0} schRotation={270}
+      schSheetName={sheet} schSectionName="s3_dec" schX={-7.6} schY={3.2} schRotation={270}
       connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
     <capacitor name="C61" capacitance="1uF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C52923"] }}
       pcbX={-20.4} pcbY={9.0} layer="bottom"
-      schSheetName={sheet} schSectionName="s3_dec" schX={-6.2} schY={5.0} schRotation={270}
+      schSheetName={sheet} schSectionName="s3_dec" schX={-6.2} schY={3.2} schRotation={270}
       connections={{ pin1: "net.CM4_RUN_PG", pin2: "net.GND" }} />
     <resistor name="R23" resistance="4.7k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C25900"] }}
       pcbX={-4.35} pcbY={-4.4} pcbRotation={90} layer="bottom"
