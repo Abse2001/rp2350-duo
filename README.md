@@ -24,7 +24,7 @@ Parts cost: about $18.80 per module at JLC unit prices (pcb v0.4.0).
 |---|---|---|
 | `pcb/` | `abse/rp2350-duo` | Two RP2354B, Ethernet, ESP32-C3-MINI-1U (U.FL antenna), dual HDMI |
 | `pcb-antenna/` | `abse/rp2350-duo-pcb-antenna` | Same with the ESP32-C3-MINI-1 (built-in PCB antenna) |
-| `pcb-rp2354b-s3/` | `rp2354b-s3-module` (not published) | One RP2354B (HDMI1, PIO) + ESP32-S3-MINI-1-N4R2 as main controller (Wi-Fi/BLE, USB host, CM4 GPIO2..21); no Ethernet; about $12 in parts. Schematic PNGs in `docs/rp2354b-s3-schematic/` |
+| `pcb-rp2354b-s3/` | `abse/rp2354b-s3-module` | One RP2354B (HDMI1, PIO) + ESP32-S3-MINI-1-N4R2 as main controller (Wi-Fi/BLE, USB host, CM4 GPIO2..21); no Ethernet; about $12 in parts. Schematic PNGs in `docs/rp2354b-s3-schematic/` |
 
 ## Repository layout
 
