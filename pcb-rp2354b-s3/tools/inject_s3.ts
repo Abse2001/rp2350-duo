@@ -1,7 +1,7 @@
 // Plan B: put fanout + autorouter copper straight into the unrouted circuit.json,
 // then recompute the copper pours with tscircuit's pour solver (same settings as core).
 //
-// Budget-board variant of inject.ts (regions below). Usage: npx tsx tools/inject_budget.ts dist/index/circuit.json route/fanout_paths.json route/out.json route/srj_fan.json out/circuit.json
+// RP2354B + ESP32-S3 board variant of inject.ts (regions below). Usage: npx tsx tools/inject_s3.ts dist/index/circuit.json route/fanout_paths.json route/out.json route/srj_fan.json out/circuit.json
 import fs from "node:fs"
 import path from "node:path"
 import {
@@ -75,7 +75,7 @@ const outline = [
   { x: center.x - width / 2, y: center.y + height / 2 },
 ]
 const sourceNetOf = (name: string) => cj.find((e) => e.type === "source_net" && e.name === name)?.source_net_id
-// budget board: inner2 is one V3V3 band (no GPU island); every region has the antenna keep-out
+// this board: inner2 is one V3V3 band (no GPU island); every region has the antenna keep-out
 // (env KEEPOUT=x0,y0,x1,y1 at the left board edge) cut out on all layers
 const [kx0, ky0, kx1, ky1] = (process.env.KEEPOUT ?? "-27.5,-7.7,-22.2,8.7").split(",").map(Number)
 const band = 12.8

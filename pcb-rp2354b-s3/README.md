@@ -1,4 +1,4 @@
-# RP2354 + ESP32-S3 budget module
+# RP2354B + ESP32-S3 module (rp2354b-s3-module)
 
 CM4-format (55 x 40 mm) compute module for the USB-PD CM4 carrier (MustafaMulla29/usb-pd-cm4-carrier)
 and other CM4 carriers. It is a cut-down `../pcb-antenna`: one RP2354B, no GPU, no Ethernet. An
@@ -61,7 +61,7 @@ CM4 J1, CM4 J2). The saved copper lives in `board-data/`. The copper came from `
 removed parts and dead nets were stripped (`tools/drop_parts.py`), copper clashing with the new parts
 or the keep-out was cleared (`tools/clear_new.py`), and the S3 was connected with the local router
 (`tools/conn_jobs.py` + `tools/rejoin.py`). The pours were then regenerated with the keep-out cut out
-(`tools/bd_to_fan.py` + `tools/inject_budget.ts` + `tools/prune_pours.py`).
+(`tools/bd_to_fan.py` + `tools/inject_s3.ts` + `tools/prune_pours.py`).
 
 Verified on `dist/index/circuit.json` (v0.1.0):
 - `tools/verify.py`: 0 shorts, 0 open nets, 0 spacing < 0.1 mm, 0 via in pad

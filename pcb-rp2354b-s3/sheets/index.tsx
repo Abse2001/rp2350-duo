@@ -1,4 +1,4 @@
-// All schematic sheets of the RP2354 + ESP32-S3 budget module, in drawing order.
+// All schematic sheets of the RP2354B + ESP32-S3 module, in drawing order.
 import { PowerSheet } from "./Power"
 import { CpuSheet } from "./Cpu"
 import { HdmiSheet } from "./Hdmi"

@@ -1,4 +1,4 @@
-// RP2354 + ESP32-S3 budget module: CM4-format (55 x 40 mm) compute module with one RP2354B
+// RP2354B + ESP32-S3 module: CM4-format (55 x 40 mm) compute module with one RP2354B
 // (2 MB flash in package; HDMI1 over HSTX, PIO) and an ESP32-S3-MINI-1-N4R2 as the main controller
 // (Wi-Fi + BLE on its built-in PCB antenna at the left board edge, USB host to the carrier, CM4 GPIO2..21).
 // 4 layers, JLC economy rules, through vias only.
@@ -18,7 +18,7 @@ export default () => (
     height="40.0mm"
     layers={4}
     thickness="1.2mm"
-    title="RP2354 + ESP32-S3 budget CM4-format module"
+    title="RP2354B + ESP32-S3 CM4-format module"
     routingDisabled
     doubleSidedAssembly
     fabricatorPreset="jlcpcb_economy"
