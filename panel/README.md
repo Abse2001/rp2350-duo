@@ -30,7 +30,7 @@ mouse-bite holes at the tabs.
 
 | File | What |
 | --- | --- |
-| `gerbers.zip` | Panel Gerbers and drills (`tsci export`, then `tools/fiducial_mask.py`) |
+| `gerbers.zip` | Panel Gerbers and drills (`tsci export`, then `tools/fiducial_mask.py` and `tools/merge_edge_cuts.py`) |
 | `bom.csv` | Both boards' JLC BOMs merged per LCSC part; designators prefixed `S3_` / `ANT_` |
 | `cpl.csv` | Both boards' verified placement files (rotations fitted to JLC's footprints), shifted to the panel and prefixed |
 
@@ -48,6 +48,7 @@ tsci build index.tsx
 python3 tools/relink_panel.py        # tie the saved copper to each board's own nets; rebuild if it changed ids
 tsci export dist/index/circuit.json -f gerbers -o fab/gerbers.zip
 python3 tools/fiducial_mask.py dist/index/circuit.json fab/gerbers.zip
+python3 tools/merge_edge_cuts.py dist/index/circuit.json fab/gerbers.zip
 python3 tools/panel_fab.py           # fab/bom.csv, fab/cpl.csv
 ```
 
@@ -57,3 +58,7 @@ Workarounds for current tscircuit behaviour, each a pure bookkeeping step:
 - `tools/relink_panel.py`: saved traces name their net by `source_trace_id`, and the panel numbers source traces
   across both boards; the ids are re-pointed at each board's own traces.
 - `tools/fiducial_mask.py`: panel fiducials are exported covered with solder mask; the openings are added.
+- `tools/merge_edge_cuts.py`: the routed slots are overlapping cutouts (at every board corner and between the
+  boards) and circuit-json-to-gerber writes each as its own closed loop, so Edge_Cuts has intersecting contours
+  and an even-odd viewer (JLCPCB's) shows the board corners as not cut. The cutouts are merged into one closed
+  contour per routed channel (24 cutouts -> 13 contours).

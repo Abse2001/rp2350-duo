@@ -1,6 +1,6 @@
 {
   "name": "rp2354b-s3-and-duo-antenna-panel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "JLCPCB panel: rp2354b-s3-module + rp2350-duo-pcb-antenna side by side, boards copied unchanged",
