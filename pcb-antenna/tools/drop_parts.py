@@ -16,7 +16,7 @@ import json, os, re, sys, collections
 from shapely.geometry import Point, LineString, box, Polygon
 
 OLD, NEW, BD = sys.argv[1:4]
-PLANE = {'GND', 'V3V3', 'GPU_3V3'}
+PLANE = set() if os.environ.get('PRUNE_PLANES') else {'GND', 'V3V3', 'GPU_3V3'}   # PRUNE_PLANES=1: prune power/ground stubs too
 
 
 def load_ts(fn):
@@ -83,6 +83,7 @@ def on_gone(q):
 
 
 n0t, n0v = len(traces), len(vias)
+pours = [q for q in pours if q['net'] in live_nets]
 traces = [t for t in traces if t['net'] in live_nets and not (on_gone(t['route'][0]) or on_gone(t['route'][-1]))]
 vias = [v for v in vias if v['net'] in live_nets]
 print(f'step 1-2: removed {n0t - len(traces)} runs, {n0v - len(vias)} vias')
@@ -109,23 +110,86 @@ def end_ok(q, net, k, runs):
             continue
         r = t['route']
         for a, b in zip(r, r[1:]):
-            if LineString([(a['x'], a['y']), (b['x'], b['y'])]).distance(P) < 1e-3:
+            # copper overlap counts: the end lies within the other run's half width
+            if LineString([(a['x'], a['y']), (b['x'], b['y'])]).distance(P) < max(b.get('width', 0.1) / 2, 1e-3):
                 return True
     return False
 
 
+
+def trimmed(t, k, runs, free_start):
+    """t with its dead tail removed, or None if nothing of the net touches it"""
+    from shapely.ops import substring
+    r = t['route']
+    L = r[0]['layer']
+    w = max(q.get('width', 0.1) for q in r)
+    pts = [(q['x'], q['y']) for q in r]
+    if len(set(pts)) < 2:
+        return None
+    line = LineString(pts)
+    net = t['net']
+    s_hits = []
+    for j, u in runs:
+        if j == k or u['route'][0]['layer'] != L:
+            continue
+        for q in (u['route'][0], u['route'][-1]):
+            P = Point(q['x'], q['y'])
+            if line.distance(P) < w / 2:
+                s_hits.append(line.project(P))
+    for v in vias:
+        if v['net'] == net:
+            P = Point(v['x'], v['y'])
+            if line.distance(P) < v['d'] / 2:
+                s_hits.append(line.project(P))
+    for p in pads_by_net[net]:
+        if L in p['layers'] and line.intersects(p['g']):
+            inter = line.intersection(p['g'])
+            for c in getattr(inter, 'geoms', [inter]):
+                for xy in list(getattr(c, 'coords', [])):
+                    s_hits.append(line.project(Point(xy)))
+    eps = 1e-6
+    if free_start:
+        s_hits = [x for x in s_hits if x > eps]
+        if not s_hits:
+            return None
+        sub = substring(line, min(s_hits), line.length)
+    else:
+        s_hits = [x for x in s_hits if x < line.length - eps]
+        if not s_hits:
+            return None
+        sub = substring(line, 0, max(s_hits))
+    coords = list(sub.coords) if sub.geom_type == 'LineString' else []
+    if len(coords) < 2 or sub.length < 1e-4:
+        return None
+    return dict(t, route=[dict(r[0], x=round(x, 4), y=round(y, 4)) for x, y in coords])
+
 pr_t = pr_v = 0
-changed = True
+changed = not os.environ.get('NOPRUNE')   # NOPRUNE=1: keep stubs (they become routing targets)
 while changed:
     changed = False
     by_net = collections.defaultdict(list)
     for k, t in enumerate(traces):
         by_net[t['net']].append((k, t))
-    drop = {k for k, t in enumerate(traces) if t['net'] not in PLANE and
-            not (end_ok(t['route'][0], t['net'], k, by_net[t['net']]) and end_ok(t['route'][-1], t['net'], k, by_net[t['net']]))}
-    if drop:
-        traces = [t for k, t in enumerate(traces) if k not in drop]
-        pr_t += len(drop)
+    drop, trim = set(), {}
+    for k, t in enumerate(traces):
+        if t['net'] in PLANE:
+            continue
+        ok0 = end_ok(t['route'][0], t['net'], k, by_net[t['net']])
+        ok1 = end_ok(t['route'][-1], t['net'], k, by_net[t['net']])
+        if ok0 and ok1:
+            continue
+        if not ok0 and not ok1:
+            drop.add(k)
+            continue
+        # one free end: cut the dead tail back to the nearest point where other copper of the net joins
+        t2 = trimmed(t, k, by_net[t['net']], free_start=not ok0)
+        if t2 is None:
+            drop.add(k)
+        else:
+            trim[k] = t2
+    if drop or trim:
+        traces = [trim.get(k, t) for k, t in enumerate(traces) if k not in drop]
+        pr_t += len(drop) + len(trim)
         changed = True
     keep = []
     for v in vias:
