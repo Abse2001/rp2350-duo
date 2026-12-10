@@ -25,3 +25,5 @@ pcb-antenna/checks/
 pcb-antenna/schonly.circuit.json
 pcb-*/out/raw.circuit.json
 pcb*/tools/.easyeda_cache/
+panel/node_modules
+panel/out/
