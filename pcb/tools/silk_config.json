@@ -1,0 +1,57 @@
+{
+  "pin1_port": {
+    "J1": "P1",
+    "J2": "P101"
+  },
+  "blocks": [
+    {
+      "layer": "top",
+      "logo_size": 7.0,
+      "prefer": [
+        -3,
+        -14
+      ],
+      "prefer_weight": 0.5,
+      "lines": [
+        {
+          "text": "RP2350 DUO",
+          "size": 2.0
+        },
+        {
+          "text": "2X RP2354B",
+          "size": 1.8
+        },
+        {
+          "text": "ESP32-C3",
+          "size": 1.8
+        },
+        {
+          "text": "CH390D ETH",
+          "size": 1.8
+        }
+      ]
+    },
+    {
+      "layer": "bottom",
+      "logo_size": 6.0,
+      "prefer": [
+        15,
+        -15
+      ],
+      "lines": []
+    },
+    {
+      "layer": "bottom",
+      "prefer": [
+        0,
+        -13.4
+      ],
+      "lines": [
+        {
+          "text": "RP2350 DUO CM4 v0.4.2",
+          "size": 1.8
+        }
+      ]
+    }
+  ]
+}

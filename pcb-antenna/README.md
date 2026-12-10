@@ -82,6 +82,13 @@ lines are unused); SD_PWR_ON is always on; J_PROG pin 1 is the module's 5 V inpu
 Firmware notes: CH390D INT is active-high; PSRAM (GPU only) is on QMI CS1 = GPIO47;
 flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
+Silkscreen: `tools/silk_gen.py` (settings in `tools/silk_config.json`) writes `board-data/silkscreen.json`,
+which `index.tsx` draws. It adds a filled pin-1 dot next to pin 1 of every IC, module, crystal, transistor
+and connector (the CM4 connectors are marked at CM4 pin 1), a cathode bar on every LED, the tscircuit logo
+on both sides (vector outline, filled with 0.15 mm scanlines) and the board name and main chips. Marks stay
+0.15 mm off exposed copper, off footprint silkscreen and inside the board; text is 1.8-2 mm (0.16-0.18 mm stroke,
+above JLC's 0.153 mm minimum). Re-run it after moving parts, then rebuild.
+
 Placement file: tools/jlc_fab.py sets every CPL rotation and position from JLC's own footprint
 for the LCSC part (tools/cpl_check.py fits it onto our pads), so polarised parts such as the LEDs come out right.
 JLC's placement preview is still worth a glance. ESD for HDMI/USB belongs on

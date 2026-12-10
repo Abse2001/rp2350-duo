@@ -11,6 +11,8 @@
 import data from "./board-data"
 import { TRACE_ID } from "./board-data/trace-ids"
 import { Nets, SchematicSheets } from "./sheets"
+// Board-level silkscreen (tools/silk_gen.py): pin-1 / polarity marks, tscircuit logo and board info.
+import silk from "./board-data/silkscreen.json"
 
 
 export default () => (
@@ -42,6 +44,17 @@ export default () => (
     ))}
     {data.pours.map((p: any, i: number) => (
       <copperpour key={`p${i}`} connectsTo={`net.${p.net}`} layer={p.layer} outline={p.outline} clearance={0} />
+    ))}
+
+    {/* board-level silkscreen (board coordinates) */}
+    {(silk.paths as any[]).map((p, i) => (
+      <silkscreenpath key={`sp${i}`} layer={p.layer} strokeWidth={p.w} route={p.route.map(([x, y]: number[]) => ({ x, y }))} />
+    ))}
+    {(silk.texts as any[]).map((t, i) => (
+      <silkscreentext key={`st${i}`} layer={t.layer} pcbX={t.x} pcbY={t.y} fontSize={t.size} text={t.text} anchorAlignment="center" />
+    ))}
+    {(silk.circles as any[]).map((c, i) => (
+      <silkscreencircle key={`sc${i}`} layer={c.layer} pcbX={c.x} pcbY={c.y} radius={c.r} strokeWidth={c.w} />
     ))}
   </board>
 )

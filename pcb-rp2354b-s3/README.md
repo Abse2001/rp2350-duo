@@ -63,7 +63,7 @@ or the keep-out was cleared (`tools/clear_new.py`), and the S3 was connected wit
 (`tools/conn_jobs.py` + `tools/rejoin.py`). The pours were then regenerated with the keep-out cut out
 (`tools/bd_to_fan.py` + `tools/inject_s3.ts` + `tools/prune_pours.py`).
 
-Verified on `dist/index/circuit.json` (v0.1.1):
+Verified on `dist/index/circuit.json` (v0.1.2):
 - `tools/verify.py`: 0 shorts, 0 open nets, 0 spacing < 0.1 mm, 0 via in pad
 - `tools/keepout_check.py`: 0 copper in the antenna keep-out
 - tscircuit DRC (`tools/drc.ts`, 18 checks): all 0
@@ -72,7 +72,19 @@ Verified on `dist/index/circuit.json` (v0.1.1):
   `tools/sch_check.ts` 0
 - `tools/check_place.py` (carrier connector zones, standoffs): OK
 - 527 vias, all top-to-bottom 0.3/0.45 mm
+- `tools/via_hole_clear.py`: drill-to-copper on the inner layers (JLCPCB 0.20 mm rule) is >= 0.20 mm at all but
+  11 via sites (was 206, worst 0.175 mm). `tools/via_nudge.py` moved 135 vias by <= 0.12 mm with their trace ends,
+  narrowed / jogged / locally re-routed inner traces past vias and trimmed the pours back to 0.2 mm; it never
+  lowers any other clearance. The remaining 11 sites are 0.18-0.195 mm (dense spots between the RP2354B and the
+  connectors) and need either a re-route or JLC's acceptance.
 - every placed part has a 3D model, none are do-not-place
+
+Silkscreen: `tools/silk_gen.py` (settings in `tools/silk_config.json`) writes `board-data/silkscreen.json`,
+which `index.tsx` draws. It adds a filled pin-1 dot next to pin 1 of every IC, module, crystal, transistor
+and connector (the CM4 connectors are marked at CM4 pin 1), a cathode bar on every LED, the tscircuit logo
+on both sides (vector outline, filled with 0.15 mm scanlines) and the board name and main chips. Marks stay
+0.15 mm off exposed copper, off footprint silkscreen and inside the board; text is 1.8-2 mm (0.16-0.18 mm stroke,
+above JLC's 0.153 mm minimum). Re-run it after moving parts, then rebuild.
 
 Placement file: tools/jlc_fab.py sets every CPL rotation and position from JLC's own footprint
 for the LCSC part (tools/cpl_check.py fits it onto our pads), so polarised parts such as the LEDs come out right.

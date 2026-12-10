@@ -1,0 +1,67 @@
+{
+  "pin1_port": {
+    "J1": "P1",
+    "J2": "P101"
+  },
+  "blocks": [
+    {
+      "layer": "top",
+      "logo_size": 7.0,
+      "prefer": [
+        -1,
+        -15
+      ],
+      "lines": [
+        {
+          "text": "RP2354B + ESP32-S3",
+          "size": 2.0
+        },
+        {
+          "text": "CM4 FORMAT MODULE",
+          "size": 1.8
+        },
+        {
+          "text": "v0.1.2",
+          "size": 1.8
+        }
+      ],
+      "prefer_weight": 3
+    },
+    {
+      "layer": "bottom",
+      "layout": "stack",
+      "logo_size": 6.0,
+      "prefer": [
+        -15,
+        2
+      ],
+      "lines": [
+        {
+          "text": "ESP32-S3-MINI-1",
+          "size": 1.8
+        },
+        {
+          "text": "RP2354B",
+          "size": 1.8
+        },
+        {
+          "text": "TPS563201",
+          "size": 1.8
+        }
+      ]
+    },
+    {
+      "layer": "bottom",
+      "prefer": [
+        0,
+        -13.4
+      ],
+      "lines": [
+        {
+          "text": "RP2354B + ESP32-S3 MODULE v0.1.2",
+          "size": 1.8
+        }
+      ]
+    }
+  ]
+}
