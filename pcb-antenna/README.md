@@ -7,9 +7,9 @@ Wi-Fi and BLE. The module is turned so its 4.1 mm antenna section overhangs the 
 enclosure leave room for it beyond the CM4 outline. Everything else matches `../pcb`; the ESP
 copper was re-routed locally with `tools/esp_repair.py`. Through vias only (0.3/0.45 mm).
 
-Verified on `dist/index/circuit.json` (v0.2.0): 0 shorts, 0 opens, 0 spacing < 0.1 mm, no via in pad
+Verified on `dist/index/circuit.json` (v0.2.1): 0 shorts, 0 opens, 0 spacing < 0.1 mm, no via in pad
 (tools/verify.py); tscircuit DRC (18 checks) clean; `tsci check shorts` clean; `tsci check netlist`
-0 errors / 0 warnings; 871 vias, all top-to-bottom 0.3/0.45 mm.
+0 errors / 0 warnings; 843 vias, all top-to-bottom 0.3/0.45 mm.
 
 Official CM4 IO Board (v5 KiCad design): the module was fitted onto the carrier's CM4 connectors
 (all 200 pins). The antenna overhangs carrier x 172.1..185.3, y 125..129.1 mm, its underside 2.7 mm
@@ -84,3 +84,7 @@ flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
 the carrier next to the jacks (the module has none). The GPU PSRAM is fitted.
+
+Cleanup (pcb v0.4.1 / pcb-antenna v0.2.1 / rp2354b-s3-module v0.1.1): tools/cleanup.py removed every via
+with no trace on it and every trace run with a loose end (only where all pads of the net stay
+connected), then the pours were regenerated so they fill the freed space.

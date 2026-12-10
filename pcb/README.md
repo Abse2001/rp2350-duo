@@ -66,3 +66,7 @@ flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
 the carrier next to the jacks (the module has none). The GPU PSRAM is fitted.
+
+Cleanup (pcb v0.4.1 / pcb-antenna v0.2.1 / rp2354b-s3-module v0.1.1): tools/cleanup.py removed every via
+with no trace on it and every trace run with a loose end (only where all pads of the net stay
+connected), then the pours were regenerated so they fill the freed space.

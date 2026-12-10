@@ -63,7 +63,7 @@ or the keep-out was cleared (`tools/clear_new.py`), and the S3 was connected wit
 (`tools/conn_jobs.py` + `tools/rejoin.py`). The pours were then regenerated with the keep-out cut out
 (`tools/bd_to_fan.py` + `tools/inject_s3.ts` + `tools/prune_pours.py`).
 
-Verified on `dist/index/circuit.json` (v0.1.0):
+Verified on `dist/index/circuit.json` (v0.1.1):
 - `tools/verify.py`: 0 shorts, 0 open nets, 0 spacing < 0.1 mm, 0 via in pad
 - `tools/keepout_check.py`: 0 copper in the antenna keep-out
 - tscircuit DRC (`tools/drc.ts`, 18 checks): all 0
@@ -71,7 +71,11 @@ Verified on `dist/index/circuit.json` (v0.1.0):
 - `tsci check shorts` clean; `tsci check netlist` 0 errors / 0 warnings; `tsci check schematic-placement` clean;
   `tools/sch_check.ts` 0
 - `tools/check_place.py` (carrier connector zones, standoffs): OK
-- 629 vias, all top-to-bottom 0.3/0.45 mm
+- 527 vias, all top-to-bottom 0.3/0.45 mm
 - every placed part has a 3D model, none are do-not-place
 
 Before ordering: confirm part rotations in JLC's placement preview. Not tested on hardware.
+
+Cleanup (pcb v0.4.1 / pcb-antenna v0.2.1 / rp2354b-s3-module v0.1.1): tools/cleanup.py removed every via
+with no trace on it and every trace run with a loose end (only where all pads of the net stay
+connected), then the pours were regenerated so they fill the freed space.

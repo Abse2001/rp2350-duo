@@ -23,4 +23,4 @@ pcb/schonly.circuit.json
 pcb-antenna/node_modules
 pcb-antenna/checks/
 pcb-antenna/schonly.circuit.json
-out/raw.circuit.json
+pcb-*/out/raw.circuit.json

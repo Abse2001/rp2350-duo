@@ -1,6 +1,6 @@
 {
   "name": "rp2354b-s3-module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "CM4-format module: ESP32-S3-MINI-1-N4R2 (Wi-Fi/BLE, USB host, CM4 GPIO) + RP2354B (HDMI1, PIO), 4 layers, through vias only",
