@@ -1,6 +1,6 @@
 # RP2350 Duo
 
-A compute module with two Raspberry Pi RP2350B chips, in the Raspberry Pi Compute Module 4 (CM4) size and pinout. It plugs into official CM4 carrier boards such as the CM4 IO Board.
+A compute module with two Raspberry Pi RP2354B chips (RP2350B with 2 MB flash in the package), in the Raspberry Pi Compute Module 4 (CM4) size and pinout. It plugs into official CM4 carrier boards such as the CM4 IO Board.
 
 Status: **pin map approved for layout; PCB placement in progress. Not for ordering.**
 
@@ -8,15 +8,15 @@ Status: **pin map approved for layout; PCB placement in progress. Not for orderi
 
 | | |
 |---|---|
-| CPU | RP2350B, 16 MB QSPI flash, 8 MB PSRAM, USB (device on the carrier's micro-USB, host through its hub) |
-| GPU | RP2350B, 16 MB flash, 8 MB PSRAM, programmed by the CPU over SWD |
+| CPU | RP2354B, 2 MB flash in package, no PSRAM (HDMI1 limited to modes that fit 520 KB SRAM), USB (device on the carrier's micro-USB, host through its hub) |
+| GPU | RP2354B, 2 MB flash in package, 8 MB PSRAM, programmed by the CPU over SWD |
 | Video | HDMI0 from the GPU's HSTX, HDMI1 from the CPU's HSTX (DVI, about 640×480) |
 | Network | 10/100 Ethernet (WCH CH390D), Wi-Fi + Bluetooth LE (ESP32-C3-MINI-1U, certified, U.FL antenna) |
 | Carrier I/O | 40-pin header GPIO0–27 (3.3 V), microSD, carrier I2C (IO Board RTC and fan controller), LEDs, boot jumper, power control |
 | Power | 5 V in; 3.3 V and 1.8 V out to the carrier (600 mA each); GPU rail switchable by the CPU; always-on rail for the radio (wake on Wi-Fi/Bluetooth) |
 | Mechanical | 55 × 40 mm, 1.2 mm 4-layer, 4 × M2.5 holes, 2 × Hirose DF40C-100DP-0.4V(51) on the underside |
 
-Parts cost: about $19.40 per module at JLC prices (see the review page).
+Parts cost: about $18.80 per module at JLC unit prices (pcb v0.4.0).
 
 ## Repository layout
 

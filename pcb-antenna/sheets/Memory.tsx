@@ -1,6 +1,6 @@
-// QSPI flash + PSRAM for both RP2350Bs
+// Boot select for both RP2354Bs (2 MB flash in package) and the GPU PSRAM.
+// The CPU has no PSRAM: its HDMI1 output is limited to modes that fit in its 520 KB SRAM.
 import { APS6404L_3SQR_SN } from "../imports/APS6404L_3SQR_SN"
-import { GD25Q128ESIGR } from "../imports/GD25Q128ESIGR"
 
 const sheet = "Memory"
 // <schematicsection> takes its sheet from schSheetName like any component
@@ -12,73 +12,12 @@ const APS6404L_3SQR_SN_PINS = {
   bottomSide: { direction: "left-to-right", pins: ["VSS"] },
 } as const
 
-const GD25Q128ESIGR_PINS = {
-  leftSide: { direction: "top-to-bottom", pins: ["N_CS", "SCLK", "SI_IO0", "SO_IO1", "WP__IO2", "N_HOLD"] },
-  topSide: { direction: "left-to-right", pins: ["VCC"] },
-  bottomSide: { direction: "left-to-right", pins: ["VSS"] },
-} as const
 
 export const MemorySheet = () => (
   <>
-    <schematicsection name="mem_cfl" displayName="CPU QSPI flash" {...onSheet} />
-    <schematicsection name="mem_cps" displayName="CPU PSRAM" {...onSheet} />
-    <schematicsection name="mem_gfl" displayName="GPU QSPI flash" {...onSheet} />
+    <schematicsection name="mem_cfl" displayName="CPU boot select" {...onSheet} />
+    <schematicsection name="mem_gfl" displayName="GPU boot select" {...onSheet} />
     <schematicsection name="mem_gps" displayName="GPU PSRAM" {...onSheet} />
-    <GD25Q128ESIGR name="U_FL_CPU"
-      pcbX={-3.95} pcbY={9.4}
-      schSheetName={sheet} schSectionName="mem_cfl" schX={-5.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
-      connections={{
-        N_CS: "net.CPU_QSPI_SS",
-        SO_IO1: "net.CPU_QSPI_SD1",
-        WP__IO2: "net.CPU_QSPI_SD2",
-        VSS: "net.GND",
-        SI_IO0: "net.CPU_QSPI_SD0",
-        SCLK: "net.CPU_QSPI_SCLK",
-        N_HOLD: "net.CPU_QSPI_SD3",
-        VCC: "net.V3V3",
-      }} />
-    <capacitor name="C47" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
-      pcbX={-3.95} pcbY={9.4} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="mem_cfl" schX={-3.1} schY={2.6} schRotation={270}
-      connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
-    <APS6404L_3SQR_SN name="U_PS_CPU"
-      pcbX={-3.95} pcbY={-9.6}
-      schSheetName={sheet} schSectionName="mem_cps" schX={-5.0} schY={-4.4} schWidth={1.6} schPinArrangement={APS6404L_3SQR_SN_PINS}
-      connections={{
-        N_CE: "net.CPU_PSRAM_CS",
-        SO: "net.CPU_QSPI_SD1",
-        SIO_2_: "net.CPU_QSPI_SD2",
-        VSS: "net.GND",
-        SI: "net.CPU_QSPI_SD0",
-        SCLK: "net.CPU_QSPI_SCLK",
-        SIO_3_: "net.CPU_QSPI_SD3",
-        VDD: "net.V3V3",
-      }} />
-    <capacitor name="C48" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
-      pcbX={-4.65} pcbY={-9.6} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="mem_cps" schX={-3.1} schY={-5.2} schRotation={270}
-      connections={{ pin1: "net.V3V3", pin2: "net.GND" }} />
-    <resistor name="R16" resistance="1k" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C11702"] }}
-      pcbX={-3.25} pcbY={-9.6} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="mem_cps" schX={-9.8} schY={-2.4} schRotation={90}
-      connections={{ pin1: "net.CPU_PSRAM_CS", pin2: "net.V3V3" }} />
-    <GD25Q128ESIGR name="U_FL_GPU"
-      pcbX={-24.3} pcbY={0.0}
-      schSheetName={sheet} schSectionName="mem_gfl" schX={10.0} schY={3.4} schWidth={1.88} schPinArrangement={GD25Q128ESIGR_PINS}
-      connections={{
-        N_CS: "net.GPU_QSPI_SS",
-        SO_IO1: "net.GPU_QSPI_SD1",
-        WP__IO2: "net.GPU_QSPI_SD2",
-        VSS: "net.GND",
-        SI_IO0: "net.GPU_QSPI_SD0",
-        SCLK: "net.GPU_QSPI_SCLK",
-        N_HOLD: "net.GPU_QSPI_SD3",
-        VCC: "net.GPU_3V3",
-      }} />
-    <capacitor name="C49" capacitance="100nF" footprint="0402" supplierPartNumbers={{ jlcpcb: ["C1525"] }}
-      pcbX={-24.3} pcbY={0.0} pcbRotation={90} layer="bottom"
-      schSheetName={sheet} schSectionName="mem_gfl" schX={11.9} schY={2.6} schRotation={270}
-      connections={{ pin1: "net.GPU_3V3", pin2: "net.GND" }} />
     <APS6404L_3SQR_SN name="U_PS_GPU"
       pcbX={-24.3} pcbY={-9.2}
       schSheetName={sheet} schSectionName="mem_gps" schX={10.0} schY={-4.4} schWidth={1.6} schPinArrangement={APS6404L_3SQR_SN_PINS}

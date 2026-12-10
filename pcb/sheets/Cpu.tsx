@@ -1,6 +1,6 @@
-// CPU RP2350B: supplies, crystal, USB, SWD/JST programming port, reset, LED
+// CPU RP2354B: supplies, crystal, USB, SWD/JST programming port, reset, LED
 import { AOTA_B201610S3R3_101_T } from "../imports/AOTA_B201610S3R3_101_T"
-import { RP2350B } from "../imports/RP2350B"
+import { RP2354B } from "../imports/RP2354B"
 import { StandardJstSwdResetUpward } from "@tsci/tscircuit.standard-jst-programmer"
 import { ABM8_272_T3 } from "../imports/ABM8_272_T3"
 
@@ -8,7 +8,7 @@ const sheet = "CPU"
 // <schematicsection> takes its sheet from schSheetName like any component
 const onSheet = { schSheetName: sheet } as any
 
-const RP2350B_PINS = {
+const RP2354B_PINS = {
   topSide: { direction: "left-to-right", pins: ["VREG_AVDD"] },
   leftSide: { direction: "top-to-bottom", pins: ["IOVDD1", "IOVDD2", "IOVDD3", "IOVDD4", "IOVDD5", "IOVDD6", "IOVDD7", "IOVDD8", "ADC_AVDD", "USB_OTP_VDD", "QSPI_IOVDD", "VREG_VIN", "DVDD1", "DVDD2", "DVDD3", "VREG_FB", "VREG_LX", "VREG_PGND", "GND", "XIN", "XOUT", "RUN", "SWCLK", "SWDIO", "USB_DP", "USB_DM", "QSPI_SS", "QSPI_SCLK", "QSPI_SD0", "QSPI_SD1", "QSPI_SD2", "QSPI_SD3"] },
   rightSide: { direction: "top-to-bottom", pins: ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO11", "GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO16", "GPIO17", "GPIO18", "GPIO19", "GPIO20", "GPIO21", "GPIO22", "GPIO23", "GPIO24", "GPIO25", "GPIO26", "GPIO27", "GPIO28", "GPIO29", "GPIO30", "GPIO31", "GPIO32", "GPIO33", "GPIO34", "GPIO35", "GPIO36", "GPIO37", "GPIO38", "GPIO39", "GPIO40_ADC0", "GPIO41_ADC1", "GPIO42_ADC2", "GPIO43_ADC3", "GPIO44_ADC4", "GPIO45_ADC5", "GPIO46_ADC6", "GPIO47_ADC7"] },
@@ -22,16 +22,16 @@ const StandardJstSwdResetUpward_PINS = {
 
 export const CpuSheet = () => (
   <>
-    <schematicsection name="cpu_mcu" displayName="RP2350B" {...onSheet} />
+    <schematicsection name="cpu_mcu" displayName="RP2354B" {...onSheet} />
     <schematicsection name="cpu_dec" displayName="Decoupling" {...onSheet} />
     <schematicsection name="cpu_xtal" displayName="12 MHz crystal" {...onSheet} />
     <schematicsection name="cpu_usb" displayName="USB (CM4 USB2)" {...onSheet} />
     <schematicsection name="cpu_prog" displayName="JST SH programming port" {...onSheet} />
     <schematicsection name="cpu_rst" displayName="Reset / RUN_PG" {...onSheet} />
     <schematicsection name="cpu_led" displayName="Status LED" {...onSheet} />
-    <RP2350B name="U1"
+    <RP2354B name="U1"
       pcbX={4.6} pcbY={0.5} pcbRotation={90}
-      schSheetName={sheet} schSectionName="cpu_mcu" schX={2.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2350B_PINS}
+      schSheetName={sheet} schSectionName="cpu_mcu" schX={2.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2354B_PINS}
       connections={{
         IOVDD1: "net.V3V3",
         IOVDD2: "net.V3V3",
@@ -56,11 +56,6 @@ export const CpuSheet = () => (
         XIN: "net.CPU_XIN",
         XOUT: "net.CPU_XOUT",
         QSPI_SS: "net.CPU_QSPI_SS",
-        QSPI_SCLK: "net.CPU_QSPI_SCLK",
-        QSPI_SD0: "net.CPU_QSPI_SD0",
-        QSPI_SD1: "net.CPU_QSPI_SD1",
-        QSPI_SD2: "net.CPU_QSPI_SD2",
-        QSPI_SD3: "net.CPU_QSPI_SD3",
         GPIO4: "net.CM4_GPIO26",
         GPIO3: "net.CM4_GPIO25",
         GPIO2: "net.CM4_GPIO24",
@@ -88,7 +83,6 @@ export const CpuSheet = () => (
         GPIO15: "net.CPU_HDMI1_TX0_N_L",
         GPIO12: "net.CPU_HDMI1_CLK_P_L",
         GPIO13: "net.CPU_HDMI1_CLK_N_L",
-        GPIO8: "net.CPU_PSRAM_CS",
         GPIO9: "net.GPU_RUN",
         GPIO10: "net.GPU_PWR_EN",
         GPIO11: "net.CPU_LED",

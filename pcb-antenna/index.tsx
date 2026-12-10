@@ -1,4 +1,4 @@
-// RP2350 Duo: CM4-format compute module with two RP2350B (CPU + GPU), CH390D Ethernet,
+// RP2350 Duo: CM4-format compute module with two RP2354B (CPU + GPU, 2 MB flash in package), CH390D Ethernet,
 // ESP32-C3 Wi-Fi/BLE and dual HDMI over HSTX.
 // VARIANT: ESP32-C3-MINI-1 with its built-in PCB antenna (one 2.4 GHz antenna for Wi-Fi + BLE)
 // instead of the -1U with a U.FL connector. The module is turned so its 4.1 mm antenna section

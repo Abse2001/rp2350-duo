@@ -1,6 +1,6 @@
 # RP2350 Duo
 
-CM4-format (55 x 40 mm) compute module with two RP2350B chips (CPU + GPU), 10/100 Ethernet (CH390D),
+CM4-format (55 x 40 mm) compute module with two RP2354B chips (CPU + GPU, 2 MB flash in package), 10/100 Ethernet (CH390D),
 Wi-Fi/BLE (ESP32-C3-MINI-1U), dual HDMI (HSTX) and USB, for official CM4 carriers. No module-side ESD:
 HDMI/USB ESD belongs on the carrier next to the jacks.
 
@@ -15,7 +15,7 @@ HDMI/USB ESD belongs on the carrier next to the jacks.
   `python3 tools/relink_traces.py` and rebuild.
 - Schematic: 8 A4 sheets (Power, CPU, GPU, Memory, HDMI, Network, CM4 J1, CM4 J2) with `<schematicsection>` blocks; PNGs in `../docs/schematic/`. `npx tsx tools/sch_check.ts dist/index/circuit.json`
   runs the build-time schematic checks (0 issues); `tsci check schematic-placement` leaves only
-  three "group decoupling caps" notes, kept on purpose because each cap is drawn beside the IC it decouples.
+  one "group decoupling caps" note (the VIN5 input caps), kept on purpose because each cap is drawn beside the IC it decouples.
 - `dist/` is pushed prebuilt, so the cloud does not need to build.
 
 Checks on `dist/index/circuit.json`: tsci check shorts clean, tsci check netlist 0 errors / 0 warnings, tscircuit DRC clean, geometric
@@ -27,6 +27,21 @@ Programming and test port: J_PROG, a 5-pin JST SH (1 mm) per tscircuit/standard-
 the whole module without a carrier. The CPU programs the GPU over SWD (GPIO45/35) and controls the
 ESP32-C3 EN/BOOT (GPIO46/47) and UART (GPIO32/33). On a CM4 IO Board the CPU also has USB with
 BOOTSEL on the nRPIBOOT jumper.
+
+RP2354B update (pcb v0.4.0 / pcb-antenna v0.2.0):
+- Both chips are now RP2354B (JLC C39843328): the RP2350B die plus 2 MB of Winbond W25Q16JV flash
+  in the same QFN-80 package, same pinout (RP2350 datasheet 14.3). The external GD25Q128 flash chips
+  (U_FL_CPU, U_FL_GPU) are gone, so each chip has 2 MB of program flash instead of 16 MB.
+- BOOTSEL is unchanged: CM4 nRPIBOOT still pulls the CPU's QSPI_SS low through R18 (1k), and the GPU's
+  QSPI_SS is still on TP11 through R19. The datasheet says this "harmlessly selects the internal flash
+  die". QSPI_IOVDD is 3.3 V on both chips, as the RP2354 requires.
+- The CPU has no PSRAM any more (U_PS_CPU, C48, R16 removed; GPIO8 is free). The CPU drives HDMI1,
+  so HDMI1 is limited to frame buffers that fit in its 520 KB SRAM: text, tiles, or low-resolution /
+  256-colour modes (640x480 at 8 bits is 300 KB). HDMI0 (GPU) keeps the 8 MB PSRAM, on QMI CS1 =
+  GPIO47 sharing the QSPI pins with the in-package flash, as the datasheet allows.
+- Copper: the removed parts' traces were deleted with tools/drop_parts.py and the nets that ran
+  through their pads (CPU QSPI_SS to R18, GPU QSPI SD1..SD3 to the PSRAM, R59 to 3V3) re-joined with
+  tools/rejoin.py. Parts cost is about $18.80 per board at JLC unit prices (was about $25).
 
 Design-review fixes (pcb v0.3.2 / pcb-antenna v0.1.2):
 - ESP32 power switch Q_PWR (2N7002) and its pull-down R11 are not fitted. With them fitted, pulling
@@ -46,9 +61,8 @@ Design-review fixes (pcb v0.3.2 / pcb-antenna v0.1.2):
 Left as is: the buck input/output caps and inductor are within TI's ranges for these loads; HDMI DDC
 stays at 3.3 V (the carrier shifts it); there are no ID_SD/ID_SC pull-ups (the carrier's EEPROM
 lines are unused); SD_PWR_ON is always on; J_PROG pin 1 is the module's 5 V input.
-Firmware notes: CH390D INT is active-high; PSRAM is on QMI CS1 (GPIO8 on the CPU, GPIO47 on the GPU);
+Firmware notes: CH390D INT is active-high; PSRAM (GPU only) is on QMI CS1 = GPIO47;
 flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
 Before ordering: confirm part rotations in JLC's placement preview. ESD for HDMI/USB belongs on
-the carrier next to the jacks (the module has none). GPU flash and PSRAM are fitted like the
-CPU's.
+the carrier next to the jacks (the module has none). The GPU PSRAM is fitted.

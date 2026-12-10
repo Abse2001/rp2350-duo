@@ -1,14 +1,14 @@
-// GPU RP2350B: supplies, crystal, run/link/activity, test points
+// GPU RP2354B: supplies, crystal, run/link/activity, test points
 import { AOTA_B201610S3R3_101_T } from "../imports/AOTA_B201610S3R3_101_T"
 import { A_2N7002 } from "../imports/A_2N7002"
-import { RP2350B } from "../imports/RP2350B"
+import { RP2354B } from "../imports/RP2354B"
 import { ABM8_272_T3 } from "../imports/ABM8_272_T3"
 
 const sheet = "GPU"
 // <schematicsection> takes its sheet from schSheetName like any component
 const onSheet = { schSheetName: sheet } as any
 
-const RP2350B_PINS = {
+const RP2354B_PINS = {
   topSide: { direction: "left-to-right", pins: ["VREG_AVDD"] },
   leftSide: { direction: "top-to-bottom", pins: ["IOVDD1", "IOVDD2", "IOVDD3", "IOVDD4", "IOVDD5", "IOVDD6", "IOVDD7", "IOVDD8", "ADC_AVDD", "USB_OTP_VDD", "QSPI_IOVDD", "VREG_VIN", "DVDD1", "DVDD2", "DVDD3", "VREG_FB", "VREG_LX", "VREG_PGND", "GND", "XIN", "XOUT", "RUN", "SWCLK", "SWDIO", "USB_DP", "USB_DM", "QSPI_SS", "QSPI_SCLK", "QSPI_SD0", "QSPI_SD1", "QSPI_SD2", "QSPI_SD3"] },
   rightSide: { direction: "top-to-bottom", pins: ["GPIO0", "GPIO1", "GPIO2", "GPIO3", "GPIO4", "GPIO5", "GPIO6", "GPIO7", "GPIO8", "GPIO9", "GPIO10", "GPIO11", "GPIO12", "GPIO13", "GPIO14", "GPIO15", "GPIO16", "GPIO17", "GPIO18", "GPIO19", "GPIO20", "GPIO21", "GPIO22", "GPIO23", "GPIO24", "GPIO25", "GPIO26", "GPIO27", "GPIO28", "GPIO29", "GPIO30", "GPIO31", "GPIO32", "GPIO33", "GPIO34", "GPIO35", "GPIO36", "GPIO37", "GPIO38", "GPIO39", "GPIO40_ADC0", "GPIO41_ADC1", "GPIO42_ADC2", "GPIO43_ADC3", "GPIO44_ADC4", "GPIO45_ADC5", "GPIO46_ADC6", "GPIO47_ADC7"] },
@@ -16,16 +16,16 @@ const RP2350B_PINS = {
 
 export const GpuSheet = () => (
   <>
-    <schematicsection name="gpu_mcu" displayName="RP2350B" {...onSheet} />
+    <schematicsection name="gpu_mcu" displayName="RP2354B" {...onSheet} />
     <schematicsection name="gpu_dec" displayName="Decoupling" {...onSheet} />
     <schematicsection name="gpu_xtal" displayName="12 MHz crystal" {...onSheet} />
     <schematicsection name="gpu_ctl" displayName="RUN / link / reserved" {...onSheet} />
     <schematicsection name="gpu_act" displayName="Activity LED driver" {...onSheet} />
     <schematicsection name="gpu_led" displayName="Status LED" {...onSheet} />
     <schematicsection name="gpu_tp" displayName="GPU debug test points" {...onSheet} />
-    <RP2350B name="U_GPU"
+    <RP2354B name="U_GPU"
       pcbX={-12.8} pcbY={0.5} pcbRotation={90}
-      schSheetName={sheet} schSectionName="gpu_mcu" schX={2.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2350B_PINS}
+      schSheetName={sheet} schSectionName="gpu_mcu" schX={2.0} schY={-0.6} schWidth={2.6} schPinArrangement={RP2354B_PINS}
       connections={{
         IOVDD1: "net.GPU_3V3",
         IOVDD2: "net.GPU_3V3",

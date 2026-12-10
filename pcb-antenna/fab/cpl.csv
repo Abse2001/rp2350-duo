@@ -89,13 +89,6 @@ Q_ACT,-8.675mm,7.730mm,Top,0
 R69,-8.485mm,8.644mm,Bottom,0
 D2,-19.800mm,-6.200mm,Top,90
 R73,-19.800mm,-6.200mm,Bottom,90
-U_FL_CPU,-3.950mm,9.400mm,Top,0
-C47,-3.950mm,9.400mm,Bottom,90
-U_PS_CPU,-3.950mm,-9.600mm,Top,0
-C48,-4.650mm,-9.600mm,Bottom,90
-R16,-3.250mm,-9.600mm,Bottom,90
-U_FL_GPU,-24.300mm,0.000mm,Top,0
-C49,-24.300mm,0.000mm,Bottom,90
 U_PS_GPU,-24.300mm,-9.200mm,Top,0
 C50,-25.000mm,-9.200mm,Bottom,90
 R17,-23.600mm,-9.200mm,Bottom,90

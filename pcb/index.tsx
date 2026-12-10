@@ -1,4 +1,4 @@
-// RP2350 Duo: CM4-format compute module with two RP2350B (CPU + GPU), CH390D Ethernet,
+// RP2350 Duo: CM4-format compute module with two RP2354B (CPU + GPU, 2 MB flash in package), CH390D Ethernet,
 // ESP32-C3 Wi-Fi/BLE and dual HDMI over HSTX. 55 x 40 mm, 4 layers, JLC economy rules.
 //
 // The circuit is written per schematic sheet in sheets/*.tsx (each part carries its PCB

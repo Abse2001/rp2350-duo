@@ -15,6 +15,8 @@ probs = []
 for c in cj:
     if c['type'] != 'pcb_component':
         continue
+    if c['source_component_id'] not in src:
+        continue
     name = src[c['source_component_id']]['name']
     if name in ('J1', 'J2'):
         continue

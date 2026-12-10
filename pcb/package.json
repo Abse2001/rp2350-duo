@@ -1,9 +1,9 @@
 {
   "name": "rp2350-duo",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "RP2350 Duo: CM4-format compute module, two RP2350B, Ethernet, Wi-Fi/BLE, dual HDMI. TSX per schematic sheet (7 sheets), 4 layers, routed and verified",
+  "description": "RP2350 Duo: CM4-format compute module, two RP2354B, Ethernet, Wi-Fi/BLE, dual HDMI. TSX per schematic sheet (7 sheets), 4 layers, routed and verified",
   "scripts": {
     "build": "tsci build"
   },

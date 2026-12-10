@@ -168,17 +168,17 @@ const pinAttributes = {
   pin80: {isBidirectional: true, canUseTriState: true, capabilities: ["spi_mosi","i2c_scl","uart_rx"], canUseInternalPullup: true, canUseInternalPulldown: true, canUseOpenDrain: true, canUsePushPull: true, isGpio: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
-export const RP2350B = (props: ChipProps<typeof pinLabels>) => {
+export const RP2354B = (props: ChipProps<typeof pinLabels>) => {
   return (
     <chip
       pinLabels={pinLabels}
       pinAttributes={pinAttributes}
       supplierPartNumbers={{
   "jlcpcb": [
-    "C42415655"
+    "C39843328"
   ]
 }}
-      manufacturerPartNumber="RP2350B"
+      manufacturerPartNumber="RP2354B"
       footprint={<footprint>
         <smtpad portHints={["pin1"]} pcbX="-4.907534mm" pcbY="3.800094mm" width="0.6649974mm" height="0.1999996mm" shape="rect" />
 <smtpad portHints={["pin2"]} pcbX="-4.907534mm" pcbY="3.400044mm" width="0.6649974mm" height="0.1999996mm" shape="rect" />
@@ -270,8 +270,8 @@ export const RP2350B = (props: ChipProps<typeof pinLabels>) => {
 <courtyardoutline outline={[{"x":-5.4900327,"y":5.4900327},{"x":5.4900327,"y":5.4900327},{"x":5.4900327,"y":-5.490032700000015},{"x":-5.4900327,"y":-5.490032700000015},{"x":-5.4900327,"y":5.4900327}]} />
       </footprint>}
       cadModel={{
-        objUrl: "https://modelcdn.tscircuit.com/easyeda_models/assets/C42415655.obj?uuid=79624d072a514f4d8479339def74168a",
-        stepUrl: "https://modelcdn.tscircuit.com/easyeda_models/assets/C42415655.step?uuid=79624d072a514f4d8479339def74168a",
+        objUrl: "https://modelcdn.tscircuit.com/easyeda_models/assets/C39843328.obj?uuid=79624d072a514f4d8479339def74168a",
+        stepUrl: "https://modelcdn.tscircuit.com/easyeda_models/assets/C39843328.step?uuid=79624d072a514f4d8479339def74168a",
         pcbRotationOffset: 0,
         modelOriginPosition: { x: -0.000012699999984988608, y: 0, z: -0.03 },
       }}

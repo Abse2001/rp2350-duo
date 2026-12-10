@@ -30,9 +30,9 @@ export const Nets = () => (
 export const SchematicSheets = () => (
   <>
     <schematicsheet name="Power" displayName="1 · Power" sheetIndex={0} />
-    <schematicsheet name="CPU" displayName="2 · CPU (RP2350B)" sheetIndex={1} />
-    <schematicsheet name="GPU" displayName="3 · GPU (RP2350B)" sheetIndex={2} />
-    <schematicsheet name="Memory" displayName="4 · Flash + PSRAM" sheetIndex={3} />
+    <schematicsheet name="CPU" displayName="2 · CPU (RP2354B)" sheetIndex={1} />
+    <schematicsheet name="GPU" displayName="3 · GPU (RP2354B)" sheetIndex={2} />
+    <schematicsheet name="Memory" displayName="4 · Boot + GPU PSRAM" sheetIndex={3} />
     <schematicsheet name="HDMI" displayName="5 · HDMI" sheetIndex={4} />
     <schematicsheet name="Network" displayName="6 · Ethernet + Wi-Fi" sheetIndex={5} />
     <schematicsheet name="CM4" displayName="7 · CM4 connector J1" sheetIndex={6} />
