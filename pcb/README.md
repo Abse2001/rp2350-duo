@@ -64,6 +64,11 @@ lines are unused); SD_PWR_ON is always on; J_PROG pin 1 is the module's 5 V inpu
 Firmware notes: CH390D INT is active-high; PSRAM (GPU only) is on QMI CS1 = GPIO47;
 flash the ESP over the CPU's UART bridge (EN = GPIO46, BOOT = GPIO47).
 
+Via drill-to-copper: `tools/via_hole_clear.py` checks JLCPCB's 0.20 mm inner-layer hole-to-copper rule. It is met at
+all but 27 via sites (was 417, worst 0.175 mm): `tools/via_nudge.py` moved 258 vias by <= 0.12 mm with their trace ends,
+narrowed / jogged / locally re-routed inner traces past vias and trimmed the pours back to 0.2 mm, never lowering any
+other clearance. The remaining 27 sites are 0.18-0.195 mm in the densest areas and need a re-route or JLC's acceptance.
+
 Silkscreen: `tools/silk_gen.py` (settings in `tools/silk_config.json`) writes `board-data/silkscreen.json`,
 which `index.tsx` draws. It adds a filled pin-1 dot next to pin 1 of every IC, module, crystal, transistor
 and connector (the CM4 connectors are marked at CM4 pin 1), a cathode bar on every LED, the tscircuit logo
