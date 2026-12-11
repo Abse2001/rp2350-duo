@@ -28,9 +28,13 @@ mouse-bite holes at the tabs.
 
 ## Order files (`fab/`)
 
+Upload `gerbers.zip` as the PCB, then `bom.csv` and `cpl.csv` in the assembly step. The zip holds only
+Gerbers and drills: the BOM / CPL that `tsci export` puts in it have unprefixed, repeated designators and
+unverified rotations, so they are removed.
+
 | File | What |
 | --- | --- |
-| `gerbers.zip` | Panel Gerbers and drills (`tsci export`, then `tools/fiducial_mask.py` and `tools/merge_edge_cuts.py`) |
+| `gerbers.zip` | Panel Gerbers and drills only (`tsci export`, then `tools/fiducial_mask.py`, `tools/merge_edge_cuts.py` and `tools/strip_gerber_zip.py`) |
 | `bom.csv` | Both boards' JLC BOMs merged per LCSC part; designators prefixed `S3_` / `ANT_` |
 | `cpl.csv` | Both boards' verified placement files (rotations fitted to JLC's footprints), shifted to the panel and prefixed |
 
@@ -49,6 +53,7 @@ python3 tools/relink_panel.py        # tie the saved copper to each board's own 
 tsci export dist/index/circuit.json -f gerbers -o fab/gerbers.zip
 python3 tools/fiducial_mask.py dist/index/circuit.json fab/gerbers.zip
 python3 tools/merge_edge_cuts.py dist/index/circuit.json fab/gerbers.zip
+python3 tools/strip_gerber_zip.py fab/gerbers.zip     # drop tsci's own bom.csv / pick_and_place.csv
 python3 tools/panel_fab.py           # fab/bom.csv, fab/cpl.csv
 ```
 

@@ -65,3 +65,8 @@ import subprocess
 r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cpl_check.py'), sys.argv[1],
                     os.path.join(out, 'cpl.csv'), '--write', os.path.join(out, 'cpl.csv')], capture_output=True, text=True)
 print(r.stdout.strip().splitlines()[-2] if r.returncode == 0 else 'cpl_check failed: ' + r.stderr[-300:])
+# The Gerber zip must hold only Gerbers and drills: tsci export adds its own bom.csv / pick_and_place.csv,
+# which JLCPCB would read instead of the verified fab/bom.csv and fab/cpl.csv.
+gz = os.path.join(out, 'gerbers.zip')
+if os.path.exists(gz):
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'strip_gerber_zip.py'), gz])
